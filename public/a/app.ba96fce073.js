@@ -345,26 +345,12 @@ $$('link[rel~=icon], link[rel=apple-touch-icon], link[rel=manifest], .dock a').f
 const GO = { halal: 'halal', haram: 'haram', likely: 'likely', depends: 'depends', HALAL: 'halal', HARAM: 'haram', MOST_LIKELY_HARAM: 'likely', IT_DEPENDS: 'depends' };
 const tag = a => `<span class="tag ${a}">${SAY[a]}</span>`;
 const nm = s => esc(s).replace(/[\w-]+/g, x => (x.length < 13 && /\w-\w/.test(x) ? `<span class="nb">${x}</span>` : x)); // Filet-O-Fish stays in one piece
-let rings = {}; // slug: [how many ingredients, which one decides it]
-function mini(a, [n, i] = [0, 0], inside = '') {
-n = Math.min(n, 40) || 12;
-const deg = i < n ? Math.round(3600 * i / n) / 10 : 0, turn = deg ? ` transform="rotate(${deg} 36 36)"` : '';
-const ticks = a ? `<circle class="t" cx="36" cy="36" r="31" pathLength="${n}" stroke-dasharray=".12 .88" stroke-dashoffset=".06"/>` : '';
-const line = a === 'depends' ? `<path class="q" d="M10 36a26 26 0 0 1 52 0"${turn}/><path class="o" d="M62 36a26 26 0 0 1-52 0"${turn}/>`
-: a === 'haram' || a === 'likely' ? `<path class="l" d="M45.6 11.8a26 26 0 1 1-19.2 0"${turn}/>` : `<circle class="${a ? 'o' : 'l'}" cx="36" cy="36" r="26"/>`;
-return `<span class="mini${a ? ` is-${a}` : ''}"><svg viewBox="0 0 72 72" aria-hidden="true">${ticks}${line}${a && a !== 'halal' ? `<path class="g" d="M36 7.5V-.5"${turn}/><path class="h" d="M36 7.5V-.5"${turn}/>` : ''}</svg>${inside}</span>`;
-}
+const mini = inside => `<span class="mini"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="l" cx="36" cy="36" r="26"/></svg>${inside}</span>`;
 const CODE = '<svg class="code" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 0v18M4.5 0v18M7 0v18M11 0v18M14.5 0v18M17 0v18M21 0v18M24.5 0v18"/></svg>'; // a pack we only know by its bars
 const picOf = it => (it.pic ? `<img class="pic${/\.webp$/.test(it.pic) ? '' : ' flat'}" src="${ROOT}${it.pic}" alt="" width="48" height="48" loading="lazy" decoding="async">` : `<span class="pic letter" aria-hidden="true">${esc(it.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase())}</span>`);
-function row(it, o = {}) {
-const r = o.root ?? ROOT, pic = picOf(it);
-const brand = it.brand.split(' (')[0];
-const maker = it.name.toLowerCase().includes(brand.toLowerCase()) ? '' : esc(brand);
+function row(it, o = {}) { // the answer shows after the tap, never before
 const open = o.code && it.loose && it.loose.includes(o.code); // this very pack: nobody compared its list with ours yet
-const quiet = o.tag === false || open; // no answer beside a guess
-const sub = o.sub ?? (quiet ? maker : it.answer === 'halal' ? '' : esc(it.say || '') || it.marks.map(esc).join(', '));
-const said = [o.tag === false ? '' : open ? '<span class="tag pack">Check this pack</span>' : tag(it.answer), sub ? `<i>${sub}</i>` : ''].filter(Boolean).join(' ');
-return `<li${o.cls ? ` class="${o.cls}"` : ''}><a class="row" href="${r}is/${it.slug}/${open ? `?n=${o.code}` : ''}">${mini(quiet ? '' : it.answer, rings[it.slug], pic)}<span class="txt"><b>${nm(it.name)}</b>${said ? `<span class="ans">${said}</span>` : ''}</span></a>${o.after || ''}</li>`;
+return `<li><a class="row" href="${ROOT}is/${it.slug}/${open ? `?n=${o.code}` : ''}">${mini(picOf(it))}<span class="txt"><b>${nm(it.name)}</b><span class="ans">${open ? '<span class="tag pack">Check this pack</span>' : '<i>Tap for the answer</i>'}</span></span></a></li>`;
 }
 let heard;
 function said(text, label, act) {
@@ -397,7 +383,7 @@ const say = t => (typeof under === 'function' ? under(t) : under.after(t));
 say(said(await copy([d.text, d.url].filter(Boolean).join('\n')) ? 'Copied. Paste it anywhere.' : 'Sharing did not work here.'));
 }
 let finder = null, asked = null;
-const useList = d => { rings = Object.fromEntries(d.products.map(x => [x[0], x[9]])); finder = makeSearch(d);
+const useList = d => { finder = makeSearch(d);
 const held = (d.held || []).map(([slug, name, codes]) => ({ slug, codes, words: plain(name).split(' ') }));
 finder.taken = (code, name) => { const has = new Set(plain(name || '').split(' ')); return (held.find(h => h.codes.includes(code) || h.words.every(w => has.has(w))) || {}).slug || ''; }; // did we take back our answer for it?
 return finder; };
@@ -739,9 +725,9 @@ while (i < p.length && n < hit.length) n += plain(p[i++]).replace(/ /g, '').leng
 return `<strong>${esc(p.slice(0, i))}</strong>${esc(p.slice(i))}`;
 }).join('');
 }
-const hint = (x, w, guess) => (x.slug
-? `<li><a class="row sug" href="${ROOT}is/${x.slug}/">${mini(guess ? '' : x.answer, rings[x.slug], picOf(x))}<span class="txt"><span class="n">${bold(x.name, w)}</span>${guess ? '<i class="soft">We checked this one</i>' : ''}</span>${guess ? '' : tag(x.answer)}</a></li>`
-: `<li><a class="row sug" href="${ROOT}code/?n=${x.barcode}${x.differs ? '&amp;differs' : ''}">${mini('', [0, 0], CODE)}<span class="txt"><span class="n">${bold(x.name, w)}</span><i>Automatic answer</i></span></a></li>`);
+const hint = (x, w) => (x.slug
+? `<li><a class="row sug" href="${ROOT}is/${x.slug}/">${mini(picOf(x))}<span class="txt"><span class="n">${bold(x.name, w)}</span><i class="soft">We checked this one</i></span></a></li>`
+: `<li><a class="row sug" href="${ROOT}code/?n=${x.barcode}${x.differs ? '&amp;differs' : ''}">${mini(CODE)}<span class="txt"><span class="n">${bold(x.name, w)}</span><i>Automatic answer</i></span></a></li>`);
 const lookUp = text => `${ROOT}code/?q=${encodeURIComponent(text.slice(0, 80))}`;
 function room() { // how many rows stand between the field and the keyboard
 const v = window.visualViewport, one = $('.sug', hits), h = one && one.offsetHeight || 52;
@@ -752,22 +738,22 @@ function show() {
 if (!now) return;
 const { text, w, ours, word, near } = now, all = near ? near : [...ours, ...others], most = room() - (word ? 1 : 0), first = all[0];
 hits.innerHTML = (near ? `<p class="which" tabindex="-1">${near.length ? `Nothing is called <strong>${esc(text)}</strong>. Close names:` : near.down ? 'No signal right now, so we can only search the snacks we have checked ourselves.' : `We know no snack called <strong>${esc(text)}</strong>. We can look it up for you.`}</p>` : '')
-+ `<ul class="rows sugs">${word ? `<li><a class="row sug" href="${ROOT}words/?word=${word.id}"><span class="txt"><span class="n"><mark${word.level === 1 ? '' : ' class="look"'}>${esc(word.word)}</mark></span><i class="soft">${esc(word.line)}</i></span></a></li>` : ''}${all.slice(0, most).map(x => hint(x, w, near)).join('')}</ul>`
++ `<ul class="rows sugs">${word ? `<li><a class="row sug" href="${ROOT}words/?word=${word.id}"><span class="txt"><span class="n"><mark${word.level === 1 ? '' : ' class="look"'}>${esc(word.word)}</mark></span><i class="soft">${esc(word.line)}</i></span></a></li>` : ''}${all.slice(0, most).map(x => hint(x, w)).join('')}</ul>`
 + (near ? `<div class="btns after">${near.down ? '' : `<a class="btn main wide" href="${lookUp(text)}">Look it up for me</a>`}<a class="btn${near.down ? ' main' : ''}" href="${ROOT}scan/">Scan the barcode</a><a class="btn" ${typeIt(text)}>Type its list</a></div>`
 : now.wait ? '' : `${ours.length > most ? `<p class="also"><button class="btn" type="button" data-all>All ${ours.length} we have checked</button></p>` : ''}<p class="also">Not here? <a href="${lookUp(text)}">Look it up</a> or <a href="${ROOT}scan/">scan the barcode</a>.</p>`);
 if ($('[data-all]', hits)) $('[data-all]', hits).onclick = () => { hits.innerHTML = `<ul class="rows">${ours.map(it => row(it)).join('')}</ul>`; now = null; $('a', hits).focus({ preventScroll: true }); };
 clearTimeout(timer);
 timer = setTimeout(() => {
 const n = Math.min(all.length, most);
-say.textContent = near ? `Nothing is called ${text}.${n ? ` ${n} close names are listed.` : ''} We can look it up for you.` : first ? `${n} ${n === 1 ? 'guess' : 'guesses'}. First: ${first.name}, ${first.slug ? SAY[first.answer].toLowerCase() : 'automatic answer'}.` : '';
+say.textContent = near ? `Nothing is called ${text}.${n ? ` ${n} close names are listed.` : ''} We can look it up for you.` : first ? `${n} ${n === 1 ? 'guess' : 'guesses'}. First: ${first.name}, ${first.slug ? 'we checked this one' : 'automatic answer'}.` : '';
 }, 700);
 }
 function number(text, typed) {
 const digits = text.replace(/\D/g, '').length, whole = gtin(text);
 if (typed && whole && digits > 11) later = setTimeout(() => { if (q.isConnected && q.value.trim() === text) $('.rows a.row', hits).click(); }, digits > 12 ? 60 : 450); // a whole number is as good as a scan; after twelve digits a thirteenth may still come
 const code = gtin(text), it = code && finder.byCode(code);
-if (it) { hits.innerHTML = `<ul class="rows sugs">${it.loose.includes(code) ? row(it, { code }) : hint(it, [])}</ul>`; say.textContent = it.loose.includes(code) ? `${it.name}. Check this pack: we have not compared its list with ours.` : `${it.name}, ${SAY[it.answer].toLowerCase()}.`; }
-else if (code) { hits.innerHTML = `<ul class="rows sugs"><li><a class="row sug" data-number href="${ROOT}code/?n=${code}">${mini('', [0, 0], CODE)}<span class="txt"><span class="n">Barcode <strong>${plainCode(code)}</strong></span><i>Automatic answer</i></span></a></li></ul>`; say.textContent = 'We have not checked this barcode ourselves yet. Press Enter for the automatic answer.'; }
+if (it) { hits.innerHTML = `<ul class="rows sugs">${it.loose.includes(code) ? row(it, { code }) : hint(it, [])}</ul>`; say.textContent = it.loose.includes(code) ? `${it.name}. Check this pack: we have not compared its list with ours.` : `${it.name}. We checked this one.`; }
+else if (code) { hits.innerHTML = `<ul class="rows sugs"><li><a class="row sug" data-number href="${ROOT}code/?n=${code}">${mini(CODE)}<span class="txt"><span class="n">Barcode <strong>${plainCode(code)}</strong></span><i>Automatic answer</i></span></a></li></ul>`; say.textContent = 'We have not checked this barcode ourselves yet. Press Enter for the automatic answer.'; }
 else {
 const n = text.replace(/\D/g, '').length;
 hits.innerHTML = `<p class="soft">${n < 8 || (n > 8 && n < 12) ? `That is ${n} numbers. Packs have 12 or 13, small ones 8. Type the small ones at both ends too.` : 'One of these numbers is off. Compare them with the pack once more.'}</p>`;
@@ -1186,7 +1172,7 @@ $('h1', m).focus({ preventScroll: true });
 const similar = name => {
 if (!finder || !name) return '';
 const s = finder.find(name, 3).filter(it => plain(name).includes(it.tokens[0]));
-return s.length ? `<section class="part"><h2>Similar ones we have checked</h2><p>Another flavor or size can have another list.</p><ul class="rows">${s.map(it => row(it, { tag: false })).join('')}</ul></section>` : '';
+return s.length ? `<section class="part"><h2>Similar ones we have checked</h2><p>Another flavor or size can have another list.</p><ul class="rows">${s.map(it => row(it)).join('')}</ul></section>` : '';
 };
 wait();
 try { await index(); } catch (e) { /* offline and never loaded: carry on */ }
