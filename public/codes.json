@@ -1,1 +1,1 @@
-{"v":1,"plans":{"Y":{"days":366,"hashes":["bed2734de4fc5049","f868e0b9ac4ed0cc"]},"M":{"days":31,"hashes":["71a117a15e932a61"]}}}
+{"v":2,"test":true,"kdf":{"name":"PBKDF2-SHA256","salt":"halalornah","rounds":200000},"plans":{"Y":{"days":366,"hashes":["a5f96f07f47b8055","76cca26c507b3839"]},"M":{"days":31,"hashes":["be245651a8516daf"]}}}

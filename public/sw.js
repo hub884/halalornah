@@ -1,4 +1,4 @@
-const V = '051634bb19', CORE = ["shell.html", "a/app.78f7d2d39f.js", "a/archivo.f97f4456dc.woff2", "a/index.13c8d0c29b.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.5cee6de3fc.json", "a/says.4dd017a680.json", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.5cee6de3fc.json";
+const V = 'c086e0ce29', CORE = ["shell.html", "a/app.95ff00a4cd.js", "a/archivo.f97f4456dc.woff2", "a/index.13c8d0c29b.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.281de450a4.json", "a/says.4dd017a680.json", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.281de450a4.json";
 const MINE = 'halal-or-nah ', HERE = MINE + V, PICS = 'halal-or-nah pictures', BASE = new URL('./', self.location).href;
 const at = p => new URL(p, BASE).href;
 let shell = null, pages = null;

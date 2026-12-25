@@ -320,47 +320,534 @@ return checks(d) ? d.padStart(13, '0') : '';
 return (d.length === 12 || d.length === 13) && checks(d) ? d.padStart(13, '0') : '';
 }
 const autoAnswer = (() => {
-const RANK = { HARAM: 3, MOST_LIKELY_HARAM: 2, IT_DEPENDS: 1 };
-const L = 'A-Za-z\\u00c0-\\u024f';
-const RULE = {
-gelatin: 'HARAM', 'kosher-gelatin': 'HARAM', collagen: 'HARAM', animal: 'HARAM', pork: 'HARAM', 'poultry-bacon': 'HARAM', lard: 'HARAM', tallow: 'HARAM',
-beef: 'HARAM', chicken: 'HARAM', lamb: 'HARAM', deli: 'HARAM', broth: 'HARAM', wine: 'HARAM', alcohol: 'HARAM',
-'cheese-enzymes': 'MOST_LIKELY_HARAM', enzymes: 'MOST_LIKELY_HARAM',
-carmine: 'IT_DEPENDS', shellac: 'IT_DEPENDS', 'vanilla-extract': 'IT_DEPENDS', extracts: 'IT_DEPENDS', 'drink-flavor': 'IT_DEPENDS', 'free-wine': 'IT_DEPENDS',
-'meat-flavor': 'IT_DEPENDS', 'sea-broth': 'IT_DEPENDS', 'soy-sauce': 'IT_DEPENDS',
-};
+const H = 'HARAM', M = 'MOST_LIKELY_HARAM', D = 'IT_DEPENDS', RANK = { [H]: 3, [M]: 2, [D]: 1 };
+const DOUGH = M; // enzymes outside cheese (bread, buns, tortillas) with no source named: the same as in cheese. D here makes them IT DEPENDS
 const SAY = {
 cut: 'The list looks cut off. Turn the pack until the whole list is in the picture.',
+blur: 'Some words are hard to read. Hold the pack flat and try again.',
 short: 'That is too little for an answer. We need the whole ingredient list.',
 language: 'This list is not in English, so we cannot read it yet.',
 empty: 'There is no ingredient list here yet.',
+lost: 'We found no ingredient list in this text. Look for the word \u201cIngredients\u201d on the pack.',
 };
-function nothing(none, count) { return { answer: null, line: SAY[none], deciders: [], none, count }; }
-function count(text) {
-return text.replace(/\bcontains?\b[^:,;]*:?/gi, ',').split(/[,;:()\[\]{}\n]|\band\b|&/i).filter(x => /[A-Za-z]{2}/.test(x)).length;
+const set = s => new Set(s.trim().split(/\s+/));
+const FOOD = set(`
+acacia acai acerola acesulfame acetate acetic acetylated acid acids adipic agar agave alanine alginate allspice almond almonds aloe alpha amaranth amino ammonium amylase anchovies anchovy
+anise annatto apple apples applesauce apricot apricots arabic arginine aronia arrowroot artichoke artichokes arugula ascorbate ascorbic ascorbyl ashwagandha asparagus aspartame aspartate
+aspartic avocado azodicarbonamide bacillus bagel baking balsamic bamboo banana bananas barley basil bay bean beans bee beeswax beet beetroot beets bell benzoate benzoic bergamot berries
+berry beta betaine bha bht bicarbonate bifidobacterium bifidum biotin biscuit biscuits blackberries blackberry blackcurrant blackstrap blue blueberries blueberry bok bran brazil bread
+breadcrumbs breading broccoli bromelain brownie brussels buckwheat bulgaricus bulgur bun buns butter butterfat buttermilk butteroil butterscotch cabbage cacao cactus caffeine cake calcium
+calendula candied candy cane canola cantaloupe capers capsaicin capsanthin capsicum caramel caraway carbon carbonate carbonated cardamom carnauba carnitine carnosine carob carotene carotenes
+carotenoids carrageenan carrot carrots casein caseinate caseinates cashew cashews cassava cassia cauliflower cayenne celery cellulose cereal chamomile chana chard cherries cherry chestnut
+chia chickpea chickpeas chicory chile chiles chili chilies chilli chipotle chips chive chives chlorella chloride chlorophyll chlorophyllin chocolate cholecalciferol choline choy chromium
+churro cider cilantro cinnamon citral citrate citrates citric citrus clove cloves co2 cobalamin cocoa coconut coconuts cod coffee cola colby color coloring colors colour colouring colourings
+colours concord condensed confectioner confectioners cookie cookies copper coriander corn cornflour cornmeal cornstarch cottonseed couscous cowpea cracker crackers cranberries cranberry
+cream creamer creatine creme crisps croutons crumb crumbs crust cucumber cucumbers culture cultured cultures cumin cupcake curcumin currant currants curry custard cyanocobalamin cysteine
+daikon dairy date datem dates dextrin dextrose diacetate diacetyl dicalcium diglyceride diglycerides dill dimethylpolysiloxane dioxide dipotassium disodium donut donuts dough doughnut
+doughnuts dragonfruit dressing durum dye dyes echinacea edamame edta egg eggplant eggs elderberry endive enzyme enzymes erythorbate erythorbic erythritol espresso ester esters ethoxylated
+ethyl eucalyptus evaporated extract extractive extractives extracts faba farina farro fat fats fatty fava fennel fenugreek ferment ferments ferric ferrous fiber fibers fibre fig figs fish
+flakes flavanols flavonoids flavor flavoring flavorings flavors flavour flavouring flavourings flavours flax flaxseed flour flours fluoride folate folic freekeh frosting
+fructooligosaccharides fructose fruit fruits fudge fumarate fumaric garbanzo garlic gellan ghee gherkins ginger gingerbread ginkgo ginseng glucoamylase gluconate glucono glucosamine glucose
+glucoside glucuronolactone glutamate glutamic glutamine gluten glycerides glycerin glycerine glycerol glyceryl glycine glycol glycoside glycosides goji gooseberry graham grain grains grams
+granola grape grapefruit grapes grapeseed groundnut guajillo guanylate guar guarana guava gum gums habanero halibut hazelnut hazelnuts hemp herb herbal herbs hesperidin hexametaphosphate
+hibiscus hominy honey honeydew hops horseradish hummus hydrochloric hydrochloride hydroxide hydroxypropyl icing inosinate inositol inulin invertase iodate iodide iodine iodized iron
+isoleucine isomalt isomaltooligosaccharide isomaltulose jackfruit jalapeno jalapenos jam jasmine jelly jicama juice juices jujube kale kamut karaya kelp kernel kernels ketchup kidney kiwi
+kiwifruit kola konjac kumquat lactase lactate lactic lactobacillus lactococcus lactose lactylate lake lakes lauryl lavender leaf leavening lecithin lecithins leek leeks leghemoglobin legume
+lemon lemongrass lemons lentil lentils lettuce leucine licorice lima lime limes linoleic linolenic linseed liquorice longan lupin lutein lychee lycopene lysine lysozyme maca macadamia
+macadamias macaroni mace magnesium maize malic malt malted maltitol maltodextrin maltodextrins maltol maltose mandarin manganese mango mangoes mangos mannitol maple margarine marinara
+marjoram marshmallow marshmallows masa matcha mayonnaise meal melatonin melon menadione menthol meringue metabisulfite methionine methyl methylcellulose methylcobalamin milk milkfat millet
+mineral minerals mint miso molasses molybdate molybdenum monk monocalcium monoglyceride monoglycerides monohydrate mononitrate monophosphate monopotassium monosodium monostearate moringa
+mozuku mung mushroom mushrooms mustard natamycin nectar nectarine neotame niacin niacinamide nisin nitrate nitrates nitrite nitrites noodle noodles nopal nori nougat nut nutmeg nutritional
+nuts oat oatmeal oats oil oils okra oleic olein oleoresin oleoresins oligofructose oligosaccharide oligosaccharides olive olives omega onion onions oolong orange oranges oregano orris
+orthophosphate oxide palm palmitate palmitic panax pandan panko panthenol pantothenate pantothenic papain papaya paprika parsley parsnip passion passionfruit pasta paste pastry pea peach
+peaches peanut peanuts pear pears peas pecan pecans pectin peel pepper peppercorn peppercorns peppermint peppers perilla periodate peroxide persimmon pgpr phenylalanine phosphate phosphated
+phosphates phosphatide phosphatidylserine phospholipids phosphoric phosphorus phytonadione pickle pickles pie pimento pimiento pine pineapple pineapples pistachio pistachios pita pizza
+plantain plantains plum plums poblano pollock polydextrose polyglycerol polyols polyphosphate polyphosphates polysorbate pomegranate popcorn poppy potassium potato potatoes powder
+preservative preservatives pretzel pretzels probiotic probiotics propionate propionic proprionate propyl propylene protein proteins prune prunes psyllium pudding puffs pulp pulses pumpkin
+puree purees pyridoxine pyrophosphate quillaia quillaja quince quinine quinoa radish raisin raisins ranch rapeseed raspberries raspberry rebaudioside red relish resin retinol retinyl
+rhamnosus rhubarb riboflavin ribonucleotide ribonucleotides ribose rice ricinoleate ricotta romaine rooibos root roots rosehip rosehips rosemary rosin rutabaga rye saccharin saccharomyces
+safflower saffron sage salad salba salmon salsa salt salts sardine sardines sauce sauces sauerkraut savory scallion scallions sea seasoning seasonings seaweed seed seeds selenate selenite
+selenium semolina serine serrano sesame sesbania shallot shallots shea shortening silica silicate silicoaluminate silicon skyr soda sodium sorbate sorbic sorbitan sorbitol sorghum sorrel
+soup soy soya soybean soybeans spearmint spelt spice spices spinach spirulina sprinkles sprouts squash stabiliser stabilisers stabilizer stabilizers starch starches stearate stearic stearoyl
+stearyl sterols stevia steviol strawberries strawberry streptococcus succinate succinic sucralose sucrose sugar sugarcane sugars sulfate sulfite sulfites sulfur sulphate sulphite sulphites
+sultanas sumac sunflower sweetener sweeteners sweetpotato syrup syrups tabasco taco tagatose tahini tajin tamarind tangerine tapioca taro tarragon tartar tartaric tartrate tartrazine tarts
+taurine tbhq tea teff tempeh tetrasodium textured thaumatin theanine theobromine thermophilus thiamin thiamine thiocyanate threonine thyme tilapia titanium toast tocopherol tocopherols
+tocopheryl toffee tofu tomatillo tomatillos tomato tomatoes topping tortilla tortillas torula tragacanth treacle trehalose tricalcium triglyceride triglycerides trimagnesium triphosphate
+tripolyphosphate tripotassium trisodium tristearate trout truffle tryptophan tuna turbinado turmeric turnip tyrosine ubiquinol urea valerian valine vanilla vanillin variegate vegetable
+vegetables verbena vermicelli vinegar vitamin vitamine vitamins wafer wafers waffle wakame walnut walnuts wasabi water watercress watermelon wax waxes wheat wheatgerm wheatgrass whey
+wintergreen worcestershire xanthan xylanase xylitol xylose yam yams yeast yellow yerba yoghurt yogurt yolk yolks yucca yuzu zein zest zinc ziti zucchini
+`), SAID = set(`
+a about above acidity acidulant active add added adding adds adjust agent agents aid aids alkali alkalized all allergen allergens allergies allergy also alternative aluminum american amount
+amounts an and anhydrous animals anti anticaking antioxidant antioxidants any approx approximately are aroma artificial artificially as asadero asiago asian aspergillus assorted at bacterial
+baked barrel barrels base based batch be beefsteak been beverage beverages binder bioengineered bison bite bites bits bitter bittersweet black bleached blend blended blends blood bold bone
+bones bottle bottled bouillon bovine brand breakfast breast breasts brewed brewer brewers brie bright brine brown bulk bulking burger burgers by caking calf calories can card care carrier
+case casing casings cask cells certified chain chewy chilled chopped chunk chunks chunky clam clams classic clean clear clouding cloudy coarse coarsely coated coating coatings cold colored
+coloured combination comes complex concentrate concentrated concentrates conditioner conditioners confectionery contain contained container containing contains contents controlled cook
+cooked cooking cool core cottage country cow cow's cows crab crabmeat crabs cracked creamy crisp crisped crispy crop crops crunchy crushed crustacean crustaceans crystal crystalline
+crystallized crystals cubes cultivated curd curds cured cut cutting daily dark deactivated defatted degermed degerminated deglet dehydrated delicious deodorized derivative derivatives
+derived diced diet dietary different digest dipping distilled dl double down drained dried drink drinks drops dry dusted dusting dusty each edible effect either electrolytes elk emulsified
+emulsifier emulsifiers emulsifying energy english enhance enhanced enhancer enhancers enriched enrichment enrobed equipment except expeller extra extracted extraction extruded facility fair
+family farm farmers farms fermentation fermented feta filled filling filtered fine finely finishing fire firming flake flaked flat flavored flavorful flavoured foaming follow following food
+foods for form formula formulation fortified found fraction fractionated free freeze french fresh freshly freshness fried friendly from frozen full fully fungal garden gel gelling
+genetically glaze glazing global goat gold golden good goose gouda gourmet grade granular granulated grass grated greek green grey grilled ground grown guo halal half hamburger hamburgers
+han hard harvest havarti hearts heat heavy hen hens high highly himalayan homemade homogenized hot hulled human humectant hydrated hydrogenated hydrolysed hydrolyzed ice if imitation
+imported improver improvers in inactivated inactive included includes including individually inert information infused ingredient ingredients inner instant instantized interesterified into
+invert irradiated is isolate isolated isolates it italian its itself japanese jerky jumbo just kettle kid kombucha korean kosher lamp land large layer layered lean least leavened less level
+light lightly lipases liquid liquor little live liver livers lobster local long loss low lower lowfat luo made maintain maintains make makes manufactured manufacturer manufacturing marinade
+marinated mascarpone mass may mechanically medium melt mexican microbial microcrystalline microencapsulated micronutrients mild milled mini minor mix mixed mixes mixture modified moist
+moisture mollusk mollusks mono more most multigrain mussel mussels natural naturally nature neat neufchatel neutral new nitrogen no non nonfat nonhydrogenated nonpareil nonpareils not
+nuggets number nutrient nutrients nutrition octopus of off old on one only or organic organically original other our outer over overlay own oxidation oxidized oyster oysters pack packaged
+packaging packed pan parboiled park part partially partly parts pasteurised pasteurized patties patty pearl pecorino peeled per percent permitted pheasant piece pieces pig pigs pink pitted
+plain plant plants plasma plus popped porcine portion pouch poultry powdered prawn prawns pre precooked pregelatinized premium preparation prepared preserve preserved preserves preserving
+pressed prevent process processed processes processing produced product products promote propellant protease proteases protect protected protecting provide provides puffed pure purified
+quail quality quick rabbit raising raw ready real recipe reconstituted reduce reduced reducing reef refined refiners refresher refrigerated regular regulator regulators rehydrated released
+removed rendered rennets replacer restored retain retaining retains retention rib ribs rich ripe ripened rippled roast roasted rolled romano round rubbed runny salted same sauteed scallop
+scallops seafood seal seasonal seasoned sediment seedless select self semi semisweet separated separation sequestrant serve serves serving set shake sheep shell shelled shellfish shells
+shredded shrimp shrimps sifted significant significantly silky simple single skim skimmed skin skinless skins slice sliced slices slightly slivered slow small smoke smoked smoky smooth snack
+snacks soaked soft solids soluble solution some sour source sources southwest sparkling special spicy spirit spirits split sprayed spread spreadable spring sprouted square squid stabilised
+stabilized stable standardized starter steak steaks steam steamed steeped stick sticking stomach stone stoneground strained strips stuffed style such sulfured sulphured summer sun superfine
+supplement supplements surface sustainable sustainably sustained sweet sweetened swine swirl swiss synthesized synthetic system table tart taste tasting tasty temperature tenderizer
+tenderloin tested texture texturized texturizer than that the their them these thick thickened thickener thickeners thigh thighs thin this those tiny to toasted total traces traditional
+trans tree triple trivial tropical type types ultra ultrafiltered unbleached uncooked uncured under unenriched unfiltered unmodified unpasteurized unpeeled unrefined unsalted unsulfured
+unsulphured unsweetened up use used uses using vacuum value variety various vegan vegetarian venison vine vines virgin vit vital vodka volume warm washed we wet whipped whipping white whites
+whole wholegrain wild will wing wings winter with within without wood x yard year york you young your zabiha zabihah
+`), ABROAD = set(`
+aceite acido acidos acqua acucar agua ail algodon almidon amido amidon arome aromen aromes artificiel artificiels au aus aux avec azeite azucar backpulver bakpoeder beurre bevat bevatten
+bicarbonato blanco ble bloem boter burro cacahuate cacahuates cacahuetes calcio canela cebola cebolla citrico citrique citronensaure cloruro colorant colorante colorantes colza com con
+concentrado conservador conservante conservantes conservateur contem contener contenere contenir contiene contienen contient crema cukier curcuma da das de degli dei del della den der des
+deshidratada deshidratado di die do dos du ei eier ein eine el em emulgator emulgatoren emulsifiant emulsifiants emulsionante emulsionantes en enriquecida enriquecido enthalt entier epices
+ernte especias est et extracto extrait farine farinha fecula fermento fett fette fiocchi fleur fluide fosfato frumento fur gerste girasol girassol glucosa glutamato goma graisse grano gras
+grasa grasas gruau hafer harina hecho hefe het huevo huevos huile hydrogenee hydrogenees ingrediente ingredienten ingredientes ingredienti jarabe jodium jugo jus kakao kakaobutter kakaomasse
+kan kann kochsalz koolzaadolie la lactosuero lait las latte leche lecithine lecitina leite levadura levure lievito lo los magermilchpulver maicena mais maiz maltodextrina manteiga
+mantequilla masse mehl melk mielie milch milchpulver mit mjolk mleko modificada modificado modifie modifiee moutarde naranja natur naturales naturel naturelle naturelles naturels naturliche
+nicht nitrito noisettes noix oder oeuf oeufs oignon ol olej oleo olio ou ovos palma palme palmol paprikapulver pasteurise patata peut pfeffer pflanzliche pflanzliches pimenta pimienta pode
+poden poivre polvere polvo pomme pommes por poudre pour pszenna puede pulver puo queso raapolie rapsol riz roggen rohr sabor sabores saborizante saborizantes sal sale salz sauerungsmittel
+saure saureungsmittel schlagsahne seigle sel sem senf siero sin sirop socker sodio soia soja sojabohnen sojalecithin sojasauce sol sonnenblumenol soro sucre sucres sucro suero suiker sulfato
+tarwe tarwebloem tarwemeel tomate tomates tournesol tracce trazas trigo un una und uova vatten vegetais vegetal vegetale vegetales vegetali vehnajauho verdickungsmittel vetemjol vitamina
+vitaminas vitaminen vitamines volle vollmilchpulver von wasser weizen weizenmehl zout zucchero zucker zumo zwiebel zwiebeln
+`);
+const STRICT = {};
+for (const w of set('gelatin gelatine gelatins collagen pork bacon ham hams lard tallow suet beef chicken turkey meat meats broth stock sausage sausages pepperoni salami prosciutto mutton lamb veal duck animal alcohol ethanol wine wines beer rum bourbon brandy liqueur whiskey vodka tequila sherry cognac')) STRICT[w] = H;
+for (const w of set('rennet pepsin lipase enzyme enzymes cheese cheeses cheddar parmesan mozzarella provolone')) STRICT[w] = M;
+for (const w of set('carmine cochineal shellac')) STRICT[w] = D;
+const HIDDEN = /[\u00ad\u200b-\u200f\u2060\ufeff_]/;
+const PLAIN = { '\u2018': "'", '\u2019': "'", '\u2010': '-', '\u2011': '-', '\u2012': '-', '\u2013': '-', '\u2014': '-', '\u2212': '-', '\u2022': ',', '\u00b7': ',', '\u25cf': ',', '\u25aa': ',', '\u2023': ',', '\u25e6': ',',
+'\u3001': ',', '\u3002': '.', '\u3010': '(', '\u3011': ')', '{': '(', '}': ')', '|': ',', '\u2026': '...', '\ufb01': 'fi', '\ufb02': 'fl', '\u0153': 'oe', '\u0152': 'OE', '\u00e6': 'ae', '\u00c6': 'AE', '\u00df': 'ss', '\u00f8': 'o', '\u00d8': 'O', '\u0131': 'i', '\u0142': 'l', '\u0141': 'L' };
+function read(text) {
+let t = '', at = [];
+const put = (s, i) => { for (const c of s) { t += c; at.push(i); } };
+for (let i = 0; i < text.length; i++) {
+const c = text[i], n = c.charCodeAt(0);
+if (HIDDEN.test(c)) continue;
+if (c === '&' && /^&amp;/i.test(text.slice(i, i + 5))) { put('&', i); i += 4; continue; }
+if (PLAIN[c]) put(PLAIN[c], i);
+else if (c === '\n' || c === '\r') put('\n', i);
+else if (/\s/.test(c)) put(' ', i);
+else if (n > 0xff00 && n < 0xff5f) put(String.fromCharCode(n - 0xfee0), i);
+else if (n >= 0xc0 && n < 0x250) put(c.normalize('NFD')[0], i);
+else put(c, i);
+}
+const drop = [];
+for (const m of t.matchAll(/([a-z]+)(-?)[ ]*\n\s*(?=([a-z]+))/gi)) {
+const a = known(m[1]), b = known(m[3]), one = known(m[1] + m[3]), s = m.index + m[1].length;
+if (m[2] && (one || !(a && b))) drop.push([s, m.index + m[0].length]);
+else if (m[2]) drop.push([s + 1, m.index + m[0].length]);
+else if (one && !a && !b) drop.push([s, m.index + m[0].length]);
+}
+if (drop.length) {
+let u = '', from = 0; const to = [];
+for (const [s, e] of [...drop, [t.length, t.length]]) { u += t.slice(from, s); for (let i = from; i < s; i++) to.push(at[i]); from = e; }
+t = u; at = to;
+}
+return { t, at };
+}
+const has = w => FOOD.has(w) || SAID.has(w) || STRICT[w] !== undefined;
+const ENDS = [[/s$/, ''], [/es$/, ''], [/ies$/, 'y'], [/ed$/, ''], [/ed$/, 'e'], [/ing$/, ''], [/ing$/, 'e'], [/ly$/, '']];
+function known(w) {
+w = w.toLowerCase().replace(/'s?$/, '');
+return has(w) || ENDS.some(([a, b]) => a.test(w) && has(w.replace(a, b)));
+}
+const CHEMICAL = /(?:ate|ide|ite|ose|ium|ine|ic|yl|ol|ase|ene|one|ein|in|phyll|berry|berries|root|seeds?|wheat|milk|cream|corn|nuts?|fruits?|beans?|leaf|grass|melon)$/;
+const tokens = (t, s, e) => [...t.slice(s, e).matchAll(/[a-z0-9]+(?:'[a-z]+)?/gi)].map(m => ({ w: m[0].toLowerCase(), s: s + m.index, e: s + m.index + m[0].length }));
+function apart(a, b, max) {
+if (Math.abs(a.length - b.length) > max) return max + 1;
+let row = [...Array(b.length + 1).keys()];
+for (let i = 1; i <= a.length; i++) {
+const next = [i];
+for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+row = next;
+}
+return row[b.length];
+}
+const shape = w => w.replace(/0/g, 'o').replace(/[1l]/g, 'i').replace(/5/g, 's').replace(/8/g, 'b').replace(/3/g, 'e').replace(/4/g, 'a').replace(/[69q]/g, 'g').replace(/rn/g, 'm').replace(/vv/g, 'w');
+const SHAPES = Object.keys(STRICT).map(w => [w, shape(w)]);
+function near(w) {
+if (w.length < 3 || known(w) || /^\d+[a-z]{0,3}$|^[a-z]\d+$/.test(w)) return '';
+const x = shape(w);
+for (const [k, y] of SHAPES) if (x === y || (k.length > 3 && apart(x, y, k.length > 7 ? 2 : 1) <= (k.length > 7 ? 2 : 1))) return k;
+return '';
+}
+const rx = s => new RegExp(`(^|[^0-9a-z])(?:${s.replace(/ \?/g, '\\s*').replace(/ /g, '\\s+')})(?![0-9a-z])`, 'gi');
+function each(re, t, go) {
+re.lastIndex = 0;
+for (let m; (m = re.exec(t));) { const s = m.index + m[1].length, e = m.index + m[0].length; if (e > s) go(s, e, t.slice(s, e)); else re.lastIndex++; }
+}
+const HEADS = rx('(?:(?:other|active|inactive|medicinal|non-medicinal) )?(?:ingredients?(?: list| statement| declaration)?|ingredientes|ingredienti|ingredienten|ingredienser|zutaten|innehall|skladniki|bestanddelen|sastojci|sestavine|icindekiler)');
+const STOP = rx("(?:distributed|distr|manufactured|mfd|mfg|packed|packaged|produced|made|imported|marketed|sold|prepared|baked|roasted)\\.? (?:exclusively |only |and (?:distributed|packed|packaged|sold|marketed) )?(?:by|for)|dist\\.? by|(?:nutrition|supplement) facts|nutrition(?:al)? information|serving size|servings? per|amount per serving|% daily value|net (?:wt|weight)|keep (?:refrigerated|frozen|in|cool|dry)|refrigerate after|store (?:in|at|below|unopened|frozen|refrigerated)|best (?:by|before|if|when)|use by|sell by|exp(?:iry)? date|www|https?|visit (?:us|our)|call (?:us|toll|1)|toll free|questions|customer service|product of|made in(?! (?:an?|the|our|shared) )|all rights reserved|please recycle|scan here");
+const COOK = rx('(?:cooking |heating |preparation |baking |microwave )?(?:directions|instructions)|preheat|how to|serving suggestions?|recipes?(?: ideas?)?|warnings?|cautions?|not (?:recommended|intended|suitable) for|consult your|perfect (?:for|with)|great (?:for|with|on)|enjoy|try (?:it|with|our|these)');
+const NOTE = rx('(?:may|might|could) (?:also |still )?contain(?: traces? of)?|facilit(?:y|ies)|equipment|(?:same|shared) (?:production )?(?:lines?|machines?|machinery|kitchens?|plant|fryers?|oil)|in an? (?:plant|factory|bakery|kitchen|building) (?:that|which|where|with)|also (?:process|handle|pack|make|produce)[a-z]*');
+const ALLERGEN = 'bioengineered|wheat|milk|dairy|soy|soya|soybeans?|eggs?|peanuts?|tree|nuts?|almonds?|cashews?|walnuts?|pecans?|hazelnuts?|pistachios?|macadamias?|coconuts?|fish|shellfish|crustaceans?|sesame|gluten|barley|rye|oats?|mustard|celery|lupin|sulph?ites?|sulfites?|phenylalanine|caffeine|lactose';
+const ALLERGY = rx(`(?:contains?|allergens?(?: information| advice| info| statement)?|allergy (?:information|advice|info))\\s*:?\\s*(?:contains?\\s*:?\\s*)?(?:(?:${ALLERGEN}|and|or|ingredients?|food|derivatives?|products?)[\\s,&/:()]*)+(?=[.*\\n]|$|(?:made|may|manufactured|produced|processed|distributed|packed|net|product|this)\\b)`);
+const HALAL = /\b(?:halal|zabihah?|dhabihah?)\b/i, UNHALAL = /\b(?:non|not|no|isn't|never|without)[- ]+(?:[a-z]+ ){0,2}(?:halal|zabihah?|dhabihah?)\b/i;
+const says = s => HALAL.test(s) && !UNHALAL.test(s);
+const only = s => says(s) && !/[a-z]/i.test(s.replace(/\b(?:halal|zabihah?|dhabihah?|certified|certification|approved|slaughtered|hand|cut|sourced?|sources|from|by|the|an?|animals?|is|are|all)\b/gi, ''));
+const PIG = /\b(?:pork|porcine|pigs?|swine|hogs?)\b/i, LAND = /\b(?:beef|bovine|cows?|cattle|cowhide|pork|porcine|pigs?|swine|chicken|poultry|animals?|calf|kid|lamb|sheep|goat)\b/i, FISH = /\b(?:fish|tilapia|cod|pollock|salmon|carp|catfish|pangasius|marine|seaweed)\b/i;
+const FINE = '(?:microbial|microbially|vegetable|vegetarian|vegan|plant|fungal|bacterial|yeast|synthetic|non[- ]?animal|fermentation|fermented|fermentation[- ]produced)';
+const BEFORE = new RegExp(`${FINE}[- ]*(?:derived|based|sourced?|produced)?(?:\\s*(?:,|and|or|&|/|and/or)\\s*${FINE}[- ]*(?:derived|based|sourced?|produced)?)*\\s*$`, 'i'), BEHIND = new RegExp(`\\b${FINE}\\b`, 'i');
+const FINE_ENZYME = /^(?:[a-z]+ ){0,2}(?:amylases?|glucoamylase|invertase|papain|bromelain|lactase|lysozyme|transglutaminase|xylanase|cellulase|hemicellulase|pectinase|asparaginase|phytase|glucose oxidase|catalase|ficin|actinidin)(?: enzymes?)?$/i;
+const X = "(?:pork|gelatine?|lard|alcohol|meat|beef|chicken|animal(?: products?| ingredients?| fats?| rennet)?|rennet|enzymes)";
+const SAFE = [
+"(?:chicken|duck|turkey|hen|quail|goose|poultry)(?:'s)? eggs?(?: whites?| yolks?)?",
+'(?:vegetable|vegan|vegetarian|veggie|mushroom|meatless|plant[- ]based|not?[- ](?:chicken|beef)|chickenless|beefless) (?:bouillon|broth|stock|consomme|suet|lard|tallow|fat|collagen)(?: cubes?| powder| base)?',
+'(?:fish|marine|vegan|plant) collagen(?: peptides?| protein)?', '(?:fish|pin|small) bones?',
+'(?:fish|shrimp|walnut|pecan|almond|cashew|peanut|pistachio|macadamia|nut|sunflower(?: seed)?|pumpkin(?: seed)?|fruit|mango|avocado|tomato|surimi|scallop|conch|squid|white ?fish|tuna|salmon|cod|pollock|sea|melon|watermelon) meats?',
+"steak-cut", "frank'?s'? red ?hot", "(?:wine|beer|brewer'?s?'?|distiller'?s?'?|champagne|sake) yeasts?", 'wine grapes?',
+'(?:poly ?vinyl|fatty|wool) alcohols?', '(?:distilled )?alcohol vinegars?', 'vinegars? (?:made )?(?:from|of) (?:[a-z]+ )?(?:alcohol|wine|sherry)', '(?:(?:red|white|rice) )?wine (?:and|&|or) (?:balsamic|rice|cider|apple cider) vinegars?',
+`(?:does not|doesn't|do not|don't|never|not) (?:contain|include|use|have)(?: any)? ${X}(?:(?:,|,? or|,? nor|,? and) ${X})*`, `(?:not|no) ${X}`,
+'imitation (?:crab|lobster|shrimp|scallops?)(?: meat)?', 'enzymatic(?:ally)?',
+].map(rx);
+const SLAUGHTER = 'Halal only when the animal was slaughtered the halal way. The label does not say.', DRINK = 'A drink with alcohol.', SEA = 'From the sea, but not a fish. Muslims differ on it.';
+const NOT_MEAT = /^\s*(?:seasoning|spices?|sauce|style|mix|rub|flavou?r\w*|buns?|rolls?|relish|dill|pickles?|chips|helper|dressing)\b/i;
+const OWN = [
+[H, 'pork', 'Meat from a pig.', 'tonkotsu|chashu|char ?siu|porchetta|fat ?back|lardo|culatello|cotechino|trotters|ham hocks?|carne al pastor'],
+[H, 'blood', 'Blood is haram.', "(?:(?:beef|bovine|pork|porcine|pig'?s?|chicken|dried|cow) )*blood(?: plasma| meal)?|(?:bovine |porcine |blood )plasma|ha?emoglobin|black pudding|morcilla", null, /^\s*oranges?\b/i],
+[H, 'meat', SLAUGHTER, "(?:(?:wild|ground|dried|cooked|smoked|minced) )*(?:rabbit|elk|deer|reindeer|ostrich|emu|kangaroo|alligator|crocodile|capon|poussin|guinea fowl|fowl|hens?)(?: (?:meat|jerky|steaks?|fat))?|(?:camel|horse|buffalo|turtle|bear|moose|frog)[- ](?:meat|jerky|steaks?|legs?)|ground buffalo|giblets?|gizzards?|sweetbreads?|offal", null, /^\s*(?:of the|house)\b/i],
+[H, 'meat', SLAUGHTER, 'goat(?: meat)?', null, /^\s*(?:'s|milk|cheese|butter|cream|yogurt|whey|kefir|dairy|gouda|cheddar|feta|brie|horn)/i],
+[H, 'meat', SLAUGHTER, 'hamburgers?|cheeseburgers?|cheese ?steaks?|beef ?burgers?|gyros?(?: meat)?|shawarma|doner(?: kebab)?|kebabs?|kabobs?|barbacoa|birria|cecina|machaca|biltong|droewors|bresaola|haggis|merguez|lap cheong|pemmican|carne(?: asada| seca)?|pollo|viande|boeuf|poulet|fleisch|rindfleisch|cold cuts|corned beef', null, NOT_MEAT],
+[H, 'pork', 'Meat from a pig.', 'schweinefleisch|schinken|saindoux|jambon|maiale'],
+[H, 'drink', DRINK, 'liquors?', /(?:chocolate|cocoa|cacao|steep|malt|coffee)\s+$/i],
+[H, 'drink', DRINK, 'spirits?', /(?:distilled|neutral|grain|grape)\s+$/i, /^\s*vinegars?\b/i],
+[H, 'drink', DRINK, 'malt beverages?', /non[- ]?alcoholic\s+$/i],
+[H, 'drink', DRINK, "irish cream|baileys|frangelico|chambord|sangria|mead|hard (?:seltzer|lemonade|kombucha)|shao ?xing|shao hsing|huangjiu|baijiu|shochu|makgeolli|arrack|ouzo|sambuca|pastis|pernod|anisette|cachaca|pisco|armagnac|calvados|zinfandel|sauternes|moscato|malbec|tempranillo|syrah|shiraz|brandied|advocaat|drambuie|galliano|jagermeister|guinness|bacardi|hennessy|jack daniel'?s|jim beam|cerveza|vino", null, /^\s*(?:flavou?r|vinegar)\w*/i],
+[D, 'barrel', 'Aged in a barrel that held alcohol. The label does not say if any of it is left.', '(?:bourbon|whiske?y|scotch|rum|wine|brandy|tequila|cognac|sherry|beer)[- ](?:barrel|cask|oak)(?:s|ed)?(?:[- ]aged)?|aged in (?:[a-z]+ ){0,3}(?:bourbon|whiske?y|rum|wine|brandy|tequila|cognac|sherry) (?:barrels?|casks?)'],
+[D, 'trace', 'The label says there is only a little alcohol in it.', '(?:less than|under|below|up to|maximum|max) \\d[\\d.]* ?%(?: [a-z]+){0,2} alcohol|traces?(?: amounts?)?(?: of)? alcohol|naturally occurring alcohol'],
+[D, 'kombucha', 'A fermented drink. It holds a little alcohol by nature.', 'kombucha|kvass|tepache'],
+[D, 'bitters', 'Mostly made with alcohol. The label does not say.', '(?:(?:aromatic|angostura|cocktail|orange) )*bitters'],
+[D, 'vanilla', 'The taste of vanilla beans, pulled out with alcohol.', '(?:pure |natural )*(?:vanilla(?: beans?)? extractives?|extractives? of vanilla(?: beans?)?)'],
+[D, 'sea', SEA, '(?:(?:dried|cooked|smoked) )*(?:clams?|shrimps?|prawns?|crabs?|crab ?meat|lobsters?|crawfish|crayfish|langoustines?|langostinos?|oysters?|mussels?|scallops?|squid|octopus|calamari|cuttlefish|abalone|conch|whelks?|krill|snails?|escargots?|sea cucumbers?|sea urchins?|cockles?|periwinkles?)(?: (?:meat|juice|extract|sauce|paste|powder|oil))?', /imitation\s+$/i, /^\s*(?:apples?|mushrooms?|crackers?|shells?|plants?|boil|seasoning)\b/i],
+[D, 'insect', 'Made from insects. Scholars differ on it.', '(?:crickets?|mealworms?|grasshoppers?|chapulines|silkworms?|insects?)(?: (?:powder|flour|protein|larvae|pupae))?'],
+[D, 'manteca', 'A fat that is often from a pig. The label does not say.', 'manteca', null, /^\s*(?:vegetal|de (?:cacao|cerdo|puerco|cacahuate))\b/i],
+[D, 'other', 'Often from an animal. The label does not say.', 'chondroitin(?: sulfate)?|castoreum|civet|ambergris|musk|mincemeat|glandulars?'],
+[D, 'other', 'Often made from shellfish. The label does not say.', 'glucosamine(?: (?:sulfate|hydrochloride|hcl))?'],
+].map(([level, kind, why, words, before, behind]) => ({ level, kind, why, re: rx(words), before, behind }));
+const NAMED = 'cheddar|chedder|mozzarella|mozarella|mozzarela|parmesan|parmesean|parmigiano(?:[- ]reggiano)?|(?:pecorino )?romano|pecorino|gouda|provolone|asiago|havarti|feta|brie|camembert|gorgonzola|roquefort|stilton|muenster|monterey jack|monterrey jack|pepper ?jack|colby(?:[- ]jack)?|gruyere|emmental(?:er)?|manchego|edam|cotija|queso(?: (?:fresco|blanco|quesadilla|anejo|oaxaca|dip))?|halloumi|fontina|burrata|limburger|raclette|jarlsberg|boursin|velveeta|fromage|formaggio|cheesecake';
+const YOUNG = 'cream cheese|neufchatel(?: cheese)?|cottage cheese|farmers?\'?s? cheese|ricotta(?: cheese)?|mascarpone(?: cheese)?|quark|paneer';
+const CHEESE = rx(`(?:(?:sharp|mild|extra|aged|white|yellow|hard|shredded|grated|low[- ]moisture|part[- ]skim|pasteurized|process(?:ed)?|dried|dehydrated|natural|real|organic|nonfat|low[- ]fat|reduced[- ]fat|enzyme[- ]modified|goat|sheep|blue|bleu|swiss|american|jack|italian|mexican|string|granular|imitation|(?:${NAMED})(?:,? and|,| &)?) )*(?:${YOUNG}|cheeses?(?: powders?| curds?| crumbles| blend| product| food| sauce)?|${NAMED})(?: cheeses?(?: powder| product)?)?`);
+const FRESH = new RegExp(`(?:${YOUNG})`, 'i');
+const NOT_CHEESE = /(?:vegan|plant[- ]based|dairy[- ]free|non[- ]?dairy|cashew|almond|soy|tofu|nut|vegetarian|no|without|not|head)[- ]\s*$/i;
+const NO_CHEESE_BEHIND = /^(?:[- ]free\b|\s*(?:cultures?|starter|cloth|beans?|enzymes?)\b)/i, TASTE = /^[- ]?\s*(?:flavou?r\w*|style|type|seasoning flavou?r)\b/i;
+const MADE_FINE = new RegExp(`\\b(?:enzymes?|rennets?|cheeses?)(?: used| in this product)*(?: is| are|)(?: made| comes?| derived| produced|)(?: only|)(?: with| using| from| of|)(?: only|) ${FINE}(?: (?:sources?|origin|rennets?|enzymes?)|[^a-z]|$)`, 'i');
+const SHORT = /(?:^|[^a-z])(?:[a-z]|no|nos|st|inc|co|ltd|vit|approx|var|spp?|min|max|oz|lb|dr)$/i;
+const stop = (t, i) => t[i] === '.' && !/\d/.test(t[i + 1] || '') && !SHORT.test(t.slice(Math.max(0, i - 8), i)); // not in 0.5, not in "No. 40"
+function parse(t, s, e) {
+const top = { kids: [], name: '', s, e }, all = [], x = t.slice(s, e).trim();
+const lines = (x.match(/[,;]/g) || []).length < 2 && /\n/.test(x); // one ingredient on every line
+let box = top, item = null, head = null, early = false, opened = false;
+const begin = i => { item = { s: i, e, kids: [], name: '', up: box, head }; box.kids.push(item); all.push(item); };
+for (let i = s; i < e; i++) {
+const c = t[i];
+if (c === '(' || c === '[') {
+opened = true;
+if (!item) begin(i);
+item.shut = undefined; item.open = i; box = item; item = head = null;
+} else if (c === ')' || c === ']') {
+if (item) item.e = i;
+if (box === top) { early = early || !opened; continue; }
+box.shut = i; item = box; item.name += ' '; item.e = e; box = item.up; head = item.head;
+} else if (c === ',' || c === ';' || (c === '\n' && lines) || stop(t, i)) {
+if (item) item.e = i;
+item = null;
+if (c !== ',') head = null;
+} else if (c === ':' && item) { item.e = i; head = item; item = null; }
+else if (item) item.name += c;
+else if (/[0-9a-z<%*]/i.test(c)) { begin(i); item.name = c; }
+}
+for (const n of all) n.name = n.name.replace(/\s+/g, ' ').trim();
+return { top, all, early, left: box !== top, from: box.open };
+}
+const closed = n => n.open !== undefined && n.shut !== undefined;
+function within(n, re) { for (let x = n && n.up; x && x.up; x = x.up) if (closed(x) && re.test(x.name)) return true; return false; }
+function halal(n) {
+for (let x = n, first = true; x && x.up; x = x.up, first = false) {
+if (!first && !closed(x)) return false; // nobody knows where an open bracket ends
+if (says(x.name) || x.kids.some(k => (first ? says : only)(k.name)) || (x.head && says(x.head.name))) return true;
+}
+return false;
+}
+const foods = (t, n) => { const w = tokens(n.name, 0, n.name.length).filter(x => x.w.length > 2); return w.length > 0 && w.length < 12 && w.some(x => FOOD.has(x.w) || STRICT[x.w] || FOOD.has(x.w.replace(/s$/, ''))) && w.filter(x => known(x.w)).length * 2 >= w.length && !/\d\s?(?:g|mg|mcg)\b/i.test(n.name); };
+function looks(t, z, least) {
+const all = parse(t, z.s, z.e).all.filter(n => /[a-z]{2}/i.test(n.name)), good = all.filter(n => foods(t, n)).length;
+return good >= Math.min(least, all.length) && good * 3 >= all.length && good > 0;
+}
+function strange(t, s, e) { // another language: more of its words than English ones
+let en = 0, no = 0;
+for (const x of tokens(t, s, e)) if (ABROAD.has(x.w)) no++; else if (x.w.length > 2 && known(x.w)) en++;
+return (no > 2 && no >= en * .6) || (no > 1 && no > en);
+}
+function places(t) {
+const marks = [];
+each(HEADS, t, (s, e) => {
+const behind = t.slice(e, e + 40), before = t.slice(Math.max(0, s - 90), s), colon = /^\s*(?:\([^)]{0,30}\)\s*)?[:;]/.exec(behind);
+if (/(?:following|these|other|natural|bioengineered|contains?|of|and|or|with|the)\s+$/i.test(before) || !(colon || (/(?:^|[\n.)\]:;])\s*$/.test(before) && /^\s*[.-]?\s+(?!(?:are|is|used|that|which|from|may|in|and|or|of|for|with|to|not|on|we)\b)[a-z(]/i.test(behind)))) return;
+const title = /[^\n.,;:)\]]*$/.exec(before)[0].length; // "Beef Patty Ingredients:" is a title, not the end of the list before it
+marks.push({ at: s - (title < 60 ? title : 0), to: e + (colon ? colon[0].length : /^\s*[.-]?/.exec(behind)[0].length), kind: 'list' });
+});
+each(STOP, t, (s, e) => marks.push({ at: s, to: e, kind: 'other' }));
+each(COOK, t, (s, e) => marks.push({ at: s, to: e, kind: 'cook' }));
+marks.sort((a, b) => a.at - b.at || b.to - a.to);
+const out = [];
+let from = 0, kind = 'free';
+for (const m of [...marks, { at: t.length, to: t.length }]) {
+if (m.at < from) continue;
+if (/[a-z]/i.test(t.slice(from, m.at))) out.push({ s: from, e: m.at, kind, opened: kind !== 'free', shut: m.at < t.length });
+from = m.to; kind = m.kind;
+}
+const headed = out.some(z => z.kind === 'list');
+for (const z of out) z.list = z.kind === 'list' || (z.kind !== 'cook' && looks(t, z, headed || z.kind === 'other' ? 3 : 2));
+const parts = [];
+for (const z of out) {
+if (!z.list) { parts.push(z); continue; }
+const ends = [];
+for (let i = z.s; i < z.e; i++) if (t[i] === '\n' || stop(t, i)) ends.push(i + 1);
+let s = z.s, last = null;
+for (const e of [...ends, z.e]) {
+if (e <= s) continue;
+const far = tokens(t, s, e).length < 3 && last ? !!last.far : strange(t, s, e);
+if (last && !!last.far === far) last.e = e;
+else { if (last) last.shut = true; parts.push(last = { s, e, list: !far, far, kind: z.kind, opened: s > z.s || z.opened, shut: false }); }
+s = e;
+}
+if (last) last.shut = z.shut;
+}
+return parts;
+}
+const ALL = ` ${[...FOOD, ...SAID, ...Object.keys(STRICT)].join(' ')} `;
+const starts = w => w.length > 1 && !known(w) && ALL.includes(` ${w.toLowerCase()}`), finishes = w => w.length > 1 && !known(w) && ALL.includes(`${w.toLowerCase()} `);
+const MORE = set('and or of with contains containing contain less than the to for from as by in natural artificial sodium modified hydrogenated partially enriched organic citric ascorbic folic lactic malic tartaric fumaric phosphoric sorbic acetic red yellow high vitamin mono monosodium disodium dicalcium tricalcium trisodium tetrasodium dipotassium baking reduced nonfat unbleached hydrolyzed invert non');
+function broken(t, z, tree) {
+const x = t.slice(z.s, z.e), end = x.trimEnd(), last = /[a-z]+$/i.exec(end), first = /^\W*([a-z]+)/i.exec(x);
+if (/\.\.\.|\betc\b/i.test(x)) return true;
+if (!z.shut && !/\.$/.test(end)) {
+if (/[,;:(\[&\/-]$/.test(end) || (last && (MORE.has(last[0].toLowerCase()) || starts(last[0])))) return true;
+if (tree.left && !/[)\]][^)\]]{40}/.test(t.slice(tree.from, z.e))) return true; // a bracket that never closes, unless somebody just forgot to close it
+}
+if (!z.opened && (/^\s*[,;)\]&\/]/.test(x) || tree.early || (first && finishes(first[1])))) return true;
+const rows = x.split('\n').filter(l => /[a-z]/i.test(l)); // the picture ends in the middle of the words
+return rows.length > 1 && rows.some((l, i) => {
+const a = /[a-z]+$/i.exec(l.trimEnd()), b = /^\s*([a-z]+)/i.exec(l);
+return (i < rows.length - 1 && a && starts(a[0])) || (i > 0 && b && finishes(b[1]));
+});
+}
+function remarks(t) { // "may contain", "made in a facility": what comes behind, to the end of the sentence
+const out = [];
+each(NOTE, t, (s, e, w) => {
+let i = e, depth = 0;
+for (; i < t.length; i++) {
+const c = t[i];
+if (c === '(' || c === '[') depth++;
+else if ((c === ')' || c === ']') && --depth < 0) break;
+else if (c === ';' || stop(t, i) || (c === '\n' && /^\s*(?:ingredients?|contains?|made|distributed|manufactured|packed)\b/i.test(t.slice(i, i + 40)))) break;
+}
+const before = t.slice(0, s), open = (before.match(/[([]/g) || []).length > (before.match(/[)\]]/g) || []).length;
+const may = /^(?:may|might|could)/i.test(w);
+out.push({ s: e, e: i, say: !may ? 'factory' : open || /^\s*:?\s*(?:one|any|some)\b[^.;]{0,16}\bof\b/i.test(t.slice(e, e + 40)) ? 'part' : 'may' });
+});
+return out;
+}
+const KIND = { gelatin: 'gelatin', 'kosher-gelatin': 'gelatin', collagen: 'gelatin', animal: 'meat', pork: 'pork', 'poultry-bacon': 'meat', lard: 'pork', tallow: 'meat', beef: 'meat', chicken: 'meat', lamb: 'meat', deli: 'meat', broth: 'meat',
+wine: 'drink', alcohol: 'alcohol', 'cheese-enzymes': 'enzymes', enzymes: 'dough', carmine: 'carmine', shellac: 'shellac', 'vanilla-extract': 'vanilla', extracts: 'extract', 'drink-flavor': 'dflavor', 'free-wine': 'free',
+'meat-flavor': 'mflavor', 'sea-broth': 'sea', 'soy-sauce': 'soy', 'halal-meat': 'halal', 'halal-gelatin': 'halal' };
+const BASE = { gelatin: H, meat: H, pork: H, blood: H, drink: H, alcohol: H, enzymes: M, dough: DOUGH, cheese: M };
+const WHY = { cheese: 'Cheese is made with enzymes. The label does not say where they come from.', cflavor: 'The label calls this a flavor. It does not say if real cheese is in it.', alcohol: 'It carries the flavor. The label does not say how much stays in the food.',
+marsh: 'Most marshmallows are made with gelatin. The label does not list what is in these.', gummy: 'Most gummies are made with gelatin. The label does not list what is in these.', soy: 'These are the parts of a brewed soy sauce. Brewing makes a little alcohol by itself.',
+may: 'The label says it may contain this. It is not listed as an ingredient.', factory: 'The label says the factory also handles this. It is not listed as an ingredient.', claim: 'The pack says halal, but the list names no halal source for this.' };
+const TELL = {
+carmine: w => `the ${w}, a red color made from insects`, shellac: w => `the ${w}, a shiny coat made from the resin of an insect`, vanilla: w => `the ${w}, which is made with alcohol`,
+extract: w => `the ${w}. Extracts like this are often made with alcohol`, dflavor: w => `the ${w}. The label does not say if alcohol is in it`, mflavor: w => `the ${w}. The label does not say if real meat is in it`,
+cflavor: w => `the ${w}. The label does not say if real cheese is in it`, soy: w => `the ${w}. Brewing makes a little alcohol by itself`, soylist: () => 'the brewing. A brewed soy sauce makes a little alcohol by itself', sea: w => `the ${w}. Muslims differ on shellfish`,
+insect: w => `the ${w}. Scholars differ on insects`, free: w => `the ${w}. A trace of alcohol can stay in it`, alcohol: () => 'the alcohol that carries the flavor', trace: () => 'the alcohol. The label says there is only a little', barrel: w => `the ${w}. The barrel held alcohol before`,
+kombucha: w => `the ${w}. It holds a little alcohol by nature`, marsh: w => `the ${w}. Most are made with gelatin, and the label does not say`, gummy: w => `the ${w}. Most are made with gelatin, and the label does not say`,
+claim: w => `the halal mark. The list itself names no halal source for the ${w}`,
+};
+function name(h) { // the word as it can stand in a sentence
+const x = h.text.replace(/\s+/g, ' ').trim(), own = x.replace(/\s*[(\[].*$/, '').toLowerCase(), from = [PIG, /\b(?:beef|bovine|cows?|cattle)\b/i, /\bchicken\b/i, /\bfish\b/i].findIndex(r => r.test(x.slice(own.length)));
+return from > -1 && !LAND.test(own) ? `${['pork', 'beef', 'chicken', 'fish'][from]} ${own}` : own;
+}
+function sentence(top, hits) {
+const kinds = [...new Set(hits.map(h => h.kind))], of = k => hits.filter(h => h.kind === k), two = hs => { const w = [...new Set(hs.map(name))]; return w.filter(a => !w.some(b => b !== a && b.includes(a) && w.indexOf(b) < w.indexOf(a))).slice(0, 2).join(' and '); };
+if (top === H) {
+const pig = of('pork'), drink = [...of('drink'), ...of('alcohol')], rest = hits.filter(h => h.kind !== 'pork' && h.kind !== 'drink' && h.kind !== 'alcohol' && h.kind !== 'blood');
+if (pig.length) return `It lists ${two([...pig, ...drink, ...rest])}.`;
+if (of('blood').length) return `It lists ${two([...of('blood'), ...rest])}.`;
+if (drink.length) return rest.length ? `It lists ${two([rest[0], drink[0]])}.` : `It lists ${two(drink)} as an ingredient.`;
+return `It lists ${two(rest)} and names no halal source.`;
+}
+if (top === M) {
+const e = [...of('enzymes'), ...of('dough')], w = e.length && /rennet/i.test(e[0].text) ? 'rennet' : e.length && !/enzyme/i.test(e[0].text) ? name(e[0]) : 'enzymes';
+if (of('enzymes').length) return `The cheese has ${w} with no source named.`;
+if (of('cheese').length) return `It lists ${two(of('cheese'))} and does not name the source of its enzymes.`;
+return `It lists ${w} with no source named.`;
+}
+const plain = hits.filter(h => !h.note);
+if (!plain.length) return hits[0].note === 'may' ? `The label says it may contain ${two(hits)}.` : `The label says the factory also handles ${two(hits)}.`;
+if (kinds.length === 1 || plain.every(h => h.kind === plain[0].kind)) return `It depends on ${TELL[plain[0].kind] ? TELL[plain[0].kind](two(plain)) : `the ${two(plain)}. The label does not say what it is made from`}.`;
+const firsts = [...new Set(plain.map(h => h.kind))].slice(0, 2).map(k => plain.find(h => h.kind === k));
+return `It depends on the ${firsts.map(h => (h.kind === 'claim' ? 'halal mark' : name(h))).join(' and the ')}.`;
 }
 return function autoAnswer(text) {
-text = String(text ?? '');
-if (!new RegExp(`[${L}]{2}`).test(text)) return nothing('empty', 0);
-const n = count(text), hits = [];
-const more = (re, rule, why) => { for (const m of text.matchAll(re)) hits.push({ word: m[0].replace(/\s+/g, ' '), start: m.index, end: m.index + m[0].length, why, rule }); };
-more(/\bkombucha\b/gi, 'IT_DEPENDS', 'A fermented tea. It holds a little alcohol by nature.');
-if (/^\W*(?:ingredients?\W+)?(?:(?:organic|filtered|purified|whole|defatted|non-gmo|sea|and|&)\s+|water\b|soy(?:a|beans?)?\b|beans?\b|wheat\b|salt\b|[\s,;.()*])+$/i.test(text) && /soy/i.test(text) && /wheat/i.test(text)) more(/\bsoy(?:a|beans?)?\b/gi, 'IT_DEPENDS', 'These are the parts of a brewed soy sauce. Brewing makes a little alcohol by itself.');
-more(/\b(?:cheddar|mozzarella|parmesan|romano|gouda|provolone|asiago|havarti|feta|swiss|blue|american|jack|pepper jack|colby|cheddar) cheese\b(?! (?:cultures?|flavou?r))(?!\s*[(\[][^()\[\]]*(?:microbial|vegetable|vegetarian|non-animal|enzymes?|rennet))/gi, 'MOST_LIKELY_HARAM', 'Cheese is made with enzymes. The label names no source.');
-for (const f of findWords(text)) {
-const rule = RULE[f.id];
-if (!rule || f.factory) continue;
-if (f.id === 'sea-broth' && /fish|anchovy|bonito|dashi/i.test(f.text)) continue;
-if (f.id === 'extracts' && /coffee/i.test(f.text)) continue;
-hits.push({ word: f.text.replace(/\s+/g, ' '), start: f.s, end: f.e, why: f.line, rule });
+const { t, at } = read(String(text ?? ''));
+const none = (why, line, count = 0) => ({ answer: null, line: SAY[line || why], deciders: [], none: why, count });
+const far = (t.match(/[\u0370-\u1cff\u3040-\ud7af]/g) || []).length, latin = (t.match(/[a-z]/gi) || []).length;
+if (latin < 2 || !/[a-z]{2}/i.test(t)) return none(far > 3 ? 'language' : 'empty');
+const zones = places(t), lists = zones.filter(z => z.list);
+if (!lists.length) {
+if (zones.some(z => z.far || strange(t, z.s, z.e)) || (far > 7 && far * 2 > latin)) return none('language');
+return parse(t, 0, t.length).all.filter(n => /[a-z]{2}/i.test(n.name)).length > 3 ? none('cut', 'blur') : none('empty', latin > 3 ? 'lost' : '');
 }
-if (n < 2) return nothing('short', n);
-const top = hits.reduce((a, h) => (RANK[h.rule] > RANK[a] ? h.rule : a), '') || hits.reduce((a, h) => (a && RANK[a] >= RANK[h.rule] ? a : h.rule), '');
-if (!top) return { answer: 'HALAL', line: 'Nothing haram is listed.', deciders: [], none: null, count: n };
-const deciders = hits.filter(h => h.rule === top).map(({ word, start, end, why }) => ({ word, start, end, why }));
-const first = deciders[0].word.toLowerCase();
-const line = top === 'HARAM' ? `It lists ${first}.` : top === 'MOST_LIKELY_HARAM' ? `It lists ${first} with no source named.` : `It depends on the ${first}.`;
-return { answer: top, line, deciders, none: null, count: n };
+const notes = remarks(t), skip = [], nodes = [];
+SAFE.forEach(re => each(re, t, (s, e) => skip.push([s, e])));
+const talk = []; // "Contains: milk, soy."
+each(ALLERGY, t, (s, e) => talk.push([s, e]));
+for (const z of zones) { z.tree = parse(t, z.s, z.e); for (const n of z.tree.all) { n.zone = z; nodes.push(n); } }
+const leaf = i => { let n = null; for (const x of nodes) if (x.s <= i && i < x.e) n = x; return n; };
+let hits = [];
+const add = (s, e, kind, why, more) => { if (!skip.some(x => s >= x[0] && e <= x[1])) hits.push({ s, e, kind, why, text: t.slice(s, e), n: leaf(s), ...more }); };
+for (const f of findWords(t)) if (KIND[f.id]) add(f.s, f.e, KIND[f.id], f.line, { id: f.id, note: !f.factory ? '' : f.quiet ? 'factory' : /may be in it/.test(f.line) ? 'part' : 'may' });
+const said = s => (notes.filter(x => s >= x.s && s < x.e).pop() || { say: '' }).say;
+for (const o of OWN) {
+each(o.re, t, (s, e, w) => {
+if ((o.before && o.before.test(t.slice(Math.max(0, s - 30), s))) || (o.behind && o.behind.test(t.slice(e, e + 24)))) return;
+if (o.kind === 'trace') hits = hits.filter(h => !(h.kind === 'alcohol' && h.s >= s && h.e <= e));
+add(s, e, o.kind, o.why, { note: said(s) });
+if (o.kind === 'barrel') skip.push([s, e]);
+});
+}
+hits = hits.filter(h => h.kind === 'barrel' || !skip.some(x => h.s >= x[0] && h.e <= x[1]));
+each(CHEESE, t, (s, e) => {
+const before = t.slice(Math.max(0, s - 24), s), behind = t.slice(e, e + 24);
+if (NO_CHEESE_BEHIND.test(behind) || NOT_CHEESE.test(before) || said(s)) return;
+const taste = TASTE.test(behind);
+if (!taste || !/imitation/i.test(t.slice(s, e))) add(s, e, taste ? 'cflavor' : 'cheese', taste ? WHY.cflavor : WHY.cheese, { note: '' });
+});
+each(rx('(?:(?:mini|miniature|dried|dehydrated|freeze[- ]dried|toasted|colored) )*(?:marsh ?mallows?|marshmellows?)(?: bits| pieces)?'), t, (s, e) => {
+const n = leaf(s);
+if (!/^\s*(?:root|creme|cream|fluff|flavou?r\w*|extract|leaf)\b/i.test(t.slice(e, e + 16)) && !NOT_CHEESE.test(t.slice(Math.max(0, s - 24), s)) && !said(s) && !(n && (n.kids.length || n.head))) add(s, e, 'marsh', WHY.marsh);
+});
+each(rx('gumm(?:y|ies|i)(?: (?:bears?|worms?|candy|candies|rings?|bits|pieces))?'), t, (s, e) => {
+const n = leaf(s);
+if (!/^\s*flavou?r/i.test(t.slice(e, e + 16)) && !NOT_CHEESE.test(t.slice(Math.max(0, s - 24), s)) && !said(s) && !(n && (n.kids.length || n.head))) add(s, e, 'gummy', WHY.gummy);
+});
+const main = lists.map(z => t.slice(z.s, z.e)).join(' ');
+if (/\bsoy/i.test(main) && /\bwheat\b/i.test(main) && /\bsalt\b/i.test(main) && tokens(main, 0, main.length).every(x => /^(?:organic|filtered|purified|whole|defatted|non|gmo|sea|and|water|soy|soya|beans?|soybeans?|wheat|salt|contains?|koji|aspergillus|alcohol)$/.test(x.w))) each(rx('soy(?:a|beans?)?'), t, (s, e) => { if (!talk.some(x => s >= x[0] && s < x[1])) add(s, e, 'soylist', WHY.soy); });
+let claim = false;
+each(rx('halal|zabihah?|dhabihah?'), t, (s, e) => {
+const n = leaf(s);
+if (UNHALAL.test(t.slice(Math.max(0, s - 30), e))) return;
+if (!n || !n.zone.list || !(hits.some(h => h.n === n || (n.up && h.n === n.up)) || n.kids.length || n.head)) claim = true;
+});
+const fine = MADE_FINE.test(t), blessed = [];
+const turn = (h, kind, why) => { h.kind = kind; h.why = why; return D; };
+function judge(h) {
+const n = h.n, z = n && n.zone, k = h.kind, before = t.slice(Math.max(0, h.s - 60), h.s), inner = n ? n.kids.map(x => x.name).join(', ') : '';
+if (!z) return '';
+if (z.far) { if (BASE[k] !== H || /\b(?:sans|sin|ohne|senza|sem|zonder|uten|utan|aucune?|no contiene)\s+(?:[a-z]+\s+){0,2}$/i.test(before)) return ''; }
+else if (!z.list && (z.kind === 'cook' || /^turkey$/i.test(h.text) || /[a-z]/i.test(n.name.toLowerCase().replace(h.text.toLowerCase().replace(/\s+/g, ' '), '')))) return ''; // beside the list a word counts only when it stands alone
+if (h.note === 'factory') return k === 'pork' ? turn(h, k, WHY.factory) : '';
+if (h.note === 'may') return BASE[k] === H ? turn(h, k, WHY.may) : '';
+h.note = '';
+if (k === 'halal') {
+if (UNHALAL.test(before.slice(-12) + h.text)) { h.kind = 'meat'; h.why = SLAUGHTER; return H; }
+blessed.push(h); return '';
+}
+if (k === 'gelatin') {
+const all = `${h.text} ${n.name} ${inner}`;
+if (FISH.test(all) && !LAND.test(all)) return '';
+if (PIG.test(h.text) || PIG.test(inner)) { h.kind = 'pork'; return H; }
+}
+if (k === 'gelatin' || k === 'meat') {
+if (/^turkey$/i.test(h.text) && n.up && /\b(?:figs?|apricots?|hazelnuts?|raisins?|sultanas?|pistachios?|olives?|imported|origin)\b/i.test(n.up.name)) return ''; // the country
+if (/broth|stock|bouillon/i.test(h.text) && !LAND.test(h.text) && /\b(?:vegetables?|mushrooms?)\b/i.test(inner) && !LAND.test(inner)) return '';
+if (halal(n)) { blessed.push(h); return ''; }
+return claim ? turn(h, 'claim', WHY.claim) : H;
+}
+if (k === 'enzymes' || k === 'dough') {
+const own = `${t.slice(h.e, n.open !== undefined && n.open >= h.e ? n.open : n.e)}, ${n.open !== undefined && n.open >= h.s ? inner : ''}`, bare = `${h.text}, ${own}`.replace(/non[- ]?animals?/gi, '');
+if (halal(n) || fine) return '';
+if (LAND.test(bare) && !/\bnot? /i.test(own)) { h.why = 'The label says this comes from an animal. It names no halal source.'; h.kind = 'meat'; return claim ? turn(h, 'claim', WHY.claim) : H; }
+if (BEFORE.test(before) || BEHIND.test(own) || (n.kids.length && n.open >= h.s && n.kids.every(x => FINE_ENZYME.test(x.name)))) return '';
+return claim ? turn(h, 'claim', WHY.claim) : BASE[k];
+}
+if (k === 'alcohol' || k === 'drink') {
+if (within(n, /vinegar/i)) return '';
+return k === 'alcohol' && within(n, /\b(?:extracts?|extractives?|flavou?r\w*|vanilla)\b/i) ? turn(h, k, WHY.alcohol) : H;
+}
+if (k === 'extract' && /coffee/i.test(h.text)) return '';
+if (k === 'sea' && /^(?:dried )?(?:fish|anchovy|bonito|dashi)\b/i.test(h.text)) return '';
+if (k === 'vanilla' && /alcohol[- ]?free\s+$/i.test(before)) return '';
+if (BASE[k]) return BASE[k];
+return halal(n) ? '' : D;
+}
+const cheeses = hits.filter(h => h.kind === 'cheese' && h.n && h.n.zone.list), others = hits.filter(h => h.kind !== 'cheese');
+for (const h of others) h.level = judge(h);
+for (const h of cheeses) {
+const n = h.n, mine = x => { for (let y = x; y; y = y.up) if (y === n || y.head === n) return true; return false; }, own = n.kids.length || nodes.some(x => x.head === n);
+const inside = `${t.slice(h.e, n.e)} ${nodes.filter(x => x.head === n).map(x => t.slice(x.s, x.e)).join(', ')}`;
+if (cheeses.some(x => x !== h && x.n !== n && mine(x.n)) || fine || halal(n)) h.level = '';
+else if (others.some(x => (x.kind === 'enzymes' || x.kind === 'dough' || /animal/.test(x.why)) && x.s > h.s && mine(x.n) && x.level)) h.level = '';
+else if (new RegExp(`\\b${FINE}[- ](?:[a-z]+[- ]){0,3}(?:rennets?|enzymes?|coagulants?|lipase|cultures and enzymes)`, 'i').test(inside) || /(?:rennets?|enzymes?)\s*[(\[][^)\]]*(?:microbial|vegeta|plant|fungal|non[- ]?animal)/i.test(inside)) h.level = '';
+else if (own && (FRESH.test(h.text) || /imitation/i.test(h.text))) h.level = '';
+else h.level = claim ? turn(h, 'claim', WHY.claim) : M;
+}
+hits = [...others, ...cheeses].filter(h => h.level).sort((a, b) => a.s - b.s || b.e - a.e);
+hits = hits.filter(h => !hits.some(x => x !== h && x.s < h.e && x.e > h.s && (RANK[x.level] > RANK[h.level] || (x.level === h.level && (x.e - x.s > h.e - h.s || (x.e - x.s === h.e - h.s && hits.indexOf(x) < hits.indexOf(h)))))));
+let count = 0, all = 0, odd = 0, foreign = 0, cut = false;
+const unsure = [];
+lists.forEach((z, i) => {
+const done = talk.find(x => x[0] >= z.s && x[0] < z.e && x[0] > z.s + 2), end = done ? done[0] : z.e, free = s => s < end && !notes.some(x => s >= x.s && s < x.e);
+for (const n of z.tree.all) if (free(n.s)) { // "salt and pepper" are two, "natural and artificial flavors" is one
+const parts = n.name.split(/\s(?:and|&|in|with|plus|or)\s/i).filter(x => tokens(x, 0, x.length).some(y => FOOD.has(y.w) || FOOD.has(y.w.replace(/s$/, '')) || STRICT[y.w])).length;
+count += parts || (tokens(n.name, 0, n.name.length).some(y => y.w.length > 2 && !SAID.has(y.w) && !/^\d/.test(y.w)) ? 1 : 0);
+}
+const w = tokens(t, z.s, z.e).filter(x => free(x.s));
+w.forEach((x, j) => {
+const next = w[j + 1], pair = next && /^\s+$/.test(t.slice(x.e, next.s)) && x.w.length < 8 && next.w.length < 8 && (!known(x.w) || !known(next.w)) && STRICT[x.w + next.w] ? x.w + next.w : '', like = pair || near(x.w);
+if (like) unsure.push({ word: pair ? t.slice(x.s, next.e) : t.slice(x.s, x.e), level: STRICT[like] });
+if (x.w.length < 3 || /^\d/.test(x.w)) return;
+all++;
+if (ABROAD.has(x.w)) { odd++; foreign++; } else if (!known(x.w) && !(x.w.length > 6 && CHEMICAL.test(x.w))) odd++;
+});
+if (done) z.shut = true;
+if (broken(t, { ...z, e: end }, done ? parse(t, z.s, end) : z.tree)) z.cut = cut = true;
+if (i && !z.list) z.opened = true;
+});
+if (count < 2) return none(foreign > 1 && foreign * 2 >= all ? 'language' : 'short', '', count);
+if (foreign > 2 && foreign * 2 >= all) return none('language', '', count);
+const whole = h => { // on a cut list only a word that surely ended counts
+const z = h.n.zone, end = t.slice(0, z.e).trimEnd().length;
+return !z.cut || (h.e < end && !(h.n.open !== undefined && h.n.shut === undefined && h.n.open >= h.s) && !(h.n.up && h.n.up.up && !closed(h.n.up) && /halal/i.test(h.n.up.name)));
+};
+const give = level => {
+const mine = hits.filter(h => h.level === level && (!cut || whole(h)));
+return { answer: level, line: sentence(level, mine), deciders: mine.map(h => { const s = at[h.s], e = at[h.e - 1] + 1, own = text.slice(s, e); return { word: (/[\n\r]/.test(own) || HIDDEN.test(own) ? h.text : own).replace(/\s+/g, ' ').trim(), start: s, end: e, why: h.why }; }), none: null, count };
+};
+if (hits.some(h => h.level === H && (!cut || whole(h)))) return give(H);
+if (cut) return none('cut', '', count);
+const top = [M, D].find(l => hits.some(h => h.level === l)) || '', worry = unsure.find(x => RANK[x.level] > (RANK[top] || 0));
+if (worry) return { ...none('cut', '', count), line: `We cannot read one word for sure: \u201c${worry.word.replace(/\s+/g, ' ')}\u201d. Look at it on the pack and type it in.` };
+if (odd > all * (top ? .4 : .2)) return none(foreign * 2 > odd ? 'language' : 'cut', foreign * 2 > odd ? '' : 'blur', count);
+if (top) return give(top);
+const meat = [...new Set(blessed.map(h => name(h).replace(/\b(?:halal|zabihah?|certified)\s*/g, '').trim()).filter(Boolean))].slice(0, 2).join(' and ');
+return { answer: 'HALAL', line: `Nothing haram is listed.${meat ? ` The label calls its ${meat} halal.` : ''}`, deciders: [], none: null, count };
 };
 })();
 const foodByBarcode = (() => {
@@ -784,6 +1271,7 @@ let scanModule = null;
 const loadScan = () => scanModule || (scanModule = import(at(set.scan)).catch(e => { scanModule = null; throw e; }));
 const OUTSIDE = INSIDE && `The camera does not open inside ${INSIDE}. To scan, open this page in ${IOS ? 'Safari' : 'Chrome'}: tap the three dots at the top, then open in browser. Typing the number works right here.`;
 let camera = false; // it has been allowed on this page already
+const ASKING = 'Allow the camera if your phone asks. The picture never leaves it.';
 function lens(o) {
 const box = $('.lens'), video = $('video', box), say = $('#scan-say'), start = $('[data-start]', box), light = $('[data-light]', box), stop = $('[data-stop]', box), photo = $('#photo');
 const READY = 'Tap the ring, then point at a barcode.';
@@ -792,9 +1280,11 @@ const state = (name, text) => { box.dataset.state = name; if (text) say.textCont
 const found = r => {
 if (gone) return;
 if (navigator.vibrate) navigator.vibrate(40);
-open(r.code13);
+if (box.dataset.state === 'on') { state('found'); video.pause(); setTimeout(open, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240, r.code13); } // the ring closes on the bars for a moment
+else open(r.code13);
 };
 const open = async code => {
+if (gone) return;
 end();
 try { await index(); } catch (e) { /* the next screen says so */ }
 const it = finder && finder.byCode(code);
@@ -804,13 +1294,17 @@ const end = () => {
 on = false; clearTimeout(tilt);
 if (s) s.stop();
 s = null; light.hidden = stop.hidden = true; light.setAttribute('aria-pressed', false);
-if (box.dataset.state !== 'off') state('idle', READY);
+if (box.dataset.state !== 'off' && box.dataset.state !== 'found') state('idle', READY);
 };
 onLeave(() => { gone = true; end(); });
+const AGAIN = 'The camera stays off. Tap the ring to be asked again, or type the number below.';
 const HELP = {
 denied: () => {
 if (INSIDE) return OUTSIDE;
-if (IOS && INSTALLED && performance.now() - asking < 300) return 'Close the app completely, open it again, then tap the ring.';
+const quick = performance.now() - asking < 450; // no thumb is that fast: the phone did not ask
+if (IOS && !quick) return AGAIN;
+if (IOS && INSTALLED) return 'Close the app completely, open it again, then tap the ring.';
+if (/CriOS|FxiOS|EdgiOS/.test(UA)) return 'The camera is off for this browser. Open the Settings of your iPhone, find this browser and turn Camera on. Or type the number below.';
 if (IOS) return 'The camera is off for this page. In Safari, tap the button left of the address, then Website Settings, then Camera, then Allow. Or type the number below.';
 if (ANDROID) return 'The camera is off for this page. Tap the button left of the address, then Permissions, then Camera. Or type the number below.';
 return 'The camera is off for this page. Allow it beside the address, or type the number below.';
@@ -823,7 +1317,7 @@ unsupported: () => OUTSIDE || 'This browser cannot use the camera here. Type the
 async function begin() {
 if (on || gone) return;
 on = true;
-state('asking', 'Allow the camera if your phone asks.');
+state('asking', ASKING);
 let m;
 try { m = await loadScan(); } catch (e) {
 on = false;
@@ -836,7 +1330,7 @@ video,
 onCode: found,
 onState: x => {
 if (gone) return;
-if (x === 'asking') { asking = performance.now(); state('asking', 'Allow the camera if your phone asks.'); }
+if (x === 'asking') { asking = performance.now(); state('asking', ASKING); }
 else if (x === 'running') {
 camera = true;
 state('on', 'Point at the barcode'); stop.hidden = false; if (s) light.hidden = !s.hasTorch;
@@ -846,6 +1340,7 @@ tilt = setTimeout(() => { if (on && !gone) say.textContent = 'Tilt the pack a li
 else if (x === 'stopped') { if (!on && box.dataset.state !== 'off') state('idle'); }
 else if (HELP[x]) {
 end(); state('off', HELP[x]());
+if (x === 'denied' && !IOS && !INSIDE) try { navigator.permissions.query({ name: 'camera' }).then(p => { if (p.state === 'prompt' && box.dataset.state === 'off' && !gone) say.textContent = AGAIN; }, () => {}); } catch (e) { /* the longer way is there */ }
 if (INSIDE && ANDROID) { const a = $('[data-outside]', box); a.href = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`; a.hidden = false; }
 }
 },
@@ -887,16 +1382,18 @@ if (pro() || spent().includes(key)) return;
 store.set('auto', { day: phoneDay(), keys: [...spent(), key] });
 }
 const keyOfText = t => 'list ' + short(t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim());
-const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const utf = t => new TextEncoder().encode(t), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const sha = async t => hex(await crypto.subtle.digest('SHA-256', utf(t)));
+const slow = async t => hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: utf('halalornah'), iterations: 200000 }, await crypto.subtle.importKey('raw', utf(t), 'PBKDF2', false, ['deriveBits']), 256)).slice(0, 16);
 async function useCode(typed) {
 const raw = String(typed).toUpperCase().replace(/[^A-Z0-9]/g, ''), code = raw.replace(/O/g, '0').replace(/[IL]/g, '1');
 if (!code) return { wrong: 'Type the code from your email.' };
-let h, hand;
-try { h = await sha(`halalornah:${code}`); hand = await sha(`halalornah:${raw}`); }
+let key, hand;
+try { key = await slow(code); hand = await sha(`halalornah:${raw}`); }
 catch (e) { return { wrong: 'This browser cannot check a code. Open the page in Safari or Chrome.' }; }
-const key = h.slice(0, 16), old = proKept(), used = (old && old.used) || [];
+const old = proKept(), used = (old && old.used) || [];
 if (used.includes(key)) return old.until >= phoneDay() ? { until: old.until } : { wrong: `This code ran until ${longDay(old.until)}.` };
-const own = (SITE.PRO_CODES || []).find(x => x.hash && x.hash.length > 15 && (h.startsWith(x.hash) || hand.startsWith(x.hash))); // handed out by hand
+const own = (SITE.PRO_CODES || []).find(x => x.hash && x.hash.length > 15 && (hand.startsWith(x.hash) || key === x.hash)); // handed out by hand
 let days = own ? own.days : 0;
 if (!days) {
 let all;
@@ -904,6 +1401,7 @@ try {
 const r = await fetch(at('codes.json'), { cache: 'no-store' });
 if (!r.ok) throw new Error(r.status);
 all = await r.json();
+if (all.v !== 2) throw new Error(all.v);
 } catch (e) { return { wrong: 'Connect once so we can check your code.', offline: true }; }
 const plan = code.length === 11 && all.plans[code[0]];
 if (plan && plan.hashes.includes(key)) days = plan.days;
@@ -1060,7 +1558,7 @@ setTimeout(() => { if (!gone) autoScreen({ text, code: n, name, source: f.source
 }
 look();
 }
-const LIST_FORM = `<form class="paste"><label for="paste">Type or scan the ingredient list</label><textarea id="paste" rows="6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sugar, corn syrup, palm oil" aria-describedby="paste-how"></textarea>
+const LIST_FORM = `<form class="paste"><label for="paste">Type or scan the ingredient list</label><textarea id="paste" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sugar, corn syrup, palm oil" aria-describedby="paste-how"></textarea>
 <p class="hint" id="paste-how">${IOS ? 'Tap the box, tap it again, choose Scan Text. Then point at the list.' : ANDROID ? 'Tap the box, then the scan button of your keyboard. Then point at the list.' : 'Type the list, or paste it.'}</p>
 <div class="btns"><button class="btn main wide" type="submit">Get the answer</button><button class="btn" type="button" data-paste hidden>Paste</button><button class="btn" type="button" data-clear hidden>Clear</button></div><p id="paste-say" role="alert"></p></form>`;
 function listForm(o) {
@@ -1124,7 +1622,12 @@ if (url) { buy.href = url; buy.removeAttribute('aria-disabled'); } else { buy.re
 $$('input[name=plan]', box).forEach(i => { i.onchange = pick; });
 pick();
 async function check(typed, mailed) {
+const go = $('button', form), calm = new Promise(r => setTimeout(r, 900)); // long enough to read what is happening
+if (go.disabled) return;
+if (!mailed && typed.trim()) { say.className = 'busy'; say.textContent = 'Checking your code'; go.disabled = true; }
 const r = await useCode(typed);
+if (typed.trim()) await calm;
+go.disabled = false; say.className = '';
 if (gone) return;
 if (mailed) {
 document.documentElement.classList.remove('code');
