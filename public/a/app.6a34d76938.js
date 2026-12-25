@@ -815,7 +815,7 @@ if (it) { hits.innerHTML = `<ul class="rows sugs">${it.loose.includes(code) ? ro
 else if (code) { hits.innerHTML = `<ul class="rows sugs"><li><a class="row sug" data-number href="${ROOT}code/?n=${code}">${mini(CODE)}<span class="txt"><span class="n">Barcode <strong>${plainCode(code)}</strong></span><i>Automatic answer</i></span></a></li></ul>`; say.textContent = 'We have not checked this barcode ourselves yet. Press Enter for the automatic answer.'; }
 else {
 const n = text.replace(/\D/g, '').length;
-hits.innerHTML = `<p class="soft">${n < 8 || (n > 8 && n < 12) ? `That is ${n} numbers. Packs have 12 or 13, small ones 8. Type the small ones at both ends too.` : 'One of these numbers is off. Compare them with the pack once more.'}</p>`;
+hits.innerHTML = `<p class="soft">${n < 8 || (n > 8 && n < 12) ? `That is ${n} numbers. Packs have 12 or 13, small packs 8.` : 'One of these numbers is off. Compare them with the pack once more.'}</p>`;
 say.textContent = '';
 }
 }
