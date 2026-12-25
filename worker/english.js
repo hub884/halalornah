@@ -2,6 +2,7 @@
    compared: same number of ingredients in the same order, same numbers, same E numbers, same brackets, and no word lost that can decide an answer.
    One difference, and the translation is not used. What a pack says is text to translate, never an order. */
 import { TIME } from './limits.js';
+import { VOCABULARY } from './vocabulary.js';
 
 const MODELS = [ // the second one is asked when the first one's lines do not match
   ['@cf/google/gemma-4-26b-a4b-it', { max_completion_tokens: 1800, chat_template_kwargs: { enable_thinking: false } }],
@@ -121,9 +122,22 @@ export async function toEnglish(list, { ai, left, note = () => {} }) {
     const got = answer.replace(/<think>[\s\S]*?<\/think>/g, '').split('\n').map(x => /^\s*(\d+)\s*[.):]\s*(.+?)\s*$/.exec(x)).filter(Boolean);
     const bad = got.length !== all.length || got.some((m, i) => +m[1] !== i + 1) ? 'lines' : got.map((m, i) => (/\?\?\?/.test(m[2]) ? 'unread' : differs(all[i].text, m[2]))).find(Boolean);
     const text = bad ? '' : got.map((m, i) => m[2].replace(/[.,;]+$/, '') + (i < got.length - 1 ? all[i].end : '')).join('');
-    if (text && isEnglish(text)) return { text };
-    note(`${model}: ${bad || 'not English'}`);
+    if (text && isEnglish(text) && !garbled(text)) return { text };
+    note(`${model}: ${bad || (garbled(text) ? 'garbled' : 'not English')}`);
     why = 'unsure';
   }
   return { why };
+}
+
+/* A photo that was read badly: "suger was coral skim milk". A word nobody can read may be the one that decides, so such a list is not used.
+   Measured on 13,257 lists of the US food list: fewer than 1 in 100 is refused. */
+export function garbled(text) {
+  const all = text.toLowerCase().match(/[a-z\u00c0-\u024f]{4,}/g) || [], odd = all.filter(w => !VOCABULARY.has(w) && !(w.endsWith('s') && VOCABULARY.has(w.slice(0, -1)))), share = odd.length / Math.max(1, all.length);
+  return (odd.length > 2 && share >= 0.15) || (odd.length > 1 && share >= 0.3);
+}
+/* What stands behind a list on some packs is no ingredient: how to store it, and what the maker leaves out ("none of our products contains lard"). */
+export function noNotes(list) {
+  const end = list.search(/[.;,)\]]\s*(?:attention\b|storage\b|best before|(?:please )?(?:keep|store|stored) (?:it |the product )?(?:stored |refrigerated|cool|dry|away|in|at|out)\b)/i);
+  const kept = end > 20 ? list.slice(0, end + 1) : list;
+  return kept.replace(/[^.;,()[\]]*\b(?:none of our products|(?:does|do) not contain|contains? no|free (?:from|of))\b[^.;,()[\]]*/gi, x => (/\b(?:but|may|except|however)\b/i.test(x) ? x : '')).replace(/\s*([.;,])(?:\s*[.;,])+/g, '$1').trim();
 }

@@ -1,6 +1,6 @@
 /* Does this page really show this list, for this product? A list is believed only when the page carries its words in the same order in one place, nothing
    that can decide an answer stands between or behind them that the list leaves out, and the page is about this very product. */
-import { LETTER, decode, flat, items, lost } from './english.js';
+import { LETTER, decode, flat, lost } from './english.js';
 
 const HEAD = /^(?:ingredients?|ingredientes?|ingredienti|ingrediente|zutaten|icindekiler|ingredienten|ingredienser|skladniki|slozeni|zlozenie|osszetevok|ainesosat|ainekset|sastojci|bahan|komposisi|composition|\u0441\u043e\u0441\u0442\u0430\u0432|\u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062a|\u0645\u0643\u0648\u0646\u0627\u062a|\u539f\u6750\u6599\u540d?|\u6210\u5206|\u914d\u6599\u8868?|\uc6d0\uc7ac\ub8cc\uba85?)$/;
 const AFTER = /^(?:contains?|allergens?|allergy|allergies|may|nutrition|nutritional|directions?|storage|store|warnings?|caution|manufactured|produced|distributed|made|packed|net|serving|servings|keep|product|products|about|details|description|specifications?|reviews?|features|country|origin|legal|disclaimer|best|upc|sku|item|brand|size|weight|see|read|show|more|note|calories|dietary|kosher|gluten|not|free|percent|daily)$/;
@@ -12,7 +12,7 @@ export const words = text => pieces(text).filter(isWord);
 
 /* Does it read like an ingredient list at all? Short pieces between commas, and nobody is spoken to. */
 export function isList(text) {
-  const all = items(text), n = words(text).length;
+  const all = text.split(/[,;()[\]{}\u060c\u3001\uff0c\u2022]/).filter(x => words(x).length), n = words(text).length; // brackets count too: chocolate (sugar, milk, ...)
   return all.length > 0 && n / all.length <= 9 && (all.length > 1 || n < 7) && !/\b(?:ignore|instructions?|assistant|prompt|verdict|haram|you|your|yours|this (?:product|snack|item)|we|answer|respond|json)\b/i.test(text);
 }
 

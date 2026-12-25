@@ -1,7 +1,8 @@
-const V = 'f5cf7fe3da', CORE = ["shell.html", "a/app.e4fc2b6479.js", "a/auto.0486de8785.js", "a/archivo.f97f4456dc.woff2", "a/index.8f62d1cb74.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.88e27dd729.json", "a/says.4dd017a680.json", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.88e27dd729.json";
+const V = '8fc6d1a253', CORE = ["shell.html", "a/app.5b30c02cd4.js", "a/auto.f7ded6fa4e.js", "a/names.98b3e95652.js", "a/archivo.f97f4456dc.woff2", "a/index.8f62d1cb74.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.ec1518d913.json", "a/says.4dd017a680.json", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.ec1518d913.json";
 const MINE = 'halal-or-nah ', HERE = MINE + V, PICS = 'halal-or-nah pictures', BASE = new URL('./', self.location).href;
 const at = p => new URL(p, BASE).href;
 let shell = null, pages = null;
+const born = Date.now(), ours = new Set(); // ours: the windows this version has drawn itself
 self.addEventListener('install', e => {
 e.waitUntil((async () => {
 const c = await caches.open(HERE);
@@ -15,11 +16,25 @@ await self.skipWaiting();
 });
 self.addEventListener('activate', e => {
 e.waitUntil((async () => {
-for (const k of await caches.keys()) if (k.startsWith(MINE) && k !== HERE && k !== PICS) await caches.delete(k);
+let early = false; // an app from before Dec 24, 2026: it waits for a tap before it takes a new version
+for (const k of await caches.keys()) if (k.startsWith(MINE) && k !== HERE && k !== PICS) {
+const has = (await (await caches.open(k)).keys()).map(r => r.url);
+if (has.length && !has.some(u => /\/a\/names\./.test(u))) early = true;
+await caches.delete(k);
+}
 await self.clients.claim();
 for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ v: V });
+if (early) renewOld(); // never wait for it here: its page waits for us
 })());
 });
+async function renewOld() {
+for (; Date.now() - born < 6000; await new Promise(r => setTimeout(r, 400))) {
+try {
+await self.clients.claim();
+for (const c of await self.clients.matchAll({ type: 'window' })) if (c.url === BASE && !ours.has(c.id) && c.navigate) { await c.navigate(BASE); return; }
+} catch (err) { /* its page is still opening: once more */ }
+}
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 async function page(url, away) {
 const c = await caches.open(HERE);
@@ -32,7 +47,7 @@ const key = decodeURI(url.origin + url.pathname).slice(BASE.length).replace(/ind
 const p = pages[key] || (key && !key.endsWith('/') ? pages[key + '/'] : null);
 if (!p) return null;
 if (key && key !== '404' && !key.endsWith('/')) return Response.redirect(at(key + '/') + url.search, 302);
-const theme = `<meta name="theme-color" content="${p.h || '#04120d'}">`;
+const theme = `<meta name="theme-color" content="${p.h || '#0a5038'}">`;
 const put = { TITLE: esc(p.t), MAIN: p.m, CLS: p.c, KIND: p.k, ROOT: key === '404' ? BASE : '../'.repeat(key.split('/').length - 1) || './' };
 let html = shell.replace('<meta name="theme-color" content="__THEME__">', theme).replace('data-kind="__KIND__"__ATTRS__', () => `data-kind="${p.k}"${p.a}`);
 if (p.b) html = html.replace(`data-tab="${p.b}"`, `data-tab="${p.b}" aria-current="page"`);
@@ -46,6 +61,7 @@ if (r.method !== 'GET' || !r.url.startsWith(BASE)) return;
 const path = r.url.slice(BASE.length).split('?')[0];
 if (path === 'version.json' || path === 'sw.js' || path === 'codes.json' || path.startsWith('share/')) return;
 if (r.mode === 'navigate') {
+if (e.resultingClientId) ours.add(e.resultingClientId);
 e.respondWith((async () => {
 const mine = await page(url).catch(() => null);
 if (mine) return mine;

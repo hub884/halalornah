@@ -1,5 +1,5 @@
 /* Open Food Facts, the worldwide food list that people fill in by hand: one question for exactly this product number. */
-import { isEnglish, lost, oneLine, parts, tidy } from './english.js';
+import { garbled, isEnglish, lost, noNotes, oneLine, parts, tidy } from './english.js';
 
 const TONGUES = 'en de fr es it pt nl tr pl cs sk hu ro bg hr sr sl bs sq el ru uk sv da nb no fi et lv lt is ar he fa ur hi bn ta th vi id ms ja zh ko ka hy az kk uz'.split(' ');
 const FIELDS = ['code', 'lang', 'product_name', 'product_name_en', 'brands', 'ingredients_text', ...TONGUES.map(t => `ingredients_text_${t}`)].join(',');
@@ -26,7 +26,7 @@ export async function world(code, { fetch, ms }) {
 export function choose(p) {
   const name = oneLine(p.product_name_en || p.product_name).slice(0, 120), brand = oneLine(String(p.brands || '').split(',')[0]).slice(0, 60), main = /^[a-z]{2}$/.test(p.lang || '') ? p.lang : '';
   const texts = [['en', p.ingredients_text_en], [main, p.ingredients_text], ...TONGUES.slice(1).map(t => [t, p[`ingredients_text_${t}`]])].filter(x => x[1] && String(x[1]).trim().length > 2)
-    .flatMap(([lang, t]) => parts(String(t).slice(0, 6000)).slice(0, 4).map(list => ({ lang, list }))).filter(x => !isCut(x.list));
+    .flatMap(([lang, t]) => parts(String(t).slice(0, 6000)).slice(0, 4).filter(list => !isCut(list)).map(list => ({ lang, list: noNotes(list) }))).filter(x => x.list && !(isEnglish(x.list) && garbled(x.list)));
   const foreign = texts.filter(x => !isEnglish(x.list)), pack = foreign.find(x => x.lang === main) || foreign[0];
   // an English list that leaves out a word the pack's own list has is not believed: then the pack's own list is translated
   const good = texts.find(x => isEnglish(x.list) && !(pack && lost(pack.list, x.list)));

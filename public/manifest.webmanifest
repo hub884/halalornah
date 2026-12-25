@@ -1,14 +1,14 @@
 {
  "name": "Halal or Nah",
  "short_name": "Halal or Nah",
- "description": "Is it halal? Read the label with us.",
+ "description": "Scan any snack. Know if it\u2019s halal.",
  "start_url": "./",
  "scope": "./",
  "id": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#04120d",
- "theme_color": "#04120d",
+ "background_color": "#0a5038",
+ "theme_color": "#0a5038",
  "lang": "en",
  "categories": [
   "food",
