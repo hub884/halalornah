@@ -1473,6 +1473,22 @@ return `<svg class="bars" viewBox="0 0 95 60" preserveAspectRatio="none" fill="c
 }
 const BRAND = () => `<div class="brandline"><a href="${ROOT}" aria-label="Halal or Nah, start page"><svg class="mark" viewBox="${$('#m-name').getAttribute('viewBox')}" fill="currentColor" aria-hidden="true"><use href="#m-name"/></svg></a></div>`;
 const plainCode = n => n.replace(/^0+(?=\d{12}$)/, '');
+const KEEP = new Set('BBQ USA US UK EU XL XXL XXXL PB MSG DHA NY LA OJ KFC GF TV II III IV RXBAR A&W'.split(' ')), LITTLE = new Set('a an and as at by de du et for from in la of on or the to with y'.split(' '));
+function calmName(t) {
+const signs = { amp: '&', quot: '"', apos: '\u2019', '#39': '\u2019', '#039': '\u2019', nbsp: ' ', lt: '<', gt: '>', reg: '', trade: '' };
+const s = String(t || '').replace(/&(#?\w+);/g, (x, k) => signs[k.toLowerCase()] ?? x).replace(/[\u00ae\u2122\u00a9\u2120]|\((?:r|tm|sm)\)/gi, ' ').replace(/['\u2018\u00b4`]/g, '\u2019').replace(/\s+([,.;:!?)])/g, '$1').replace(/\s+/g, ' ').replace(/^[\s,;:.|*-]+|[\s,;:|*-]+$/g, '');
+const words = s.split(' '), loud = w => /\p{Lu}/u.test(w) && !/\p{Ll}/u.test(w), many = w => (w.match(/\p{L}/gu) || []).length;
+const shouting = words.some(w => loud(w) && !/\d/.test(w) && many(w) > 3 && !KEEP.has(w)), quiet = !/\p{Lu}/u.test(s);
+const nice = (w, i) => {
+const bare = w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '');
+if (/^\d[\d.]*(?:oz|g|kg|ml|l|lb|lbs|ct|pk|cl)\.?$/i.test(bare)) return w.toLowerCase();
+if (KEEP.has(bare) || /\d/.test(bare) || !(quiet || (shouting && loud(w)))) return w;
+const low = w.toLowerCase();
+return i && LITTLE.has(low) ? low : low.replace(/(^|[-&/(."\u201c])(\p{L})/gu, (x, a, b) => a + b.toUpperCase()).replace(/^O\u2019\p{L}/u, x => x.toUpperCase());
+};
+const out = words.map(nice).join(' ').replace(/^\p{Ll}[\p{Ll}\u2019-]*(?= |$)/u, x => x[0].toUpperCase() + x.slice(1));
+return out.length > 90 ? `${out.slice(0, 90).replace(/\s+\S*$/, '')}\u2026` : out;
+}
 const CREDIT = '<p class="small credit">Contains information from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a>, which is made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.</p>';
 function lightUp(text, hits) { // the text as it came, the deciding words lit
 let out = '', at0 = 0;
@@ -1502,9 +1518,16 @@ ${why.length ? `<section class="part asked"><h2>What decides it</h2><dl class="m
 <section class="label" aria-labelledby="label-h"><header><h2 id="label-h">Ingredients</h2><p>Not read by us</p></header><p class="print${size}">${lightUp(o.text, r.deciders)}</p><div class="source"><p>${from} Your pack may differ. Trust your pack.</p>${o.source === 'off' ? `<a href="https://world.openfoodfacts.org/product/${o.code}" target="_blank" rel="noopener">See this entry</a>` : ''}</div></section>
 <p class="truth">This is a label check, not a halal certificate.</p>
 ${o.code ? `<p class="after"><a class="btn wide" href="${ROOT}label/?n=${o.code}">My pack lists something else</a></p>` : ''}${left()}${o.source === 'off' ? CREDIT : ''}</div>`;
+clearDock(m);
 $('h1', m).focus({ preventScroll: true });
 scrollTo(0, 0);
 if (o.again) $('[data-again]', m).onclick = o.again;
+}
+function clearDock(m) {
+const row = $('.onward', m), stage = $('.stage', m), top = $('.dock').getBoundingClientRect().top - 12, r = row.getBoundingClientRect();
+if (r.bottom <= top || r.top > innerHeight - 12) return;
+const h = stage.offsetHeight - (r.bottom - top);
+if (h >= 236) { stage.style.width = `${Math.floor(h * 390 / 440)}px`; stage.style.minWidth = 0; } else row.style.marginTop = `${Math.ceil(innerHeight - 12 - r.top + 16)}px`;
 }
 function left() { // how many of the free ones are left today
 if (pro()) return '';
@@ -1549,7 +1572,7 @@ type(off ? 'No signal' : 'No list for this one', off ? 'We can\u2019t look up it
 if (off) { addEventListener('online', look, { once: true }); onLeave(() => removeEventListener('online', look)); }
 return;
 }
-const name = [f.name, f.brand].filter((x, i, a) => x && !(i && plain(a[0]).includes(plain(x)))).join(', '), text = (f.ingredients || '').replace(/^(?:ingredients?|made of)\s*:\s*/i, '').trim();
+const name = [calmName(f.name), calmName(f.brand)].filter((x, i, a) => x && !(i && plain(a[0]).includes(plain(x)))).join(', '), text = (f.ingredients || '').replace(/^(?:ingredients?|made of)\s*:\s*/i, '').trim();
 const r = autoAnswer(text);
 if (!r.answer) return type(name ? nm(name) : 'No list for this one', r.none === 'empty' ? 'Nobody has typed in its ingredients yet. The list on the pack is all we need.' : `${esc(r.line)} The list on the pack is all we need.`, { name, source: f.source });
 if (!mayAnswer(n)) { waiting = `code/?n=${n}`; return go(at('pro/?full'), { replace: true }); } // only when there really is an answer behind it
