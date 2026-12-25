@@ -1199,6 +1199,7 @@ if (a.target || a.hasAttribute('download')) return;
 const k = keyOf(a);
 if (k !== null && pages && pages[k] && !stale) {
 e.preventDefault();
+carried = a.dataset.carry || ''; // never in the address: that would tell our host what somebody typed
 go(a.href, { find: a.hasAttribute('data-find'), tapped: true, scan: a.matches('.dock [data-tab=scan]') || k === 'scan/', replace: a.href === location.href });
 }
 return;
@@ -1384,7 +1385,7 @@ say.textContent = guess > 1 ? `Did you mean ${found.length === 1 ? first.name : 
 : first ? `${found.length} ${found.length === 1 ? 'product' : 'products'}. First: ${first.name}${guess ? '' : `, ${SAY[first.answer].toLowerCase()}`}.` : `We have not checked ${text} yet. Scan it, paste its label or ask us.${close.length ? ` ${close.length} close ones are listed.` : ''}`;
 }, 700);
 }
-const nothing = (text, some) => `<div class="none"><p>${some ? 'If not, we' : 'We'} haven\u2019t checked <strong>${esc(text)}</strong> yet.</p><div class="btns"><a class="btn${some ? '' : ' main'}" href="${ROOT}scan/">Scan the barcode</a><a class="btn" href="${ROOT}label/">Paste its label</a><a class="btn" href="${ROOT}ask/?name=${encodeURIComponent(text.slice(0, 60))}">Ask us</a></div></div>`;
+const nothing = (text, some) => `<div class="none"><p>${some ? 'If not, we' : 'We'} haven\u2019t checked <strong>${esc(text)}</strong> yet.</p><div class="btns"><a class="btn${some ? '' : ' main'}" href="${ROOT}scan/">Scan the barcode</a><a class="btn" href="${ROOT}label/" data-carry="${esc(text.slice(0, 60))}">Type its list</a><a class="btn" href="${ROOT}ask/?name=${encodeURIComponent(text.slice(0, 60))}">Ask us</a></div></div>`;
 function number(text) {
 const code = gtin(text), it = code && finder.byCode(code);
 if (it) { hits.innerHTML = `<ul class="rows">${row(it, { code })}</ul>`; say.textContent = it.loose.includes(code) ? `${it.name}. Check this pack: we have not compared its list with ours.` : `${it.name}, ${SAY[it.answer].toLowerCase()}.`; }
@@ -1687,7 +1688,7 @@ m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="sta
 ${why.length ? `<section class="part asked"><h2>What decides it</h2><dl class="marked">${why.map(d => `<div><dt><mark>${esc(d.word)}</mark></dt><dd>${esc(d.why)}</dd></div>`).join('')}</dl></section>` : ''}
 <section class="label" aria-labelledby="label-h"><header><h2 id="label-h">Ingredients</h2><p>Not read by us</p></header><p class="print${size}">${lightUp(o.text, r.deciders)}</p><div class="source"><p>${from} Your pack may differ. Trust your pack.</p>${o.source === 'off' ? `<a href="https://world.openfoodfacts.org/product/${o.code}" target="_blank" rel="noopener">See this entry</a>` : ''}</div></section>
 <p class="truth">This is a label check, not a halal certificate.</p>
-${o.code ? `<p class="after"><a class="btn wide" href="${ROOT}label/?n=${o.code}">My pack lists something else</a></p>` : ''}${left()}${o.source === 'off' ? CREDIT : ''}</div>`;
+${o.code ? `<p class="after"><a class="btn wide" href="${ROOT}label/?n=${o.code}"${o.name ? ` data-carry="${esc(o.name)}"` : ''}>My pack lists something else</a></p>` : ''}${left()}${o.source === 'off' ? CREDIT : ''}</div>`;
 clearDock(m);
 $('h1', m).focus({ preventScroll: true });
 scrollTo(0, 0);
@@ -1711,14 +1712,14 @@ let gone = false;
 onLeave(() => { gone = true; });
 const wait = () => {
 m.className = 'answer auto looking';
-m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="stage"><svg class="ring" viewBox="0 0 390 440" aria-hidden="true"><circle class="thin" cx="195" cy="221" r="151"/><circle class="sweep" cx="195" cy="221" r="166" pathLength="48" stroke-dasharray=".16 .84"/></svg><div class="mid">${barsOf(n)}<b>${plainCode(n)}</b></div></div><h1 class="title" tabindex="-1"><span class="name">Looking up its ingredients</span></h1></div></header>`;
+m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="stage"><svg class="ring" viewBox="0 0 390 440" aria-hidden="true"><circle class="thin" cx="195" cy="221" r="151"/><circle class="sweep" cx="195" cy="221" r="166" pathLength="48" stroke-dasharray=".16 .84"/></svg><div class="mid">${barsOf(n)}<b>${plainCode(n)}</b></div></div><h1 class="title" tabindex="-1"><span class="name">Looking up its ingredients</span></h1><div class="later" hidden><p>This takes longer than usual.</p><button class="btn" type="button" data-list>Type or scan the list</button></div></div></header>`;
 $('h1', m).focus({ preventScroll: true });
 };
 const type = (head, text, o = {}) => { // no answer: what is known, and the box for the list
 m.className = 'page typed';
 m.innerHTML = `<header class="top"><div class="wrap">${BRAND()}<h1 tabindex="-1">${head}</h1><p class="lead">${text}</p></div></header><div class="wrap body">${o.again ? '<div class="btns acts0"><button class="btn" type="button" data-look>Try again</button></div>' : ''}${LIST_FORM}
 <section class="part"><h2>Barcode ${plainCode(n)}</h2><div class="btns stack"><a class="btn wide" href="${askUrl({ code: n, name: o.name })}">Ask us to check it</a><a class="btn wide" data-find href="${ROOT}?find">Search by name</a></div></section>${similar(o.name)}${o.name && o.source === 'off' ? CREDIT : ''}</div>`;
-listForm({ code: n, name: o.name });
+listForm({ code: n, name: o.name, front: o.front });
 if (o.again) $('[data-look]', m).onclick = o.again;
 $('h1', m).focus({ preventScroll: true });
 };
@@ -1732,22 +1733,33 @@ try { await index(); } catch (e) { /* offline and never loaded: carry on */ }
 if (gone) return;
 const mine = finder && finder.byCode(n); // our own answer always comes first
 if (mine) return go(at(`is/${mine.slug}/${mine.loose.includes(n) ? `?n=${n}` : ''}`), { replace: true });
+let turn = 0;
 async function look() {
+const mine = ++turn, over = () => gone || mine !== turn;
 wait();
+const slow = setTimeout(() => {
+if (over()) return;
+$('.later', m).hidden = false;
+$('[data-list]', m).onclick = () => { turn++; type('Its list', 'Type or scan the ingredient list from the pack and you get the answer.', { again: look }); };
+}, 2500);
 const began = Date.now(), f = await foodByBarcode(n);
-if (gone) return;
+clearTimeout(slow);
+if (over()) return;
+if (!f && navigator.onLine !== false && Date.now() - began > 5500) { // foods.js gives up after 6 seconds: that says nothing about this barcode
+return type('Can\u2019t look it up', 'The food list we ask is not answering right now. Type or scan the list from the pack: that works without it.', { again: look });
+}
 if (!f) {
 const off = navigator.onLine === false;
-type(off ? 'No signal' : 'No list for this one', off ? 'We can\u2019t look up its ingredients right now. Type or scan the list from the pack: that works without signal.' : 'Nobody has typed in the ingredients of this barcode yet. The list on the pack is all we need.', { again: off ? look : null });
+type(off ? 'No signal' : 'No list for this one', off ? 'We can\u2019t look up its ingredients right now. Type or scan the list from the pack: that works without signal.' : 'We couldn\u2019t find its ingredients. The list on the pack is all we need.', { again: off ? look : null });
 if (off) { addEventListener('online', look, { once: true }); onLeave(() => removeEventListener('online', look)); }
 return;
 }
 const name = [calmName(f.name), calmName(f.brand)].filter((x, i, a) => x && !(i && plain(a[0]).includes(plain(x)))).join(', '), text = (f.ingredients || '').replace(/^(?:ingredients?|made of)\s*:\s*/i, '').trim();
-const r = autoAnswer(text);
-if (!r.answer) return type(name ? nm(name) : 'No list for this one', r.none === 'empty' ? 'Nobody has typed in its ingredients yet. The list on the pack is all we need.' : `${esc(r.line)} The list on the pack is all we need.`, { name, source: f.source });
+const r = autoAnswer(text, f.name);
+if (!r.answer) return type(name ? nm(name) : 'No list for this one', r.none === 'empty' ? 'Nobody has typed in its ingredients yet. The list on the pack is all we need.' : `${esc(r.line)} The list on the pack is all we need.`, { name, front: f.name, source: f.source });
 if (!mayAnswer(n)) { waiting = `code/?n=${n}`; return go(at('pro/?full'), { replace: true }); } // only when there really is an answer behind it
 count(n);
-setTimeout(() => { if (!gone) autoScreen({ text, code: n, name, source: f.source, date: f.date }, r); }, Math.max(0, 700 - (Date.now() - began))); // never a flash
+setTimeout(() => { if (!over()) autoScreen({ text, code: n, name, source: f.source, date: f.date }, r); }, Math.max(0, 700 - (Date.now() - began))); // never a flash
 }
 look();
 }
@@ -1772,13 +1784,13 @@ catch (e) { box.focus(); tell('Touch and hold the box, then tap Paste.'); }
 };
 form.onsubmit = e => {
 e.preventDefault();
-const text = box.value.trim(), r = autoAnswer(text), key = o.code || keyOfText(text);
+const text = box.value.trim(), r = autoAnswer(text, o.front || o.name || ''), key = o.code || keyOfText(text);
 if (!r.answer) { box.focus({ preventScroll: true }); tell(r.line); return; }
 if (!mayAnswer(key)) { giveBack = text; waiting = `label/${o.code ? `?n=${o.code}` : ''}`; return go(at('pro/?full')); }
 box.blur();
 lastPaste = text;
 count(key);
-autoScreen({ text, code: o.code, name: o.name, source: '', again: () => { giveBack = text; go(location.href, { replace: true }); } }, r);
+autoScreen({ text, code: o.code, name: o.name, source: '', again: () => { giveBack = text; carried = o.name || ''; go(location.href, { replace: true }); } }, r);
 };
 let came = '';
 try { came = sessionStorage.getItem('halal-or-nah label') || ''; sessionStorage.removeItem('halal-or-nah label'); } catch (e) { /* nothing came along */ }
@@ -1790,10 +1802,13 @@ onLeave(() => { if (box.isConnected) lastPaste = box.value.trim(); });
 return came;
 }
 function label() {
+const name = carried || (history.state && history.state.name) || ''; // typed into the search, or known from the barcode
+carried = '';
+if (name) { note({ name }); $('h1').textContent = name; $('.lead').textContent = 'Type or scan its ingredient list and get an automatic answer.'; }
 $('.paste').outerHTML = LIST_FORM;
-if (listForm({ code: gtin(new URLSearchParams(location.search).get('n') || '') })) $('.paste button[type=submit]').click(); // a whole label came over from the search
+if (listForm({ name, code: gtin(new URLSearchParams(location.search).get('n') || '') })) $('.paste button[type=submit]').click(); // a whole label came over from the search
 }
-let lastPaste = '', giveBack = '', waiting = ''; // the last list, for a message to us; a list to put back into the box; the answer that waits behind Pro
+let lastPaste = '', giveBack = '', carried = '', waiting = ''; // the last list, for a message to us; a list to put back into the box; the answer that waits behind Pro
 const codeInAddress = () => { const m = location.hash.match(/^#pro=(.{1,90})$/); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return m[1]; } };
 function proPage() {
 const box = $('#pro'), full = new URLSearchParams(location.search).has('full'), came = codeInAddress();
