@@ -1,0 +1,85 @@
+const V = '051634bb19', CORE = ["shell.html", "a/app.78f7d2d39f.js", "a/archivo.f97f4456dc.woff2", "a/index.13c8d0c29b.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.5cee6de3fc.json", "a/says.4dd017a680.json", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.5cee6de3fc.json";
+const MINE = 'halal-or-nah ', HERE = MINE + V, PICS = 'halal-or-nah pictures', BASE = new URL('./', self.location).href;
+const at = p => new URL(p, BASE).href;
+let shell = null, pages = null;
+self.addEventListener('install', e => {
+e.waitUntil((async () => {
+const c = await caches.open(HERE);
+await Promise.all(CORE.map(async p => {
+const r = await fetch(at(p), { cache: /^a\//.test(p) ? 'default' : 'reload' });
+if (!r.ok) throw new Error(p + ' ' + r.status);
+await c.put(at(p), r);
+}));
+await self.skipWaiting();
+})());
+});
+self.addEventListener('activate', e => {
+e.waitUntil((async () => {
+for (const k of await caches.keys()) if (k.startsWith(MINE) && k !== HERE && k !== PICS) await caches.delete(k);
+await self.clients.claim();
+for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ v: V });
+})());
+});
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+async function page(url, away) {
+const c = await caches.open(HERE);
+if (!shell || !pages) {
+const [a, b] = await Promise.all([c.match(at('shell.html')), c.match(at(BUNDLE))]);
+if (!a || !b) return null;
+shell = await a.text(); pages = (await b.json()).pages;
+}
+const key = decodeURI(url.origin + url.pathname).slice(BASE.length).replace(/index\.html$/, '');
+const p = pages[key] || (key && !key.endsWith('/') ? pages[key + '/'] : null);
+if (!p) return null;
+if (key && key !== '404' && !key.endsWith('/')) return Response.redirect(at(key + '/') + url.search, 302);
+const theme = `<meta name="theme-color" content="${p.h || '#04120d'}">`;
+const put = { TITLE: esc(p.t), MAIN: p.m, CLS: p.c, KIND: p.k, ROOT: key === '404' ? BASE : '../'.repeat(key.split('/').length - 1) || './' };
+let html = shell.replace('<meta name="theme-color" content="__THEME__">', theme).replace('data-kind="__KIND__"__ATTRS__', () => `data-kind="${p.k}"${p.a}`);
+if (p.b) html = html.replace(`data-tab="${p.b}"`, `data-tab="${p.b}" aria-current="page"`);
+html = html.replace(/__(TITLE|MAIN|CLS|KIND|ROOT)__/g, (_, k) => put[k]);
+if (away) html = html.replace(/This page does not exist, or we are reading that label again\. Search for the product instead\./, 'This page is not on your phone yet. Try it again when you have signal, or search for the product now.').replace('>Nothing on this shelf<', '>No signal<');
+return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+self.addEventListener('fetch', e => {
+const r = e.request, url = new URL(r.url);
+if (r.method !== 'GET' || !r.url.startsWith(BASE)) return;
+const path = r.url.slice(BASE.length).split('?')[0];
+if (path === 'version.json' || path === 'sw.js' || path === 'codes.json' || path.startsWith('share/')) return;
+if (r.mode === 'navigate') {
+e.respondWith((async () => {
+const mine = await page(url).catch(() => null);
+if (mine) return mine;
+try { return await fetch(r); } catch (err) {
+const lost = await page(new URL('404', BASE), true).catch(() => null);
+return lost || new Response('No signal.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+}
+})());
+return;
+}
+if (path.startsWith('p/')) {
+e.respondWith((async () => {
+const c = await caches.open(PICS), hit = await c.match(r.url);
+if (hit) return hit;
+try {
+const n = await fetch(r);
+if (n.ok) e.waitUntil(c.put(r.url, n.clone()));
+return n;
+} catch (err) { // no signal: the small picture is better than none
+return (await c.match(r.url.replace(/\.m\.(jpg|webp)$/, '.s.$1'))) || Response.error();
+}
+})());
+return;
+}
+e.respondWith((async () => (await (await caches.open(HERE)).match(r.url)) || fetch(r))());
+});
+self.addEventListener('message', e => {
+const want = e.data && e.data.pics;
+if (!Array.isArray(want)) return;
+e.waitUntil((async () => {
+const c = await caches.open(PICS), have = new Set((await c.keys()).map(k => k.url)), keep = new Set();
+const list = want.map(at);
+for (const u of list) { keep.add(u); keep.add(u.replace(/\.s\.(jpg|webp)$/, '.m.$1')); }
+for (const u of have) if (!keep.has(u)) await c.delete(u);
+for (const u of list) if (!have.has(u)) try { const r = await fetch(u); if (r.ok) await c.put(u, r); } catch (err) { return; }
+})());
+});
