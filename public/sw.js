@@ -1,4 +1,4 @@
-const V = '10426642e5', CORE = ["shell.html", "a/app.5efbda5994.js", "a/auto.aa6e3927d8.js", "a/names.98b3e95652.js", "a/archivo.f97f4456dc.woff2", "a/index.8f62d1cb74.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.c9c4706af5.json", "a/says.4dd017a680.json", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.c9c4706af5.json";
+const V = '944fe0fcdd', CORE = ["shell.html", "a/app.165e59a908.js", "a/auto.9a5341e979.js", "a/names.98b3e95652.js", "a/archivo.f97f4456dc.woff2", "a/index.8f62d1cb74.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.8c4ab39da7.json", "a/says.4dd017a680.json", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.8c4ab39da7.json";
 const MINE = 'halal-or-nah ', HERE = MINE + V, PICS = 'halal-or-nah pictures', BASE = new URL('./', self.location).href;
 const at = p => new URL(p, BASE).href;
 let shell = null, pages = null;
@@ -52,14 +52,14 @@ const put = { TITLE: esc(p.t), MAIN: p.m, CLS: p.c, KIND: p.k, ROOT: key === '40
 let html = shell.replace('<meta name="theme-color" content="__THEME__">', theme).replace('data-kind="__KIND__"__ATTRS__', () => `data-kind="${p.k}"${p.a}`);
 if (p.b) html = html.replace(`data-tab="${p.b}"`, `data-tab="${p.b}" aria-current="page"`);
 html = html.replace(/__(TITLE|MAIN|CLS|KIND|ROOT)__/g, (_, k) => put[k]);
-if (away) html = html.replace(/This page does not exist, or we are reading that label again\. Search for the product instead\./, 'This page is not on your phone yet. Try it again when you have signal, or search for the product now.').replace('>Nothing on this shelf<', '>No signal<');
+if (away) html = html.replace(/This page does not exist, or we are reading that label again\./, 'This page is not on your phone yet. Try it again when you have signal, or search for the product now.').replace('>Nothing on this shelf<', '>No signal<');
 return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 self.addEventListener('fetch', e => {
 const r = e.request, url = new URL(r.url);
 if (r.method !== 'GET' || !r.url.startsWith(BASE)) return;
 const path = r.url.slice(BASE.length).split('?')[0];
-if (path === 'version.json' || path === 'sw.js' || path === 'codes.json' || path.startsWith('share/')) return;
+if (path === 'version.json' || path === 'sw.js' || path === 'codes.json' || path.startsWith('share/') || path.startsWith('api/')) return; // api/: our server, never from the phone
 if (r.mode === 'navigate') {
 if (e.resultingClientId) ours.add(e.resultingClientId);
 e.respondWith((async () => {

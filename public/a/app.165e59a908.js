@@ -397,7 +397,10 @@ const say = t => (typeof under === 'function' ? under(t) : under.after(t));
 say(said(await copy([d.text, d.url].filter(Boolean).join('\n')) ? 'Copied. Paste it anywhere.' : 'Sharing did not work here.'));
 }
 let finder = null, asked = null;
-const useList = d => { rings = Object.fromEntries(d.products.map(x => [x[0], x[9]])); return finder = makeSearch(d); };
+const useList = d => { rings = Object.fromEntries(d.products.map(x => [x[0], x[9]])); finder = makeSearch(d);
+const held = (d.held || []).map(([slug, name, codes]) => ({ slug, codes, words: plain(name).split(' ') }));
+finder.taken = (code, name) => { const has = new Set(plain(name || '').split(' ')); return (held.find(h => h.codes.includes(code) || h.words.every(w => has.has(w))) || {}).slug || ''; }; // did we take back our answer for it?
+return finder; };
 function index() {
 if (!asked) {
 const mine = asked = fetch(at(set.index)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -708,7 +711,7 @@ if (done && (ours.length || me.word)) { me.wait = false; return show(); }
 const suggest = await loadNames().catch(() => null), ask = async (t, limit) => {
 const got = suggest && await suggest(t, { limit }).catch(() => null), seen = new Set();
 me.down = !got; // no signal: only our own products are here
-return (got || []).filter(x => !x.slug && x.barcode && !finder.byCode(x.barcode) && !seen.has(plain(x.name)) && seen.add(plain(x.name)));
+return (got || []).filter(x => !x.slug && x.barcode && !finder.byCode(x.barcode) && !finder.taken(x.barcode, `${x.brand} ${x.name}`) && !seen.has(plain(x.name)) && seen.add(plain(x.name)));
 };
 const got = await ask(w.join(' '), 24);
 if (now !== me) return; // somebody has typed on: this one is too late
@@ -739,6 +742,7 @@ return `<strong>${esc(p.slice(0, i))}</strong>${esc(p.slice(i))}`;
 const hint = (x, w, guess) => (x.slug
 ? `<li><a class="row sug" href="${ROOT}is/${x.slug}/">${mini(guess ? '' : x.answer, rings[x.slug], picOf(x))}<span class="txt"><span class="n">${bold(x.name, w)}</span>${guess ? '<i class="soft">We checked this one</i>' : ''}</span>${guess ? '' : tag(x.answer)}</a></li>`
 : `<li><a class="row sug" href="${ROOT}code/?n=${x.barcode}${x.differs ? '&amp;differs' : ''}">${mini('', [0, 0], CODE)}<span class="txt"><span class="n">${bold(x.name, w)}</span><i>Automatic answer</i></span></a></li>`);
+const lookUp = text => `${ROOT}code/?q=${encodeURIComponent(text.slice(0, 80))}`;
 function room() { // how many rows stand between the field and the keyboard
 const v = window.visualViewport, one = $('.sug', hits), h = one && one.offsetHeight || 52;
 if (!v || document.activeElement !== q) return 6;
@@ -747,15 +751,15 @@ return Math.max(3, Math.min(6, Math.floor((v.offsetTop + v.height - hits.getBoun
 function show() {
 if (!now) return;
 const { text, w, ours, word, near } = now, all = near ? near : [...ours, ...others], most = room() - (word ? 1 : 0), first = all[0];
-hits.innerHTML = (near ? `<p class="which" tabindex="-1">${near.length ? `Nothing is called <strong>${esc(text)}</strong>. Close names:` : near.down ? 'No signal right now, so we can only search the snacks we have checked ourselves.' : `We know no snack called <strong>${esc(text)}</strong>. Its barcode or its list gives you the answer.`}</p>` : '')
+hits.innerHTML = (near ? `<p class="which" tabindex="-1">${near.length ? `Nothing is called <strong>${esc(text)}</strong>. Close names:` : near.down ? 'No signal right now, so we can only search the snacks we have checked ourselves.' : `We know no snack called <strong>${esc(text)}</strong>. We can look it up for you.`}</p>` : '')
 + `<ul class="rows sugs">${word ? `<li><a class="row sug" href="${ROOT}words/?word=${word.id}"><span class="txt"><span class="n"><mark${word.level === 1 ? '' : ' class="look"'}>${esc(word.word)}</mark></span><i class="soft">${esc(word.line)}</i></span></a></li>` : ''}${all.slice(0, most).map(x => hint(x, w, near)).join('')}</ul>`
-+ (near ? `<div class="btns after"><a class="btn main" href="${ROOT}scan/">Scan the barcode</a><a class="btn" ${typeIt(text)}>Type its list</a></div>`
-: now.wait ? '' : `${ours.length > most ? `<p class="also"><button class="btn" type="button" data-all>All ${ours.length} we have checked</button></p>` : ''}<p class="also">Not here? <a href="${ROOT}scan/">Scan the barcode</a> or <a ${typeIt(text)}>type its list</a>.</p>`);
++ (near ? `<div class="btns after">${near.down ? '' : `<a class="btn main wide" href="${lookUp(text)}">Look it up for me</a>`}<a class="btn${near.down ? ' main' : ''}" href="${ROOT}scan/">Scan the barcode</a><a class="btn" ${typeIt(text)}>Type its list</a></div>`
+: now.wait ? '' : `${ours.length > most ? `<p class="also"><button class="btn" type="button" data-all>All ${ours.length} we have checked</button></p>` : ''}<p class="also">Not here? <a href="${lookUp(text)}">Look it up</a> or <a href="${ROOT}scan/">scan the barcode</a>.</p>`);
 if ($('[data-all]', hits)) $('[data-all]', hits).onclick = () => { hits.innerHTML = `<ul class="rows">${ours.map(it => row(it)).join('')}</ul>`; now = null; $('a', hits).focus({ preventScroll: true }); };
 clearTimeout(timer);
 timer = setTimeout(() => {
 const n = Math.min(all.length, most);
-say.textContent = near ? `Nothing is called ${text}.${n ? ` ${n} close names are listed.` : ''} You can scan the barcode or type its list.` : first ? `${n} ${n === 1 ? 'guess' : 'guesses'}. First: ${first.name}, ${first.slug ? SAY[first.answer].toLowerCase() : 'automatic answer'}.` : '';
+say.textContent = near ? `Nothing is called ${text}.${n ? ` ${n} close names are listed.` : ''} We can look it up for you.` : first ? `${n} ${n === 1 ? 'guess' : 'guesses'}. First: ${first.name}, ${first.slug ? SAY[first.answer].toLowerCase() : 'automatic answer'}.` : '';
 }, 700);
 }
 function number(text, typed) {
@@ -1117,7 +1121,7 @@ setTimeout(() => m.classList.remove('fresh'), 2400);
 const title = o.name || (o.code ? `Barcode ${plainCode(o.code)}` : 'Your list');
 document.title = `${title}: automatic answer | Halal or Nah`;
 const day = o.date ? new Date(`${o.date}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
-const from = o.source === 'off' ? `Typed in by people at Open Food Facts.${day ? ` Last changed there on ${day}.` : ''}` : o.source === 'usda' ? `From the public food list of the US government${day ? `, ${day}` : ''}.` : o.sure ? 'The list you gave us and compared with your pack, read on this phone.' : 'The list you gave us, read on this phone.';
+const from = o.from ? `Ingredients from <a href="${esc(o.from.url)}" target="_blank" rel="noopener">${esc(o.from.label)}</a>, read ${day}.` : o.source === 'off' ? `Typed in by people at Open Food Facts.${day ? ` Last changed there on ${day}.` : ''}` : o.source === 'usda' ? `From the public food list of the US government${day ? `, ${day}` : ''}.` : o.sure ? 'The list you gave us and compared with your pack, read on this phone.' : 'The list you gave us, read on this phone.';
 const seen = new Set(), why = r.deciders.filter(d => { const k = d.word.toLowerCase(); return !seen.has(k) && seen.add(k); }), long = o.text.length > 330;
 const next = { halal: 'Good to go by its list. What else is in the cart?', haram: 'Leave it on the shelf and try the one next to it.', likely: 'Leave it on the shelf and try the one next to it.', depends: 'Take one with a clear answer, or ask us to check this one.' }[a];
 m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="stage">${outline(a, n, hits, word)}<div class="mid">${o.code ? `${barsOf(o.code)}<b>${plainCode(o.code)}</b>` : `<strong>${n}</strong><b>${n === 1 ? 'ingredient' : 'ingredients'} read</b>`}</div></div>
@@ -1125,9 +1129,9 @@ m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="sta
 <div class="wrap body"><p class="why">${esc(r.line)}</p>${word && a !== 'halal' && hits.length ? `<p class="place">${esc(placeOf(o.text, word, hits[0], n))}</p>` : ''}${r.note ? `<p class="truth">${esc(r.note)}</p>` : ''}${o.differs ? '<p class="truth"><strong>Packs with this name differ.</strong> Scan the barcode of yours to be sure.</p>' : ''}
 <details class="means"><summary>${NOT_OURS} <u>What does this mean?</u></summary><p>${SITE.MEANS[a]}</p><p>Automatic: worked out by our rules from ${o.source ? 'a public ingredient list' : 'the list you gave us'}. We have not read this pack ourselves.</p></details>${left(a)}
 <section class="label" aria-labelledby="label-h">${why.length ? `<h2>What decides it</h2><dl class="marked">${why.map(d => `<div><dt><mark>${esc(d.word)}</mark>${at0.has(d.word.toLowerCase()) ? `<span> Ingredient ${at0.get(d.word.toLowerCase()) + 1} of ${n}</span>` : ''}</dt><dd>${esc(d.why)}</dd></div>`).join('')}</dl>` : ''}<header><h${why.length ? 3 : 2} id="label-h">Ingredients</h${why.length ? 3 : 2}><p>Not read by us</p></header><p class="print${o.text.length > 560 ? ' long' : ''}${long ? ' cut' : ''}" id="print">${lightUp(o.text, r.deciders)}</p>${long ? `<button class="btn whole" type="button" data-whole-list aria-controls="print">Show all ${n} ingredients</button>` : ''}<div class="source"><p>${from} Your pack may differ. Trust your pack.</p>${o.source === 'off' ? `<a href="https://world.openfoodfacts.org/product/${o.code}" target="_blank" rel="noopener">See this entry</a>` : ''}</div></section>
-<section class="part whatnow"><h2>What now?</h2><p class="soft">${next}</p><a class="btn main wide" href="${ROOT}scan/">${icon('bars')}<span>Scan the next one</span></a>${o.code ? '' : '<button class="btn wide" type="button" data-again>Change the list</button>'}<a class="btn wide" href="${askUrl(o)}">Ask us to check it</a>${a === 'halal' ? '' : `<a class="btn wide" href="${ROOT}swaps/">See certified halal swaps</a>`}<div class="keepit"><button class="btn" type="button" data-share>${icon('share')}<span>Share</span></button></div></section>
+<section class="part whatnow"><h2>What now?</h2><p class="soft">${next}</p><a class="btn main wide" href="${ROOT}scan/">${icon('bars')}<span>Scan the next one</span></a>${o.again ? '<button class="btn wide" type="button" data-again>Change the list</button>' : ''}<a class="btn wide" href="${askUrl(o)}">Ask us to check it</a>${a === 'halal' ? '' : `<a class="btn wide" href="${ROOT}swaps/">See certified halal swaps</a>`}<div class="keepit"><button class="btn" type="button" data-share>${icon('share')}<span>Share</span></button></div></section>
 <p class="truth">This is a label check, not a halal certificate.</p>
-${o.code ? `<p class="after"><a class="btn wide" href="${ROOT}label/?n=${o.code}"${o.name ? ` data-carry="${esc(o.name)}"` : ''}>My pack lists something else</a></p>` : ''}${o.source === 'off' ? CREDIT : ''}</div>`;
+${o.source ? `<p class="after"><a class="btn wide" href="${ROOT}label/${o.code ? `?n=${o.code}` : ''}"${o.name ? ` data-carry="${esc(o.name)}"` : ''}>My pack lists something else</a></p>` : ''}${o.source === 'off' || (o.from && /openfoodfacts\.org/.test(o.from.url)) ? CREDIT : ''}</div>`;
 Object.assign(m.dataset, { name: title, tell: `${title}: ${SAY[a]}. ${r.line} Automatic answer by its ingredient list.` });
 window.chips(m);
 if (whoWaits()) park(null);
@@ -1148,23 +1152,35 @@ if (pro()) return '';
 const f = window.free(), n = f.left;
 return `<a class="procard strip" href="${ROOT}pro/"><span class="txt"><b>${NEXT[a]}</b><i>${n ? `${n} free ${n === 1 ? 'check' : 'checks'} left${f.start ? '' : ' today'}.` : usedUp()} Pro has no limit.</i></span><span class="btn gold">Get Pro</span></a>`;
 }
+const WHERE = `<figure class="where"><svg viewBox="0 0 340 124" aria-hidden="true"><rect class="bag" x="1" y="1" width="338" height="122" rx="16"/><g class="facts"><rect x="18" y="17" width="88" height="90" rx="3"/><path d="M25 42h74M25 57h74M25 68h50M25 79h74M25 90h58"/><path class="fat" d="M25 34h74"/><text x="25" y="29">Nutrition Facts</text></g><g class="list"><text x="136" y="41">INGREDIENTS:</text><path d="M258 36h48M136 54h158M136 68h170M136 82h92"/></g><path class="mark" d="M122 34V28a8 8 0 0 1 8-8h6M306 20h6a8 8 0 0 1 8 8v6M320 84v6a8 8 0 0 1-8 8h-6M136 98h-6a8 8 0 0 1-8-8v-6"/></svg><figcaption>Look on the back, by the nutrition facts.</figcaption></figure>`;
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500 10 17.500 19 7"/></svg>';
 async function code(o0 = {}) {
-const m = main(), n = gtin(new URLSearchParams(location.search).get('n') || '');
-if (!n) return go(at('?find'), { replace: true, find: true });
-let gone = false;
-onLeave(() => { gone = true; });
+const m = main(), asked = new URLSearchParams(location.search), n = gtin(asked.get('n') || ''), q = n ? '' : (asked.get('q') || '').trim().slice(0, 80), key = n || `name ${plain(q)}`;
+if (!n && q.length < 3) return go(at('?find'), { replace: true, find: true });
+let gone = false, stop = new AbortController(), turn = 0;
+onLeave(() => { gone = true; stop.abort(); });
+const step = ({ text }) => { // a line stands here once it has really begun, and gets its tick when the next one begins
+const list = $('.trail', m);
+if (!list || $$('li', list).some(x => x.textContent === text)) return;
+$$('li', list).forEach(x => { x.className = 'done'; });
+list.insertAdjacentHTML('beforeend', `<li class="now"><i>${TICK}</i>${esc(text)}</li>`);
+};
 const wait = () => {
 m.className = 'answer auto looking';
-m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="stage"><svg class="ring" viewBox="0 0 390 440" aria-hidden="true"><circle class="thin" cx="195" cy="221" r="151"/><circle class="sweep" cx="195" cy="221" r="166" pathLength="48" stroke-dasharray=".16 .84"/></svg><div class="mid">${barsOf(n)}<b>${plainCode(n)}</b></div></div><h1 class="title" tabindex="-1"><span class="name">Reading its ingredients</span></h1><div class="later" hidden><p>This takes longer than usual.</p><button class="btn" type="button" data-list>Type or scan the list</button></div></div></header>`;
+m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="stage"><svg class="ring" viewBox="0 0 390 440" aria-hidden="true"><circle class="thin" cx="195" cy="221" r="151"/><circle class="sweep" cx="195" cy="221" r="166" pathLength="48" stroke-dasharray=".16 .84"/></svg><span class="tour"></span><div class="mid">${n ? `${barsOf(n)}<b>${plainCode(n)}</b>` : icon('check')}</div></div><h1 class="title" tabindex="-1"><span class="name">${q ? `Looking up ${nm(q)}` : 'Looking it up for you'}</span></h1><ol class="trail" aria-live="polite"></ol><div class="btns hold"><button class="btn" type="button" data-cancel>Cancel</button><button class="btn" type="button" data-list hidden>Scan its list</button></div></div></header>`;
+step({ text: 'Checking our lists' });
+$('[data-cancel]', m).onclick = () => { turn++; stop.abort(); if (history.state && history.state.in) history.back(); else go(ROOT, { replace: true }); };
+$('[data-list]', m).onclick = () => { turn++; stop.abort(); type('Scan its ingredient list', 'You get the answer right away.', { again: look, name: q }); };
 $('h1', m).focus({ preventScroll: true });
 };
-const type = (head, text, o = {}) => { // no answer: what is known, and the box for the list
+const type = (head, text, o = {}) => { // no answer: what is known, where the list stands, and the box for it
 m.className = 'page typed';
-m.innerHTML = `<header class="top"><div class="wrap">${BRAND()}<h1 tabindex="-1">${head}</h1><p class="lead">${text}</p></div></header><div class="wrap body">${o.again ? '<div class="btns acts0"><button class="btn" type="button" data-look>Try again</button></div>' : ''}${LIST_FORM}${pro() ? '' : '<p class="soft after">This did not use a free check.</p>'}
-<section class="part"><h2>Barcode ${plainCode(n)}</h2><div class="btns stack"><a class="btn wide" href="${ROOT}scan/">${icon('bars')}<span>Scan another one</span></a><a class="btn wide" data-find href="${ROOT}?find">${icon('check')}<span>Search by name</span></a><a class="btn wide" href="${askUrl({ code: n, name: o.name })}">Ask us to check it</a></div></section>${similar(o.name)}${o.name && o.source === 'off' ? CREDIT : ''}</div>`;
+m.innerHTML = `<header class="top"><div class="wrap">${BRAND()}<h1 tabindex="-1">${head}</h1><p class="lead">${text}</p></div></header><div class="wrap body">${WHERE}${LIST_FORM}${pro() ? '' : '<p class="soft after">This did not use a free check.</p>'}
+<section class="part"><h2>${n ? `Barcode ${plainCode(n)}` : 'Or scan its barcode'}</h2><div class="btns stack">${o.again ? '<button class="btn wide" type="button" data-look>Look it up again</button>' : ''}<a class="btn wide" href="${ROOT}scan/">${icon('bars')}<span>${n ? 'Scan another one' : 'Scan a barcode'}</span></a>${n ? `<a class="btn wide" data-find href="${ROOT}?find">${icon('check')}<span>Search by name</span></a>` : ''}<a class="btn wide" href="${askUrl({ code: n, name: o.name })}">Ask us to check it</a></div></section>${similar(o.name)}${o.credit ? CREDIT : ''}</div>`;
 window.chips(m);
 listForm({ code: n, name: o.name, front: o.front });
 if (o.again) $('[data-look]', m).onclick = o.again;
+scrollTo(0, 0);
 $('h1', m).focus({ preventScroll: true });
 };
 const similar = name => {
@@ -1175,44 +1191,54 @@ return s.length ? `<section class="part"><h2>Similar ones we have checked</h2><p
 wait();
 try { await index(); } catch (e) { /* offline and never loaded: carry on */ }
 if (gone) return;
-const mine = finder && finder.byCode(n); // our own answer always comes first
+const mine = n && finder && finder.byCode(n); // our own answer always comes first
 if (mine) return go(at(`is/${mine.slug}/${mine.loose.includes(n) ? `?n=${n}` : ''}`), { replace: true });
-let turn = 0;
+const takenBack = name => { const slug = finder && finder.taken(n, name); if (slug) go(at(`is/${slug}/`), { replace: true }); return !!slug; }; // no automatic answer in the place of one we took back
+if (takenBack(q)) return;
+const list = f => (f.ingredients || '').replace(/^(?:ingredients?|made of)\s*:\s*/i, '').trim(), front = f => [f.brand, f.name].filter(Boolean).join(' ');
 async function look() {
-const mine = ++turn, over = () => gone || mine !== turn;
+const mine = ++turn, over = () => gone || mine !== turn, began = Date.now();
+stop = new AbortController();
 wait();
-const slow = setTimeout(() => {
-if (over()) return;
-$('.later', m).hidden = false;
-$('[data-list]', m).onclick = () => { turn++; type('Its list', 'Type or scan the ingredient list from the pack and you get the answer.', { again: look }); };
-}, 2500);
-const had = kept().find(x => x.code === n), began = Date.now(), engine = await loadAuto().catch(() => null);
-const [f, none] = !engine ? [null, ''] : had && (o0.back || navigator.onLine === false) ? [had, ''] : await engine.foodByBarcode(n).then(x => (!x && had && engine.foodByBarcode.why !== 'unknown' ? [had, ''] : [x, engine.foodByBarcode.why]));
-clearTimeout(slow);
-if (over()) return;
-if (!engine) return type('No signal', 'We could not load what works out the answer. Try again when you have signal.', { again: look }); // only on a very first visit
-if (!f && none === 'down') { // somebody did not answer: that says nothing about this barcode
-return type('Can\u2019t look it up', 'The food list we ask is not answering right now. Type or scan the list from the pack: that works without it.', { again: look });
+const hold = () => { if (!over()) $('.hold', m).classList.add('on'); }, slow = [setTimeout(hold, 900), setTimeout(() => { if (!over()) $('[data-list]', m).hidden = false; }, 2500)];
+const engine = await loadAuto().catch(() => null), had = kept().find(x => x.code === key);
+const close = () => slow.forEach(clearTimeout);
+if (over()) return close();
+if (!engine) { close(); return type('No signal', 'We could not load what works out the answer. Try again when you have signal.', { again: look, name: q }); } // only on a very first visit
+const read = f => (f ? engine.autoAnswer(list(f), front(f), { whole: f.source !== 'look' || !!f.whole }) : { answer: null }); // the entries in our own files are whole
+const young = had && had.source === 'look' && Date.now() - new Date(`${had.date}T00:00`) < 7 * 864e5; // looked up this week: once is enough
+let f = had && (o0.back || navigator.onLine === false || young) ? had : null, r = read(f);
+if (!r.answer && n) { f = await engine.foodByBarcode(n, { own: true }); r = read(f); }
+if (over()) return close();
+if (!r.answer) { // on none of our lists, or its entry is no use
+hold();
+const x = await engine.research({ barcode: n, name: f ? front(f) : q, onStep: s => { if (!over()) step(s); }, signal: stop.signal });
+if (over() || x.status === 'cancelled') return close();
+const found = x.status === 'found' && { name: x.name, brand: x.brand, ingredients: x.ingredients, source: 'look', from: x.source, date: x.readOn > phoneDay() ? phoneDay() : x.readOn, whole: x.whole }, use = [found, had].find(y => y && read(y).answer);
+if (!use) { close(); return nothing(x, f, engine); }
+f = use; r = read(f);
 }
-if (!f) {
-const off = none === 'offline';
-type(off ? 'No signal' : 'No list for this one', off ? 'We can\u2019t look up its ingredients right now. Type or scan the list from the pack: that works without signal.' : 'We couldn\u2019t find its ingredients. The list on the pack is all we need.', { again: off ? look : null });
-if (off) { addEventListener('online', look, { once: true }); onLeave(() => removeEventListener('online', look)); }
-return;
-}
-const { name, size } = f.title ? { name: f.title, size: f.size } : engine.cleanName(f.name, f.brand), text = (f.ingredients || '').replace(/^(?:ingredients?|made of)\s*:\s*/i, '').trim();
-const r = engine.autoAnswer(text, [f.brand, f.name].filter(Boolean).join(' '), { whole: true }); // whole: this list is complete, even with one word in it
-if (!r.answer) return type(name ? nm(name) : 'No list for this one', r.none === 'empty' ? 'Nobody has typed in its ingredients yet. The list on the pack is all we need.' : `${esc(r.line)} The list on the pack is all we need.`, { name, front: [f.brand, f.name].filter(Boolean).join(' '), source: f.source });
-if (!mayAnswer(n)) { park({ to: `code/${location.search}`, name, n: parts(text).length, code: n }); return go(at('pro/?full'), { replace: true }); } // only when there really is an answer behind it
-count(n);
-keepList({ code: n, name: f.name, brand: f.brand, title: name, size, ingredients: f.ingredients, source: f.source, date: f.date });
-const show = () => { if (!over()) autoScreen({ text, code: n, name, size, source: f.source, date: f.date, differs: new URLSearchParams(location.search).has('differs'), back: o0.back, y: o0.y }, r); };
+close();
+const { name, size } = f.title ? { name: f.title, size: f.size } : engine.cleanName(f.name, f.brand), text = list(f);
+if (takenBack(`${front(f)} ${name}`)) return;
+const keep = () => keepList({ code: key, name: f.name, brand: f.brand, title: name, size, ingredients: f.ingredients, source: f.source, date: f.date, ...(f.from ? { from: f.from, whole: f.whole } : {}) });
+if (f.source === 'look') keep(); // nobody waits for the same look-up twice, also after paying
+if (!mayAnswer(key)) { park({ to: `code/${location.search}`, name, n: parts(text).length, code: n }); return go(at('pro/?full'), { replace: true }); } // only when there really is an answer behind it
+count(key); keep();
+const show = () => { if (!over()) autoScreen({ text, code: n, name, size, source: f.source, from: f.from, date: f.date, differs: asked.has('differs'), back: o0.back, y: o0.y }, r); };
 if (o0.back) return show();
 setTimeout(() => { if (!over()) move('land', show); }, Math.max(0, 620 - (Date.now() - began))); // the light runs around once, never a flash
 }
+function nothing(x, f, engine) { // never a dead end: the list on the pack always works
+const name = f ? f.title : x.name ? engine.cleanName(x.name, x.brand).name : q, off = x.status === 'offline', busy = x.status === 'busy';
+const o = { name, front: f ? front(f) : [x.brand, x.name].filter(Boolean).join(' ') || q, credit: !f && !!x.name && !!x.source && /openfoodfacts/.test(x.source.url) }, who = name ? ` for <strong>${nm(name)}</strong>` : '';
+if (off) { type('No signal', 'We can\u2019t look it up right now. The list on your pack works without signal.', { ...o, again: look }); const back = () => { const b = $('#paste'); if (b && !b.value.trim() && document.activeElement !== b) look(); }; addEventListener('online', back, { once: true }); onLeave(() => removeEventListener('online', back)); return; } // a list somebody is typing is never wiped away
+type('Scan its ingredient list', busy ? { tries: 'That was a lot at once. Try again in a minute. The list on your pack works right away.', time: `Looking it up took too long. The list on your pack works right away.` }[x.why] || 'We can\u2019t look it up right now. The list on your pack works right away.'
+: x.status === 'found' ? `The list we found${who} is not clear enough for an answer. The one on your pack is all we need.` : `We couldn\u2019t find a list${who}. The one on your pack is all we need.`, { ...o, again: busy ? look : null });
+}
 look();
 }
-const LIST_FORM = `<form class="paste"><div class="over"><label for="paste">Type or scan the ingredient list</label><button class="tiny" type="button" data-paste hidden>Paste</button><button class="tiny" type="button" data-clear hidden>Clear</button></div><textarea id="paste" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sugar, corn syrup, palm oil" aria-describedby="paste-how"></textarea>
+const LIST_FORM = `<form class="paste"><div class="over"><label for="paste">Type or scan the ingredient list</label><button class="tiny" type="button" data-paste hidden>Paste</button><button class="tiny" type="button" data-clear hidden>Clear</button></div><textarea id="paste" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${IOS ? 'Tap here twice, then choose Scan Text' : ANDROID ? 'Tap here, then the scan button of your keyboard' : 'Sugar, corn syrup, palm oil'}" aria-describedby="paste-how"></textarea>
 <p class="hint" id="paste-how">${IOS ? 'Tap the box, tap it again, choose Scan Text. Then point at the list, with the word \u201cIngredients\u201d in view.' : ANDROID ? 'Tap the box, then the scan button of your keyboard. Then point at the list, with the word \u201cIngredients\u201d in view.' : 'Type the list, or paste it.'}</p>
 <p class="read" hidden></p><button class="btn main wide" type="submit">Get the answer</button><button class="btn wide" type="button" data-afresh hidden>${IOS || ANDROID ? 'Scan it again' : 'Start again'}</button><p id="paste-say" role="alert"></p></form>`;
 function clear(el) { // what we just wrote must not hide under the dock or behind the keyboard
