@@ -971,9 +971,9 @@ const d = String(text || '').replace(/[\s-]/g, '');
 const last = s => (10 - [...s].reverse().reduce((n, c, i) => n + c * (i % 2 ? 1 : 3), 0) % 10) % 10;
 return /^[1-8]\d{13}$/.test(d) && last(d.slice(0, 13)) === +d[13] ? d.slice(1, 13) + last(d.slice(1, 13)) : '';
 }
-return async function foodByBarcode(digits) {
+return async function foodByBarcode(digits, { own: only = false } = {}) {
 const code = gtin(digits) || inside(digits), all = { heard: true };
-const food = code ? (await own(code, all)) || (await off(code, all)) : null;
+const food = code ? (await own(code, all)) || (only ? null : await off(code, all)) : null;
 foodByBarcode.why = food ? '' : !code ? 'number' : all.heard ? 'unknown' : navigator.onLine === false ? 'offline' : 'down';
 return food && Object.assign(food, (({ name, size }) => ({ title: name, size }))(cleanName(food.name, food.brand)));
 };

@@ -25,8 +25,9 @@ export async function world(code, { fetch, ms }) {
 
 export function choose(p) {
   const name = oneLine(p.product_name_en || p.product_name).slice(0, 120), brand = oneLine(String(p.brands || '').split(',')[0]).slice(0, 60), main = /^[a-z]{2}$/.test(p.lang || '') ? p.lang : '';
-  const texts = [['en', p.ingredients_text_en], [main, p.ingredients_text], ...TONGUES.slice(1).map(t => [t, p[`ingredients_text_${t}`]])].filter(x => x[1] && String(x[1]).trim().length > 2)
-    .flatMap(([lang, t]) => parts(String(t).slice(0, 6000)).slice(0, 4).filter(list => !isCut(list)).map(list => ({ lang, list: noNotes(list) }))).filter(x => x.list && !(isEnglish(x.list) && garbled(x.list)));
+  const every = [['en', p.ingredients_text_en], [main, p.ingredients_text], ...TONGUES.slice(1).map(t => [t, p[`ingredients_text_${t}`]])].filter(x => x[1] && String(x[1]).trim().length > 2)
+    .flatMap(([lang, t]) => parts(String(t).slice(0, 6000)).slice(0, 4).filter(list => !isCut(list)).map(list => ({ lang, list: noNotes(list) }))).filter(x => x.list);
+  const misread = every.some(x => /[\u2600-\u27bf]/.test(x.list) || (isEnglish(x.list) && garbled(x.list))), texts = misread ? [] : every; // one garbled reading of a pack: nothing else in the same entry is trusted, in no language
   const foreign = texts.filter(x => !isEnglish(x.list)), pack = foreign.find(x => x.lang === main) || foreign[0];
   // an English list that leaves out a word the pack's own list has is not believed: then the pack's own list is translated
   const good = texts.find(x => isEnglish(x.list) && !(pack && lost(pack.list, x.list)));

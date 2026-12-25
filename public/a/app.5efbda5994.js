@@ -1111,12 +1111,13 @@ if (k > -1) { if (!hits.includes(k)) hits.push(k); if (!at0.has(d.word.toLowerCa
 }
 const m = main();
 m.className = `answer auto is-${a}${o.back ? '' : ' fresh'}`;
+page.classList.remove('two'); // the bar is back after "Did we get the whole list?"
 $$('.dock a').forEach(x => x.removeAttribute('aria-current'));
 setTimeout(() => m.classList.remove('fresh'), 2400);
 const title = o.name || (o.code ? `Barcode ${plainCode(o.code)}` : 'Your list');
 document.title = `${title}: automatic answer | Halal or Nah`;
 const day = o.date ? new Date(`${o.date}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
-const from = o.source === 'off' ? `Typed in by people at Open Food Facts.${day ? ` Last changed there on ${day}.` : ''}` : o.source === 'usda' ? `From the public food list of the US government${day ? `, ${day}` : ''}.` : 'The list you gave us, read on this phone.';
+const from = o.source === 'off' ? `Typed in by people at Open Food Facts.${day ? ` Last changed there on ${day}.` : ''}` : o.source === 'usda' ? `From the public food list of the US government${day ? `, ${day}` : ''}.` : o.sure ? 'The list you gave us and compared with your pack, read on this phone.' : 'The list you gave us, read on this phone.';
 const seen = new Set(), why = r.deciders.filter(d => { const k = d.word.toLowerCase(); return !seen.has(k) && seen.add(k); }), long = o.text.length > 330;
 const next = { halal: 'Good to go by its list. What else is in the cart?', haram: 'Leave it on the shelf and try the one next to it.', likely: 'Leave it on the shelf and try the one next to it.', depends: 'Take one with a clear answer, or ask us to check this one.' }[a];
 m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="stage">${outline(a, n, hits, word)}<div class="mid">${o.code ? `${barsOf(o.code)}<b>${plainCode(o.code)}</b>` : `<strong>${n}</strong><b>${n === 1 ? 'ingredient' : 'ingredients'} read</b>`}</div></div>
@@ -1212,8 +1213,8 @@ setTimeout(() => { if (!over()) move('land', show); }, Math.max(0, 620 - (Date.n
 look();
 }
 const LIST_FORM = `<form class="paste"><div class="over"><label for="paste">Type or scan the ingredient list</label><button class="tiny" type="button" data-paste hidden>Paste</button><button class="tiny" type="button" data-clear hidden>Clear</button></div><textarea id="paste" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Sugar, corn syrup, palm oil" aria-describedby="paste-how"></textarea>
-<p class="hint" id="paste-how">${IOS ? 'Tap the box, tap it again, choose Scan Text. Then point at the list.' : ANDROID ? 'Tap the box, then the scan button of your keyboard. Then point at the list.' : 'Type the list, or paste it.'}</p>
-<button class="btn main wide" type="submit">Get the answer</button><p id="paste-say" role="alert"></p></form>`;
+<p class="hint" id="paste-how">${IOS ? 'Tap the box, tap it again, choose Scan Text. Then point at the list, with the word \u201cIngredients\u201d in view.' : ANDROID ? 'Tap the box, then the scan button of your keyboard. Then point at the list, with the word \u201cIngredients\u201d in view.' : 'Type the list, or paste it.'}</p>
+<p class="read" hidden></p><button class="btn main wide" type="submit">Get the answer</button><button class="btn wide" type="button" data-afresh hidden>${IOS || ANDROID ? 'Scan it again' : 'Start again'}</button><p id="paste-say" role="alert"></p></form>`;
 function clear(el) { // what we just wrote must not hide under the dock or behind the keyboard
 const d = $('.dock'), v = window.visualViewport, end = Math.min(d && d.getClientRects().length ? d.getBoundingClientRect().top : innerHeight, v ? v.offsetTop + v.height : innerHeight);
 const over = el.getBoundingClientRect().bottom + 14 - end;
@@ -1224,8 +1225,28 @@ const form = $('.paste'), box = $('#paste'), say = $('#paste-say'), pasteB = $('
 const canPaste = !!(navigator.clipboard && navigator.clipboard.readText);
 const tidy = () => { clearB.hidden = !box.value.trim(); pasteB.hidden = !canPaste || !clearB.hidden; say.textContent = ''; };
 const tell = t => { say.textContent = t; clear(say); };
+const read = $('.read', form), yes = $('[type=submit]', form), afresh = $('[data-afresh]', form), asks = () => form.matches('.asks');
+let was = null;
+const words = () => {
+const t = box.value.trim(), all = parts(t).map(([s, e]) => t.slice(s, e).replace(/^\s*(?:ingredients?|made of)\s*:\s*/i, '').trim()), gap = /([^,;]{2,40}?)\s*[,;]\s*[,;]/.exec(t), one = x => esc(x.length > 32 ? `${x.slice(0, 30).trim()}\u2026` : x);
+read.innerHTML = all.length ? `<b>${all.length} ${all.length === 1 ? 'ingredient' : 'ingredients'}</b>${all.length > 1 ? `, from ${one(all[0])} to ${one(all[all.length - 1])}` : ''}.${gap ? ` <strong>Is a word missing after ${one(gap[1].trim())}?</strong>` : ''}` : '';
+box.style.height = ''; box.style.height = `${box.scrollHeight + 8}px`; // every word is in view
+};
+const turned = () => { if (asks()) words(); };
+addEventListener('resize', turned); onLeave(() => removeEventListener('resize', turned));
+const askWhole = on => {
+const h = $('h1'), lead = $('.lead'), tag = $('label', form);
+if (on) { was = [h.innerHTML, lead.innerHTML, tag.textContent]; h.textContent = 'Did we get the whole list?'; lead.textContent = 'Compare it with your pack, from the first word to the last. A shiny spot can hide a word.'; tag.textContent = 'Tap a word to correct it'; }
+else { [h.innerHTML, lead.innerHTML, tag.textContent] = was; box.style.height = ''; }
+form.classList.toggle('asks', on); main().classList.toggle('compare', on); page.classList.toggle('two', on); // only two buttons now, so the bar goes too
+read.hidden = afresh.hidden = !on;
+yes.textContent = on ? 'Yes, that\u2019s all of it' : 'Get the answer';
+if (on) { words(); scrollTo(0, 0); h.focus({ preventScroll: true }); }
+};
+onLeave(() => page.classList.remove('two'));
+afresh.onclick = () => { askWhole(false); box.value = ''; seenBy = false; had = 0; tidy(); note({ paste: '' }); box.focus(); };
 let seenBy = false, had = 0; // many letters at once and not pasted: the phone's keyboard read them from a photo
-box.oninput = e => { const n = box.value.length; if (!box.value.trim()) seenBy = false; else if (n - had > 12 && !/paste/i.test(e.inputType || 'paste')) seenBy = true; had = n; tidy(); note({ paste: box.value }); };
+box.oninput = e => { const n = box.value.length; if (!box.value.trim()) seenBy = false; else if (n - had > 12 && !/paste/i.test(e.inputType || 'paste')) seenBy = true; had = n; tidy(); if (asks()) words(); note({ paste: box.value }); };
 clearB.onclick = () => { box.value = ''; tidy(); note({ paste: '' }); box.focus(); };
 pasteB.onclick = async () => {
 try { const x = await navigator.clipboard.readText(); if (x.trim()) { box.value = x; tidy(); note({ paste: x }); $('[type=submit]', form).focus({ preventScroll: true }); } else tell('There is nothing to paste yet.'); }
@@ -1237,13 +1258,16 @@ e.preventDefault();
 const engine = await loadAuto().catch(() => null);
 if (!box.isConnected) return;
 if (!engine) return tell('We need signal once to work this out. Try again when you have some.');
-const text = box.value.trim(), r = engine.autoAnswer(text, o.front || o.name || '', { whole: !seenBy }), key = o.code || keyOfText(text);
-if (!r.answer) { box.focus({ preventScroll: true }); tell(r.line); return; }
-if (!mayAnswer(key)) { park({ to: `label/${o.code ? `?n=${o.code}` : ''}`, name: o.name || '', n: parts(text).length, code: o.code, text }); return go(at('pro/?full')); }
+const text = box.value.trim(), w = whoWaits(), sure = asks() || compared === text || !!(w && w.sure && w.text === text); // sure: a person has compared it with the pack
+const r = engine.autoAnswer(text, o.front || o.name || '', { whole: sure || !seenBy }), key = o.code || keyOfText(text);
+if (!r.answer) { if (asks()) askWhole(false); box.focus({ preventScroll: true }); tell(r.line); return; }
+if (!sure && (r.answer === 'HALAL' || !mayAnswer(key))) { box.blur(); return move('on', () => askWhole(true)); } // with no free check left everybody is asked, so the question gives nothing away
+if (sure) compared = text;
+if (!mayAnswer(key)) { park({ to: `label/${o.code ? `?n=${o.code}` : ''}`, name: o.name || '', n: parts(text).length, code: o.code, text, sure }); return go(at('pro/?full')); }
 box.blur();
 lastPaste = text;
 count(key);
-move('on', () => autoScreen({ text, code: o.code, name: o.name, source: '', again: () => { giveBack = text; carried = o.name || ''; go(location.href, { replace: true }); } }, r));
+move('on', () => autoScreen({ text, code: o.code, name: o.name, source: '', sure, again: () => { giveBack = text; carried = o.name || ''; go(location.href, { replace: true }); } }, r));
 };
 let came = '';
 try { came = sessionStorage.getItem('halal-or-nah label') || ''; sessionStorage.removeItem('halal-or-nah label'); } catch (e) { /* nothing came along */ }
@@ -1261,6 +1285,7 @@ if (name) { note({ name }); $('h1').textContent = name; $('.lead').textContent =
 $('.paste').outerHTML = LIST_FORM;
 if (listForm({ name, code: gtin(new URLSearchParams(location.search).get('n') || '') })) $('.paste button[type=submit]').click(); // a whole label came over from the search
 }
+let compared = ''; // the list somebody has compared with the pack
 let lastPaste = '', giveBack = '', carried = ''; // the last list, for a message to us; a list to put back into the box; a name on its way there
 const codeInAddress = () => { const m = location.hash.match(/^#pro=(.{1,90})$/); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return m[1]; } };
 const MANY = /(?:[^s\u2019']s|ies)$/i, KNOWN = /^(?:skittles|doritos|cheetos|takis|cheerios|twizzlers|fritos|funyuns|pringles|nerds|gushers|ruffles|starbursts?|smarties|pop-tarts|m&m\u2019?'?s)\b/i;
