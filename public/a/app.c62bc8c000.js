@@ -319,7 +319,7 @@ return checks(d) ? d.padStart(13, '0') : '';
 }
 return (d.length === 12 || d.length === 13) && checks(d) ? d.padStart(13, '0') : '';
 }
-const SITE = {"FINAL_ADDRESS": true, "email": "thehalalornah@vaultra.us", "PRO_YEAR_PRICE": "$29.99", "PRO_MONTH_PRICE": "$4.99", "PRO_YEAR_URL": "https://vaultra.us/cart/68555359944781:1", "PRO_MONTH_URL": "https://vaultra.us/cart/68555359977549:1", "PRO_CODES": [], "FREE_START": 3, "FREE_A_DAY": 1, "SUPPORT_EMAIL": "thehalalornah@vaultra.us", "RING": {"caps": {" ": 200, "!": 300, "\"": 454, "#": 598, "$": 555, "%": 973, "&": 760, "'": 252, "(": 363, ")": 363, "*": 407, "+": 641, ",": 306, "-": 333, ".": 306, "/": 300, "0": 593, "1": 594, "2": 594, "3": 594, "4": 595, "5": 593, "6": 594, "7": 594, "8": 594, "9": 593, ":": 335, ";": 335, "<": 641, "=": 641, ">": 641, "?": 613, "@": 1000, "A": 723, "B": 720, "C": 732, "D": 738, "E": 682, "F": 620, "G": 802, "H": 752, "I": 299, "J": 601, "K": 722, "L": 589, "M": 869, "N": 752, "O": 792, "P": 680, "Q": 792, "R": 729, "S": 678, "T": 639, "U": 745, "V": 692, "W": 963, "X": 704, "Y": 697, "Z": 651, "[": 349, "\\": 300, "]": 349, "^": 641, "_": 517, "`": 226, "a": 578, "b": 607, "c": 570, "d": 607, "e": 582, "f": 323, "g": 606, "h": 600, "i": 265, "j": 263, "k": 567, "l": 265, "m": 888, "n": 600, "o": 612, "p": 607, "q": 607, "r": 378, "s": 555, "t": 339, "u": 599, "v": 545, "w": 794, "x": 570, "y": 545, "z": 518, "{": 393, "|": 252, "}": 393, "~": 641}, "halal": [3001, 688, 5], "haram": [3472, 688, 5], "depends": [5777, 688, 9], "likely": [3472, 1250, 15]}, "GROUND": "#0a5038", "MEANS": {"halal": "We read the whole label and nothing haram is on it. A halal certificate also checks the kitchen and the machines. We don’t.", "haram": "The label names something haram, like pork. Or it has meat, animal fat or gelatin and names no halal source.", "likely": "One of the ingredients often comes from a haram source, and the label does not say where this one is from. So we are careful.", "depends": "Halal groups do not agree on one of the ingredients. Or it is a restaurant, and one place can differ from the next."}, "ICONS": {"bars": "<path d=\"M3 5v14M6.5 5v14M9.5 5v14M13 5v14M15.5 5v14M18.5 5v14M21 5v14\"/>", "check": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.75\"/><path d=\"m15.5 15.5 5.75 5.75\"/>", "share": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"5.6\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"18.4\" r=\"2.6\"/><path d=\"M8.4 10.7l6.8-3.8M8.4 13.3l6.8 3.8\"/>", "type": "<path d=\"M3 6h18v12H3Z\"/><path d=\"M6.5 10v4M10 10v4M13 10v4M16.5 10v4\"/>", "photo": "<path d=\"M3 7h4l2-3h6l2 3h4v13H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.75\"/>", "on": "<path d=\"M4 12h15M13 5.5l6.5 6.5-6.5 6.5\"/>"}};
+const SITE = {"FINAL_ADDRESS": true, "email": "thehalalornah@vaultra.us", "PRO_YEAR_PRICE": "$29.99", "PRO_MONTH_PRICE": "$4.99", "PRO_YEAR_URL": "https://vaultra.us/cart/68555359944781:1", "PRO_MONTH_URL": "https://vaultra.us/cart/68555359977549:1", "PRO_CODES": [], "FREE_START": 3, "FREE_A_DAY": 1, "SUPPORT_EMAIL": "thehalalornah@vaultra.us", "RING": {"caps": {" ": 200, "!": 300, "\"": 454, "#": 598, "$": 555, "%": 973, "&": 760, "'": 252, "(": 363, ")": 363, "*": 407, "+": 641, ",": 306, "-": 333, ".": 306, "/": 300, "0": 593, "1": 594, "2": 594, "3": 594, "4": 595, "5": 593, "6": 594, "7": 594, "8": 594, "9": 593, ":": 335, ";": 335, "<": 641, "=": 641, ">": 641, "?": 613, "@": 1000, "A": 723, "B": 720, "C": 732, "D": 738, "E": 682, "F": 620, "G": 802, "H": 752, "I": 299, "J": 601, "K": 722, "L": 589, "M": 869, "N": 752, "O": 792, "P": 680, "Q": 792, "R": 729, "S": 678, "T": 639, "U": 745, "V": 692, "W": 963, "X": 704, "Y": 697, "Z": 651, "[": 349, "\\": 300, "]": 349, "^": 641, "_": 517, "`": 226, "a": 578, "b": 607, "c": 570, "d": 607, "e": 582, "f": 323, "g": 606, "h": 600, "i": 265, "j": 263, "k": 567, "l": 265, "m": 888, "n": 600, "o": 612, "p": 607, "q": 607, "r": 378, "s": 555, "t": 339, "u": 599, "v": 545, "w": 794, "x": 570, "y": 545, "z": 518, "{": 393, "|": 252, "}": 393, "~": 641}, "halal": [3001, 688, 5], "haram": [3472, 688, 5], "depends": [5777, 688, 9], "likely": [3472, 1250, 15]}, "GROUND": "#041612", "MEANS": {"halal": "We read the whole label and nothing haram is on it. A halal certificate also checks the kitchen and the machines. We don’t.", "haram": "The label names something haram, like pork. Or it has meat, animal fat or gelatin and names no halal source.", "likely": "One of the ingredients often comes from a haram source, and the label does not say where this one is from. So we are careful.", "depends": "Halal groups do not agree on one of the ingredients. Or it is a restaurant, and one place can differ from the next."}, "ICONS": {"bars": "<path d=\"M3 5v14M6.5 5v14M9.5 5v14M13 5v14M15.5 5v14M18.5 5v14M21 5v14\"/>", "check": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.75\"/><path d=\"m15.5 15.5 5.75 5.75\"/>", "share": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"5.6\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"18.4\" r=\"2.6\"/><path d=\"M8.4 10.7l6.8-3.8M8.4 13.3l6.8 3.8\"/>", "type": "<path d=\"M3 6h18v12H3Z\"/><path d=\"M6.5 10v4M10 10v4M13 10v4M16.5 10v4\"/>", "photo": "<path d=\"M3 7h4l2-3h6l2 3h4v13H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.75\"/>", "on": "<path d=\"M4 12h15M13 5.5l6.5 6.5-6.5 6.5\"/>"}};
 const SAY = { halal: 'HALAL', haram: 'HARAM', likely: 'MOST LIKELY HARAM', depends: 'IT DEPENDS' };
 const set = document.querySelector('script[data-root]').dataset;
 const ROOT = new URL(set.root, location.href).href;
@@ -343,7 +343,6 @@ set(k, v) { try { localStorage.setItem(`halal-or-nah ${k}`, JSON.stringify(v)); 
 set.root = ROOT;
 $$('link[rel~=icon], link[rel=apple-touch-icon], link[rel=manifest], .dock a').forEach(l => { l.href = l.href; });
 const GO = { halal: 'halal', haram: 'haram', likely: 'likely', depends: 'depends', HALAL: 'halal', HARAM: 'haram', MOST_LIKELY_HARAM: 'likely', IT_DEPENDS: 'depends' };
-const tag = a => `<span class="tag ${a}">${SAY[a]}</span>`;
 const nm = s => esc(s).replace(/[\w-]+/g, x => (x.length < 13 && /\w-\w/.test(x) ? `<span class="nb">${x}</span>` : x)); // Filet-O-Fish stays in one piece
 const mini = inside => `<span class="mini"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="l" cx="36" cy="36" r="26"/></svg>${inside}</span>`;
 const CODE = '<svg class="code" viewBox="0 0 26 18" aria-hidden="true"><path d="M1 0v18M4.5 0v18M7 0v18M11 0v18M14.5 0v18M17 0v18M21 0v18M24.5 0v18"/></svg>'; // a pack we only know by its bars
@@ -535,14 +534,16 @@ return n > 0;
 const isSaved = slug => saved.some(x => x.s === slug);
 const packCode = () => ($('.forpack') ? gtin(new URLSearchParams(location.search).get('n') || '') : ''); // the number of the pack in the hand, while nobody has compared its list
 function paintSave() {
-const b = $('[data-save]');
-if (!b) return;
+for (const b of $$('[data-save]')) {
 const on = isSaved(b.dataset.save);
 b.setAttribute('aria-pressed', on);
 $('span', b).textContent = on ? 'Saved' : 'Save';
 }
+}
 function brief(t) { // it stands over the dock and goes by itself, unless somebody is on its button
-$('.keepit').append(t);
+const place = $('.keepit');
+if (!place) return;
+place.append(t);
 const end = () => (t.contains(document.activeElement) ? setTimeout(end, 2000) : t.remove());
 setTimeout(end, 7000);
 }
@@ -633,9 +634,68 @@ $('#sheet').addEventListener('close', () => {
 if (history.state && history.state.sheet) { sheetGone = true; setTimeout(() => { sheetGone = false; }, 900); history.back(); }
 if (sheetFrom && sheetFrom.isConnected) sheetFrom.focus({ preventScroll: true });
 });
+function picker() {
+const eye = $('.eye'), slides = $$('.pick'), dots = $$('.pips i');
+const load = img => { if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
+const lazy = $$('.home img[data-src]');
+if (window.IntersectionObserver) {
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
+}), { rootMargin: '140px' });
+lazy.forEach(x => io.observe(x));
+onLeave(() => io.disconnect());
+} else lazy.forEach(load);
+if (slides.length < 2) return;
+let i = 0, start, swiped = false;
+function step(dir, remember = true) {
+const last = slides[i], focused = document.activeElement === last;
+last.hidden = true;
+dots[i].classList.remove('active');
+i = (i + dir + slides.length) % slides.length;
+const now = slides[i];
+load($('img', now));
+now.hidden = false;
+dots[i].classList.add('active');
+if (focused) now.focus({ preventScroll: true });
+if (remember) note({ pick: i });
+if (remember && !calm() && eye.animate) {
+$('.dial', eye).animate([{ transform: 'rotate(' + dir * -52 + 'deg)' }, { transform: 'none' }], { duration: 560, easing: 'ease-out' });
+now.animate([{ opacity: 0, transform: 'translateX(' + dir * 55 + 'px) scale(.78)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.2,.92,.24,1.13)' });
+}
+}
+const selected = history.state && history.state.pick;
+if (selected > 0 && selected < slides.length) step(selected, false);
+$('.prev').onclick = () => step(-1);
+$('.next').onclick = () => step(1);
+$('.aim').onkeydown = e => {
+if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
+};
+eye.onpointerdown = e => {
+if (!e.isPrimary || e.button !== 0 || eye.closest('.filming')) return;
+start = e.clientX;
+swiped = false;
+slides[i].setPointerCapture(e.pointerId);
+};
+eye.ondragstart = e => e.preventDefault();
+eye.onpointermove = e => {
+if (start == null || !e.isPrimary || calm()) return;
+const d = Math.max(-65, Math.min(65, e.clientX - start));
+eye.style.setProperty('--drag', d + 'px');
+eye.style.setProperty('--spin', d * .6 + 'deg');
+};
+eye.onpointercancel = eye.onpointerup = e => {
+if (start == null || !e.isPrimary) return;
+const d = e.clientX - start;
+start = null;
+eye.style.removeProperty('--drag');
+eye.style.removeProperty('--spin');
+if (e.type === 'pointerup' && Math.abs(d) > 32) { swiped = true; step(d < 0 ? 1 : -1); }
+};
+eye.onclick = e => { if (swiped && e.detail) e.preventDefault(); };
+}
 function home(o) {
+picker();
 const q = $('#q'), hits = $('#hits'), say = $('#qsay'), clear = $('.clear'), form = $('.find');
-page.classList.toggle('new', !store.get('used', 0) && !tally().first); // the three steps, until the first answer
 const cam = lens(o);
 const asks = new URLSearchParams(location.search);
 function numbers(on) { // from the camera: the keys with the numbers come up, and one tap leads to the letters
@@ -647,7 +707,6 @@ $('[data-letters]').onclick = () => { q.value = ''; numbers(false); run(); q.blu
 function search(on) { // the ring makes room for the list, the field goes to the top
 if (main().classList.contains('searching') === on) return;
 main().classList.toggle('searching', on);
-page.classList.remove('new');
 numbers(!!o.numbers);
 $$('.dock a').forEach(a => (a.dataset.tab === (on ? 'check' : 'scan') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 if (on) { cam.end(); scrollTo(0, 0); }
@@ -730,14 +789,14 @@ const hint = (x, w) => (x.slug
 : `<li><a class="row sug" href="${ROOT}code/?n=${x.barcode}${x.differs ? '&amp;differs' : ''}">${mini(CODE)}<span class="txt"><span class="n">${bold(x.name, w)}</span><i>Automatic answer</i></span></a></li>`);
 const lookUp = text => `${ROOT}code/?q=${encodeURIComponent(text.slice(0, 80))}`;
 function room() { // how many rows stand between the field and the keyboard
-const v = window.visualViewport, one = $('.sug', hits), h = one && one.offsetHeight || 52;
+const v = window.visualViewport, one = $('.sug', hits), h = one && one.offsetHeight || 66;
 if (!v || document.activeElement !== q) return 6;
-return Math.max(3, Math.min(6, Math.floor((v.offsetTop + v.height - hits.getBoundingClientRect().top - 14) / h)));
+return Math.max(3, Math.min(6, Math.floor((v.offsetTop + v.height - hits.getBoundingClientRect().top - 40) / h)));
 }
 function show() {
 if (!now) return;
 const { text, w, ours, word, near } = now, all = near ? near : [...ours, ...others], most = room() - (word ? 1 : 0), first = all[0];
-hits.innerHTML = (near ? `<p class="which" tabindex="-1">${near.length ? `Nothing is called <strong>${esc(text)}</strong>. Close names:` : near.down ? 'No signal right now, so we can only search the snacks we have checked ourselves.' : `We know no snack called <strong>${esc(text)}</strong>. We can look it up for you.`}</p>` : '')
+hits.innerHTML = (!near && all.length ? '<p class="matches">Matching snacks</p>' : '') + (near ? `<p class="which" tabindex="-1">${near.length ? `Nothing is called <strong>${esc(text)}</strong>. Close names:` : near.down ? 'No signal right now, so we can only search the snacks we have checked ourselves.' : `We know no snack called <strong>${esc(text)}</strong>. We can look it up for you.`}</p>` : '')
 + `<ul class="rows sugs">${word ? `<li><a class="row sug" href="${ROOT}words/?word=${word.id}"><span class="txt"><span class="n"><mark${word.level === 1 ? '' : ' class="look"'}>${esc(word.word)}</mark></span><i class="soft">${esc(word.line)}</i></span></a></li>` : ''}${all.slice(0, most).map(x => hint(x, w)).join('')}</ul>`
 + (near ? `<div class="btns after">${near.down ? '' : `<a class="btn main wide" href="${lookUp(text)}">Look it up for me</a>`}<a class="btn${near.down ? ' main' : ''}" href="${ROOT}scan/">Scan the barcode</a><a class="btn" ${typeIt(text)}>Type its list</a></div>`
 : now.wait ? '' : `${ours.length > most ? `<p class="also"><button class="btn" type="button" data-all>All ${ours.length} we have checked</button></p>` : ''}<p class="also">Not here? <a href="${lookUp(text)}">Look it up</a> or <a href="${ROOT}scan/">scan the barcode</a>.</p>`);
@@ -776,7 +835,7 @@ form.onkeydown = e => {
 const l = links(), i = l.indexOf(document.activeElement);
 if (e.key === 'ArrowDown' && l.length) { e.preventDefault(); l[Math.min(i + 1, l.length - 1)].focus(); }
 else if (e.key === 'ArrowUp' && i > -1) { e.preventDefault(); if (i) l[i - 1].focus(); else q.focus(); }
-else if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; run(); q.focus(); }
+else if (e.key === 'Escape') { e.preventDefault(); if (q.value) { q.value = ''; run(); q.focus(); } else $('.exit-search').click(); }
 };
 q.addEventListener('focus', () => loadNames().catch(() => { /* ours are there without it */ }));
 const start = (o.back || o.first) && history.state && history.state.q || asks.get('q') || (o.first ? q.value : '');
@@ -791,16 +850,29 @@ function wordHit(text) {
 const f = findWords(text);
 return f.length && f[0].text.length >= text.trim().length - 1 ? f[0] : null;
 }
+function replay(m) {
+if (calm()) return;
+const b = document.createElement('button');
+b.className = 'replay';
+b.type = 'button';
+b.innerHTML = '<span class="vh">Replay the reveal</span>';
+$('.stage', m).append(b);
+b.onclick = () => {
+if (calm()) return;
+m.classList.remove('fresh');
+void m.offsetWidth;
+m.classList.add('fresh');
+};
+}
 function answer(o) {
 paintSave();
 const m = main();
+replay(m);
 if (o.first && document.fonts) document.fonts.ready.then(() => { if (m.isConnected && scrollY < 9) window.seat(m); });
 if (o.back) return;
 useful(m.dataset.slug);
 tip();
 m.classList.add('fresh'); // the ring takes shape once, then it stands
-const t = setTimeout(() => m.classList.remove('fresh'), 2400);
-onLeave(() => clearTimeout(t));
 }
 let scanModule = null;
 const loadScan = () => scanModule || (scanModule = import(at(set.scan)).catch(e => { scanModule = null; throw e; }));
@@ -831,7 +903,7 @@ return [`This browser can\u2019t open the camera`, 'Type the name of your snack 
 }
 function lens(o) {
 const box = $('.lens'), eye = $('.eye', box), video = $('video', box), say = $('#scan-say'), light = $('[data-light]', box), stop = $('[data-stop]', box), photo = $('#photo'), help = $('.help', box), starts = $$('[data-start]', box);
-let s = null, on = false, asking = 0, gone = false, later = [], scene = 0;
+let s = null, on = false, asking = 0, gone = false, later = [];
 const hush = () => later.splice(0).forEach(clearTimeout);
 const tell = (head, text) => { say.innerHTML = `${head}${text ? `<span>${text}</span>` : ''}`; };
 const seat = () => { const r = eye.getBoundingClientRect(); if (r.width) { box.style.setProperty('--cy', `${Math.round(r.top + r.height / 2 - box.getBoundingClientRect().top)}px`); box.style.setProperty('--aim', `${Math.round(r.width)}px`); } };
@@ -845,20 +917,6 @@ help.hidden = name !== 'off';
 const b = eye.getBoundingClientRect();
 if (Math.abs(a.width - b.width) > 2 && a.width && b.width && !calm() && eye.animate) eye.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,.84,.3,1)' });
 if (name === 'on' || name === 'asking') seat();
-if (name === 'idle') film(); else clearTimeout(scene);
-}
-function film() {
-clearTimeout(scene);
-const all = $$('.s2, .s3, .fin', box), turn = [[1, 1900], [2, 2700], [3, 2700]];
-let k = 0, kind = 'haram';
-const next = () => {
-if (k === 3) { k = 0; kind = kind === 'haram' ? 'halal' : 'haram'; }
-all.forEach(x => x.classList.toggle('now', x.classList.contains(kind)));
-box.dataset.step = turn[k][0];
-if (calm() || !page.classList.contains('new')) return;
-scene = setTimeout(next, turn[k++][1]);
-};
-if (o.first && performance.now() < 1400 && !calm()) scene = setTimeout(next, 700); else next(); // our logo stands there for a moment first
 }
 const found = r => {
 if (gone) return;
@@ -868,9 +926,10 @@ hush(); state('found'); tell('Got it'); video.pause(); // the ring closes on the
 setTimeout(open, calm() ? 0 : 220, r.code13);
 };
 const open = async code => {
-if (gone) return;
+if (gone || box.dataset.state === 'idle') return;
 end(true);
 try { await index(); } catch (e) { /* the next screen says so */ }
+if (gone || box.dataset.state === 'idle') return;
 const it = finder && finder.byCode(code);
 go(at(it ? `is/${it.slug}/${it.loose.includes(code) ? `?n=${code}` : ''}` : `code/?n=${code}`), { landed: true });
 };
@@ -880,7 +939,7 @@ if (s) s.stop();
 s = null; light.setAttribute('aria-pressed', false);
 if (!keep && box.dataset.state !== 'off') state('idle');
 };
-onLeave(() => { gone = true; clearTimeout(scene); end(true); });
+onLeave(() => { gone = true; end(true); });
 function stuck(x) {
 end(true);
 const [head, text, steps, again, out] = whyNot(x, performance.now() - asking < 450); // no thumb is that fast: the phone did not ask
@@ -911,7 +970,7 @@ const h = await m.startScanner({
 video,
 onCode: found,
 onState: x => {
-if (gone) return;
+if (gone || x === 'stopped') return;
 if (x === 'asking') asking = performance.now();
 else if (x === 'running') {
 camera = true;
@@ -921,7 +980,6 @@ later = [setTimeout(() => loadAuto().catch(() => {}), 500), // ready before the 
 setTimeout(() => { box.classList.add('slow'); tell('Can\u2019t read it yet', s && s.hasTorch ? 'Go a little closer, or turn on the light.' : 'Go a little closer and find more light. Tilt a shiny bag.'); }, 6000),
 setTimeout(() => tell('Still nothing?', 'Type the numbers under the bars instead.'), 14000)];
 }
-else if (x === 'stopped') { if (!on && box.dataset.state !== 'off') state('idle'); }
 else stuck(x);
 },
 });
@@ -943,8 +1001,6 @@ try { r = await (await loadScan()).decodeFile(f); } catch (e) { return stuck('br
 if (r) found(r); else stuck('photo');
 };
 addEventListener('resize', seat); onLeave(() => removeEventListener('resize', seat));
-film();
-loadScan().catch(() => {});
 return { begin, end, again: () => allowed().then(yes => { if (yes && !gone && !on && !main().classList.contains('searching')) begin(); }) }; // it opens by itself only where it has been allowed before
 }
 const AT_START = SITE.FREE_START ?? 3, PER_DAY = SITE.FREE_A_DAY ?? 1;
@@ -1103,23 +1159,24 @@ const m = main();
 m.className = `answer auto is-${a}${o.back ? '' : ' fresh'}`;
 page.classList.remove('two'); // the bar is back after "Did we get the whole list?"
 $$('.dock a').forEach(x => x.removeAttribute('aria-current'));
-setTimeout(() => m.classList.remove('fresh'), 2400);
 const title = o.name || (o.code ? `Barcode ${plainCode(o.code)}` : 'Your list');
 document.title = `${title}: automatic answer | Halal or Nah`;
 const day = o.date ? new Date(`${o.date}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
 const from = o.from ? `Ingredients from <a href="${esc(o.from.url)}" target="_blank" rel="noopener">${esc(o.from.label)}</a>, read ${day}.` : o.source === 'off' ? `Typed in by people at Open Food Facts.${day ? ` Last changed there on ${day}.` : ''}` : o.source === 'usda' ? `From the public food list of the US government${day ? `, ${day}` : ''}.` : o.sure ? 'The list you gave us and compared with your pack, read on this phone.' : 'The list you gave us, read on this phone.';
 const seen = new Set(), why = r.deciders.filter(d => { const k = d.word.toLowerCase(); return !seen.has(k) && seen.add(k); }), long = o.text.length > 330;
 const next = { halal: 'Good to go by its list. What else is in the cart?', haram: 'Leave it on the shelf and try the one next to it.', likely: 'Leave it on the shelf and try the one next to it.', depends: 'Take one with a clear answer, or ask us to check this one.' }[a];
-m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<div class="stage">${outline(a, n, hits, word)}<div class="mid">${o.code ? `${barsOf(o.code)}<b>${plainCode(o.code)}</b>` : `<strong>${n}</strong><b>${n === 1 ? 'ingredient' : 'ingredients'} read</b>`}</div></div>
+m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<p class="origin">Automatic answer</p><div class="stage">${outline(a, n, hits, word)}<div class="mid">${o.code ? `${barsOf(o.code)}<b>${plainCode(o.code)}</b>` : `<strong>${n}</strong><b>${n === 1 ? 'ingredient' : 'ingredients'} read</b>`}</div></div>
 <h1 class="title" tabindex="-1"><span class="word">${letters(a)}<span class="vh">${SAY[a]}: </span></span><span class="name" translate="no">${litName(title, r.deciders)}${o.size ? `<span class="size">${esc(o.size)}</span>` : ''}</span></h1></div></header>
 <div class="wrap body"><p class="why">${esc(r.line)}</p>${word && a !== 'halal' && hits.length ? `<p class="place">${esc(placeOf(o.text, word, hits[0], n))}</p>` : ''}${r.note ? `<p class="truth">${esc(r.note)}</p>` : ''}${o.differs ? '<p class="truth"><strong>Packs with this name differ.</strong> Scan the barcode of yours to be sure.</p>' : ''}
-<details class="means"><summary>${NOT_OURS} <u>What does this mean?</u></summary><p>${SITE.MEANS[a]}</p><p>Automatic: worked out by our rules from ${o.source ? 'a public ingredient list' : 'the list you gave us'}. We have not read this pack ourselves.</p></details>${left(a)}
+<details class="means"><summary>${NOT_OURS} <u>What does this mean?</u></summary><p>${SITE.MEANS[a]}</p><p>Automatic: worked out by our rules from ${o.source ? 'a public ingredient list' : 'the list you gave us'}. We have not read this pack ourselves.</p></details>
+<div class="shortcuts keepit"><a href="#label-h" class="btn">${icon('type')}<span>Read label</span></a><button class="btn" type="button" data-share>${icon('share')}<span>Share</span></button></div>${left(a)}
 <section class="label" aria-labelledby="label-h">${why.length ? `<h2>What decides it</h2><dl class="marked">${why.map(d => `<div><dt><mark>${esc(d.word)}</mark>${at0.has(d.word.toLowerCase()) ? `<span> Ingredient ${at0.get(d.word.toLowerCase()) + 1} of ${n}</span>` : ''}</dt><dd>${esc(d.why)}</dd></div>`).join('')}</dl>` : ''}<header><h${why.length ? 3 : 2} id="label-h">Ingredients</h${why.length ? 3 : 2}><p>Not read by us</p></header><p class="print${o.text.length > 560 ? ' long' : ''}${long ? ' cut' : ''}" id="print">${lightUp(o.text, r.deciders)}</p>${long ? `<button class="btn whole" type="button" data-whole-list aria-controls="print">Show all ${n} ingredients</button>` : ''}<div class="source"><p>${from} Your pack may differ. Trust your pack.</p>${o.source === 'off' ? `<a href="https://world.openfoodfacts.org/product/${o.code}" target="_blank" rel="noopener">See this entry</a>` : ''}</div></section>
 <section class="part whatnow"><h2>What now?</h2><p class="soft">${next}</p><a class="btn main wide" href="${ROOT}scan/">${icon('bars')}<span>Scan the next one</span></a>${o.again ? '<button class="btn wide" type="button" data-again>Change the list</button>' : ''}<a class="btn wide" href="${askUrl(o)}">Ask us to check it</a>${a === 'halal' ? '' : `<a class="btn wide" href="${ROOT}swaps/">See certified halal swaps</a>`}<div class="keepit"><button class="btn" type="button" data-share>${icon('share')}<span>Share</span></button></div></section>
 <p class="truth">This is a label check, not a halal certificate.</p>
 ${o.source ? `<p class="after"><a class="btn wide" href="${ROOT}label/${o.code ? `?n=${o.code}` : ''}"${o.name ? ` data-carry="${esc(o.name)}"` : ''}>My pack lists something else</a></p>` : ''}${o.source === 'off' || (o.from && /openfoodfacts\.org/.test(o.from.url)) ? CREDIT : ''}</div>`;
 Object.assign(m.dataset, { name: title, tell: `${title}: ${SAY[a]}. ${r.line} Automatic answer by its ingredient list.` });
 window.chips(m);
+replay(m);
 if (whoWaits()) park(null);
 window.seat(m);
 useful(o.code || o.text);
@@ -1198,7 +1255,7 @@ if (!r.answer && n) { f = await engine.foodByBarcode(n, { own: true }); r = read
 if (over()) return close();
 if (!r.answer) { // on none of our lists, or its entry is no use
 hold();
-const x = await engine.research({ barcode: n, name: f ? front(f) : q, onStep: s => { if (!over()) step(s); }, signal: stop.signal });
+const x = await engine.research({ sameOriginOnly: true, barcode: n, name: f ? front(f) : q, onStep: s => { if (!over()) step(s); }, signal: stop.signal });
 if (over() || x.status === 'cancelled') return close();
 const found = x.status === 'found' && { name: x.name, brand: x.brand, ingredients: x.ingredients, source: 'look', from: x.source, date: x.readOn > phoneDay() ? phoneDay() : x.readOn, whole: x.whole }, use = [found, had].find(y => y && read(y).answer);
 if (!use) { close(); return nothing(x, f, engine); }
@@ -1226,6 +1283,7 @@ look();
 }
 const LIST_FORM = `<form class="paste"><div class="over"><label for="paste">Type or scan the ingredient list</label><button class="tiny" type="button" data-paste hidden>Paste</button><button class="tiny" type="button" data-clear hidden>Clear</button></div><textarea id="paste" rows="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${IOS ? 'Tap here twice, then choose Scan Text' : ANDROID ? 'Tap here, then the scan button of your keyboard' : 'Sugar, corn syrup, palm oil'}" aria-describedby="paste-how"></textarea>
 <p class="hint" id="paste-how">${IOS ? 'Tap the box, tap it again, choose Scan Text. Then point at the list, with the word \u201cIngredients\u201d in view.' : ANDROID ? 'Tap the box, then the scan button of your keyboard. Then point at the list, with the word \u201cIngredients\u201d in view.' : 'Type the list, or paste it.'}</p>
+<div class="list-photo"><button type="button" class="btn wide" data-image hidden>${icon('photo')}Read a label photo</button><input type="file" accept="image/*" hidden data-file><details><summary>Have a photo already?</summary><p>Open it in Photos. Select the ingredient text, copy it and paste it above. If your phone can’t select text, type the list.</p></details></div>
 <p class="read" hidden></p><button class="btn main wide" type="submit">Get the answer</button><button class="btn wide" type="button" data-afresh hidden>${IOS || ANDROID ? 'Scan it again' : 'Start again'}</button><p id="paste-say" role="alert"></p></form>`;
 function clear(el) { // what we just wrote must not hide under the dock or behind the keyboard
 const d = $('.dock'), v = window.visualViewport, end = Math.min(d && d.getClientRects().length ? d.getBoundingClientRect().top : innerHeight, v ? v.offsetTop + v.height : innerHeight);
@@ -1234,8 +1292,9 @@ if (over > 0) scrollBy({ top: over, behavior: matchMedia('(prefers-reduced-motio
 }
 function listForm(o) {
 const form = $('.paste'), box = $('#paste'), say = $('#paste-say'), pasteB = $('[data-paste]', form), clearB = $('[data-clear]', form);
+const choose = $('[data-image]', form), file = $('[data-file]', form);
 const canPaste = !!(navigator.clipboard && navigator.clipboard.readText);
-const tidy = () => { clearB.hidden = !box.value.trim(); pasteB.hidden = !canPaste || !clearB.hidden; say.textContent = ''; };
+const tidy = () => { if (window.TextDetector && window.createImageBitmap) choose.hidden = !!box.value.trim(); clearB.hidden = !box.value.trim(); pasteB.hidden = !canPaste || !clearB.hidden; say.textContent = ''; };
 const tell = t => { say.textContent = t; clear(say); };
 const read = $('.read', form), yes = $('[type=submit]', form), afresh = $('[data-afresh]', form), asks = () => form.matches('.asks');
 let was = null;
@@ -1264,6 +1323,33 @@ pasteB.onclick = async () => {
 try { const x = await navigator.clipboard.readText(); if (x.trim()) { box.value = x; tidy(); note({ paste: x }); $('[type=submit]', form).focus({ preventScroll: true }); } else tell('There is nothing to paste yet.'); }
 catch (e) { box.focus(); tell('Touch and hold the box, then tap Paste.'); }
 };
+if (window.TextDetector && window.createImageBitmap) {
+choose.onclick = () => file.click();
+file.onchange = async () => {
+const photo = file.files[0], before = box.value;
+file.value = '';
+if (!photo) return;
+let bitmap;
+choose.disabled = true;
+try {
+bitmap = await createImageBitmap(photo);
+const blocks = await new TextDetector().detect(bitmap);
+const text = blocks.map(x => x.rawValue).join(' ').trim();
+if (!text) throw new Error('empty');
+if (!box.isConnected || before !== box.value || asks()) return;
+box.value = text;
+box.dispatchEvent(new Event('input'));
+seenBy = true;
+box.focus();
+tell('Compare every word with your pack before you continue.');
+} catch {
+if (box.isConnected) tell('Couldn’t read the photo. Try copying the words from Photos or type the list.');
+} finally {
+if (bitmap) bitmap.close();
+choose.disabled = false;
+}
+};
+}
 loadAuto().catch(() => { /* asked again when it is needed */ });
 form.onsubmit = async e => {
 e.preventDefault();
@@ -1311,6 +1397,7 @@ const paint = p => {
 main().classList.toggle('on', !!p);
 $('[data-off]', box).hidden = !!p; $('[data-on]', box).hidden = !p; $('.tell', box).hidden = !!p;
 main().classList.toggle('offer', full && !p);
+$('.pass', box).disabled = full && !p;
 if (!p) return;
 $('#pro-until').textContent = longDay(p.until);
 const mine = (store.get('pro', null) || {}).code, line = $('.mycode', box); // for the other phones of the family and for the page on the home screen
@@ -1332,24 +1419,38 @@ h2.innerHTML = h.innerHTML; h.replaceWith(h2);
 ready.innerHTML = `<h1 tabindex="-1"${name.length > 34 ? ' class="many"' : ''}>What about <span>${nm(name)}?</span></h1><p>${usedUp()}<br>The answer is ready. Check it now with Pro.</p>`;
 ready.hidden = false;
 }
-const fit = () => { // all of it in the first view, down to the button and what stands under it: the sign above takes the room that is left
-const pic = $('.loop', box), beside = getComputedStyle($('.hero', box)).display === 'flex', last = $(main().matches('.offer') ? '.ways' : '.sure', box), dock = $('.dock');
-if (!last.offsetHeight) return;
-pic.style.width = '';
-const end = dock.offsetHeight ? dock.getBoundingClientRect().top + 6 : innerHeight - 8 - (parseFloat(getComputedStyle(main()).paddingBottom) - 24), over = last.getBoundingClientRect().bottom + scrollY - end;
-if (over > 0) pic.style.width = `${Math.floor(Math.max(beside ? 96 : 132, pic.offsetWidth - over * 820 / 488))}px`;
+const comparison = $('#compare', box), slider = $('#basket', box);
+const switches = $$('[aria-controls=compare]', box);
+if (!full && window.free().start) {
+const remaining = window.free().left;
+$('[data-stay]', box).textContent = `Stay free, ${remaining} ${remaining === 1 ? 'check' : 'checks'} left`;
+}
+const display = () => {
+const n = Number(slider.value), freeCount = Math.min(n, PER_DAY);
+$('output', comparison).value = n;
+$('.comparison', comparison).textContent = `Free covers ${freeCount} of ${n}. Pro covers ${n} of ${n}.`;
+$('.meter', comparison).innerHTML = Array.from({ length: +slider.max }, (_, i) =>
+`<i class="${i < freeCount ? 'included' : i < n ? 'extra' : ''}"></i>`).join('');
 };
+slider.oninput = display;
+switches.forEach(b => b.onclick = () => {
+const open = comparison.hidden;
+comparison.hidden = !open;
+switches.forEach(x => x.setAttribute('aria-expanded', open));
+$('.compare-link span', box).textContent = open ? 'Close comparison' : 'Compare limits';
+if (open) { display(); if (document.activeElement === b && b.matches(':focus-visible')) slider.focus({ preventScroll: true }); comparison.scrollIntoView({ block: 'nearest' }); }
+});
 paint(pro());
 const pick = () => {
 const v = $('input[name=plan]:checked', box).value, url = v === 'year' ? SITE.PRO_YEAR_URL : SITE.PRO_MONTH_URL;
+const term = $('.pass-term', box);
+term.textContent = v === 'year' ? '1 year' : '1 month';
+box.classList.toggle('monthly', v === 'month');
 buy.innerHTML = url ? `<span>Get Pro for ${esc(v === 'year' ? SITE.PRO_YEAR_PRICE : SITE.PRO_MONTH_PRICE)}</span>${icon('on')}` : 'Opens soon';
 if (url) { buy.href = url; buy.removeAttribute('aria-disabled'); } else { buy.removeAttribute('href'); buy.setAttribute('aria-disabled', 'true'); }
 };
 $$('input[name=plan]', box).forEach(i => { i.onchange = pick; });
 pick();
-fit();
-if (document.fonts) document.fonts.ready.then(() => { if (!gone) fit(); });
-addEventListener('resize', fit); onLeave(() => removeEventListener('resize', fit));
 const enterCode = () => { form.hidden = false; field.focus({ preventScroll: true }); form.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); };
 $$('[data-code]', box).forEach(b => { b.onclick = enterCode; });
 async function check(typed, mailed) {
@@ -1362,7 +1463,7 @@ go.disabled = false; say.className = '';
 if (gone) return;
 if (mailed) {
 page.classList.remove('code');
-if (r.wrong) { field.value = typed; form.hidden = false; fit(); }
+if (r.wrong) { field.value = typed; form.hidden = false; }
 }
 if (!r.offline && codeInAddress()) history.replaceState(history.state, '', location.pathname + location.search); // checked: the code leaves the address
 if (r.wrong) {
@@ -1392,8 +1493,8 @@ if (main().dataset.kind === 'pro') proPage(); else go(at('pro/') + location.hash
 function stand(x) { // one pack on the shelf
 const it = finder && finder.bySlug(x.s), held = finder && !it, loose = !held && x.c && (!it || it.loose.includes(x.c)); // loose: saved from a pack nobody has compared yet
 const a = held || loose ? '' : it ? it.answer : x.a, pic = it && it.pic ? it.pic.replace(/\.s\.webp$/, '.m.webp') : '', name = it ? it.name : x.n;
-const note = held ? 'We are reading this label again.' : a && it && x.a && a !== x.a ? `This answer changed. It was ${SAY[x.a] ? SAY[x.a].toLowerCase() : 'different'}.` : '';
-return `<li class="stand${a ? ` is-${a}` : ''}"><a href="${ROOT}is/${x.s}/${loose ? `?n=${x.c}` : ''}"><span class="glass">${pic ? `<img${/\.webp$/.test(pic) ? '' : ' class="flat"'} src="${ROOT}${pic}" alt="" decoding="async">` : `<span class="letter" aria-hidden="true">${esc(name.replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase())}</span>`}</span>${a ? tag(a) : loose ? '<span class="tag pack">Check this pack</span>' : ''}<b>${nm(name)}</b>${note ? `<i>${note}</i>` : ''}</a><button class="off" type="button" data-off="${esc(x.s)}" aria-label="Remove ${esc(x.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`;
+const note = held ? 'We are reading this label again.' : a && it && x.a && a !== x.a ? 'Answer updated. Tap to check again.' : '';
+return `<li class="stand"><a href="${ROOT}is/${x.s}/${loose ? `?n=${x.c}` : ''}"><span class="glass">${pic ? `<img${/\.webp$/.test(pic) ? '' : ' class="flat"'} src="${ROOT}${pic}" alt="" decoding="async">` : `<span class="letter" aria-hidden="true">${esc(name.replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase())}</span>`}</span>${loose ? '<span class="tag pack">Check this pack</span>' : ''}<b>${nm(name)}</b>${note ? `<i>${note}</i>` : ''}</a><button class="off" type="button" data-off="${esc(x.s)}" aria-label="Remove ${esc(x.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`;
 }
 async function savedList() {
 const box = $('#saved-list'), empty = box.innerHTML, lead = $('#saved-lead');
@@ -1403,7 +1504,7 @@ const honest = () => savedSay().then(t => { if (saved.length) lead.textContent =
 if (navigator.serviceWorker) navigator.serviceWorker.ready.then(honest);
 const paint = () => {
 if (gone) return;
-if (!saved.length) lead.textContent = 'Your answers, one tap away.'; else honest();
+if (!saved.length) lead.textContent = 'Your snack shelf, ready for the next trip.'; else honest();
 if (!saved.length) { box.innerHTML = empty; return; }
 box.innerHTML = `<ul class="shelves">${saved.map(stand).join('')}</ul><div class="btns after"><button class="btn wide" type="button" data-send-list>Share the list</button></div>`;
 $('[data-send-list]', box).onclick = () => share({ title: 'My list from Halal or Nah', text: listText() }, $('.after', box));
@@ -1425,9 +1526,13 @@ try { await index(); await mergeSaved(); } catch (e) { /* what is on the phone i
 paint();
 }
 function listText() {
-const by = {};
-for (const x of saved) { const it = finder && finder.bySlug(x.s), a = x.c && (!it || it.loose.includes(x.c)) ? 'pack' : it ? it.answer : finder ? '' : x.a; if (a) (by[a] = by[a] || []).push(it ? it.name : x.n); }
-return ['My list from Halal or Nah', ...['halal', 'depends', 'likely', 'haram', 'pack'].filter(a => by[a]).map(a => `\n${SAY[a] || 'Not compared yet, check the pack'}\n${by[a].join('\n')}`), `\nChecked by the US label. Recipes change, so read your pack.\n${ROOT}`].join('\n');
+const links = saved.map(x => {
+const it = finder && finder.bySlug(x.s);
+if (finder && !it) return '';
+const path = `is/${x.s}/${x.c && (!it || it.loose.includes(x.c)) ? `?n=${x.c}` : ''}`;
+return `${it ? it.name : x.n}\n${at(path)}`;
+});
+return ['My snacks from Halal or Nah', ...links.filter(Boolean), 'Open a snack to see what its US label says.'].join('\n\n');
 }
 function words() {
 const id = new URLSearchParams(location.search).get('word');
@@ -1468,7 +1573,24 @@ const text = $('#msg').value.trim();
 if (a.dataset.send === 'email') { a.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Please check this one')}&body=${encodeURIComponent(text)}`; return; }
 copy(text).then(ok => { if (ok) a.after(said('Your message is copied. Paste it there.')); });
 }
-const SCREENS = { home, answer, code, label, saved: savedList, words, ask, pro: proPage };
+function swaps() {
+const select = $('#craving');
+const update = () => {
+const previous = select.value;
+select.length = 1;
+for (const a of $$('.jump a')) select.add(new Option(a.textContent, a.hash.slice(1)));
+select.value = document.getElementById(previous) ? previous : '';
+};
+update();
+select.onchange = () => {
+for (const section of $$('.swaps section[id]')) section.hidden = !!select.value && select.value !== section.id;
+};
+select.options[0].textContent = 'All categories';
+const observer = new MutationObserver(() => { update(); select.onchange(); });
+observer.observe($('.jump'), { childList: true });
+onLeave(() => observer.disconnect());
+}
+const SCREENS = { home, answer, code, label, swaps, saved: savedList, words, ask, pro: proPage };
 function enter(o = {}) {
 const f = SCREENS[main().dataset.kind];
 if (f) f(o);
@@ -1502,7 +1624,7 @@ else if (/^(answer|held|home|shelf|swaps|saved)$/.test(kind) && document.activeE
 const t = document.createElement('template');
 t.innerHTML = `<main${p.a}>${p.m}</main>`;
 window.ended(t.content);
-const n = t.content.firstChild, looks = x => [x.dataset.answer, ...$$('.why, .packs, .packs-note, .variant, .forpack, .order, .truth, .label, .row, .swap', x).map(y => y.textContent)].join('|');
+const n = t.content.firstChild, looks = x => [x.dataset.answer, ...$$('.pick, .why, .packs, .packs-note, .variant, .forpack, .order, .truth, .label, .row, .swap', x).map(y => y.textContent)].join('|');
 if (looks(n) !== looks(m)) {
 const was = m.dataset.answer;
 draw(p, { keep: true });

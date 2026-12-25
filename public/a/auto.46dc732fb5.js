@@ -983,7 +983,7 @@ return { foodByBarcode, cleanName };
 const research = (() => {
 const TEXT = { lists: 'Checking our lists', world: 'Looking in the worldwide food list', web: 'Searching the maker\u2019s page', reading: 'Reading the ingredients', rules: 'Checking every ingredient' };
 const ORDER = Object.keys(TEXT), STOP = 20000, text = x => (typeof x === 'string' ? x : '');
-return function research({ barcode = '', name = '', onStep, signal } = {}) {
+return function research({ barcode = '', name = '', onStep, signal, sameOriginOnly = false } = {}) {
 const began = Date.now(), code = gtin(barcode), title = String(name || '').trim().slice(0, 80), stop = new AbortController();
 let at = -1, over = false;
 const step = id => { const i = ORDER.indexOf(id); if (over || i <= at) return; at = i; if (onStep) onStep({ id, text: TEXT[id] }); };
@@ -1014,6 +1014,11 @@ if (gone()) return { status: 'offline' };
 let r = null, lost = 0;
 try { r = await server({}); } catch (e) { lost++; }
 if (r && r.status !== 'self') return r;
+if (sameOriginOnly) {
+if (r) try { r = await server({ world: 'no' }); } catch (e) { lost++; }
+if (r && r.status !== 'self') return r;
+return lost || gone() ? { status: 'offline' } : { status: 'busy', why: 'limit' };
+}
 let own = null;
 if (code) try { own = await phone(); } catch (e) { lost++; }
 if (own && own.ingredients) return { status: 'found', ...own, whole: false, source: { label: 'Open Food Facts', url: `https://world.openfoodfacts.org/product/${code}` }, readOn: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) };
