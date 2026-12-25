@@ -401,25 +401,27 @@ function leave() { leaving.splice(0).forEach(f => f()); closeSheet(); $('#heard'
 const page = document.documentElement;
 let turns = 0, here = keyOf(location);
 function move(way, put) {
-if (!way || calm() || document.hidden || !document.startViewTransition) { put(); return false; }
 const mine = ++turns, old = () => { page.className = page.className.replace(/ ?go-\w+/g, ''); };
 old();
+if (!way || calm() || document.hidden || !document.startViewTransition) { put(); return false; }
 page.classList.add(`go-${way}`);
-const t = document.startViewTransition(put), over = () => { if (mine === turns) old(); };
+const t = document.startViewTransition(() => { if (mine === turns) put(); }), over = () => { if (mine === turns) old(); };
 t.ready.catch(() => {}); t.finished.then(over, over);
 return true;
 }
 function draw(p, o = {}) {
 const key = keyOf(location), way = o.keep || o.find || o.native || key === here ? '' : o.back ? 'back' : o.landed ? 'land' : 'on';
 here = key;
-if (!move(way, () => paint(p, o)) && way) main().classList.add('enter');
+const address = location.href;
+if (!move(way, () => paint(p, o, address)) && way) main().classList.add('enter');
 }
-function paint(p, o) {
+function paint(p, o, address) {
 leave();
 const box = document.createElement('template');
 box.innerHTML = `<main id="main" class="${p.c}" data-kind="${p.k}"${p.a} tabindex="-1">${p.m}</main>`;
 window.ended(box.content); // certificates that have run out, a pack nobody compared yet: see shell.html
 if (o.back) box.content.firstChild.classList.remove('fresh'); // on the way back everything already stands
+pinLinks(box.content, address);
 main().replaceWith(box.content);
 document.title = p.t;
 $('meta[name=theme-color]').content = p.h || SITE.GROUND;
@@ -453,8 +455,16 @@ draw(p, o);
 }
 addEventListener('popstate', e => {
 clearTimeout(noteTimer); notes = null; // they belong to the screen that was just left
-if (sheetGone) { sheetGone = false; return; } // it was closed with its button, the page stays as it is
-if ($('#sheet').open) return closeSheet(); // Back closes the explanation first, then leaves the page
+if (sheetPage) {
+const stay = sheetPage === location.href && (e.state?.i || 0) === depth;
+sheetPage = '';
+closeSheet();
+if (stay) return;
+}
+if (e.state?.sheet && keyOf(location) === here) {
+const link = $$('a[data-says]').find(a => a.dataset.says === e.state.sheet);
+if (link) return sheet(link.dataset.says, link);
+}
 const p = pages && pages[keyOf(location)];
 if (!p || stale) return location.reload();
 const to = (e.state && e.state.i) || 0, back = to <= depth;
@@ -488,16 +498,16 @@ go(a.href, { find: a.hasAttribute('data-find'), numbers: 'numbers' in a.dataset,
 return;
 }
 const m = e.target.closest('.print mark, .marked dt mark');
-if (m) { // a marked word opens what we know about it
-const same = $$('.marked dt', m.closest('.label')).find(x => x.textContent.trim().toLowerCase() === m.textContent.replace(/\s+/g, ' ').trim().toLowerCase());
-const link = same && $('a[data-says]', same.parentNode);
+if (m && m.closest('.label')) { // a marked word opens what we know about it
+const same = $$('.marked dt mark', m.closest('.label')).find(x => x.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === m.textContent.replace(/\s+/g, ' ').trim().toLowerCase());
+const link = same && $('a[data-says]', same.closest('dt').parentNode);
 if (link) return sheet(link.dataset.says, link);
 if (same) return same.scrollIntoView({ block: 'center' });
 }
 const b = e.target.closest('button');
 if (!b) return;
 if (b.dataset.save !== undefined) toggleSave(b);
-else if (b.dataset.share !== undefined) shareAnswer();
+else if (b.dataset.share !== undefined) shareAnswer(b);
 else if (b.dataset.wholeList !== undefined) { // the lit word stays where it is, the rest of the list appears around it
 const p = $('.print', b.parentNode), k = $('mark', p) || p, was = k.getBoundingClientRect().top;
 p.classList.remove('cut'); b.remove();
@@ -540,10 +550,11 @@ b.setAttribute('aria-pressed', on);
 $('span', b).textContent = on ? 'Saved' : 'Save';
 }
 }
-function brief(t) { // it stands over the dock and goes by itself, unless somebody is on its button
-const place = $('.keepit');
+function brief(t, source) { // keep feedback beside the control that produced it
+const place = source.closest('.keepit');
 if (!place) return;
-place.append(t);
+if (place.nextElementSibling?.matches('.said')) place.nextElementSibling.remove();
+place.after(t);
 const end = () => (t.contains(document.activeElement) ? setTimeout(end, 2000) : t.remove());
 setTimeout(end, 7000);
 }
@@ -552,12 +563,12 @@ const m = main().dataset, slug = b.dataset.save;
 if (isSaved(slug)) {
 const old = saved.slice();
 saved = saved.filter(x => x.s !== slug); keepSaved(); paintSave();
-brief(said('Removed from your list.', 'Undo', () => { saved = old; keepSaved(); paintSave(); b.focus(); }));
+brief(said('Removed from your list.', 'Undo', () => { saved = old; keepSaved(); paintSave(); b.focus(); }), b);
 } else {
 const c = packCode();
 saved.unshift({ s: slug, n: m.name, a: m.answer, d: today(), ...(c && { c }) });
 keepSaved(); paintSave();
-savedSay().then(t => { if (b.isConnected && isSaved(slug)) brief(said(t, 'Your shelf', () => go(at('saved/')))); });
+savedSay().then(t => { if (b.isConnected && isSaved(slug)) brief(said(t, 'Your shelf', () => go(at('saved/'))), b); });
 }
 }
 async function copyIsHere() { // the copy that opens without internet: is it really on this phone?
@@ -572,9 +583,9 @@ if (u.includes(at('shell.html')) && u.some(x => x.startsWith(at('a/all.')))) ret
 return false;
 }
 const savedSay = async () => `Saved on this phone.${await copyIsHere() ? ' Opens without internet too.' : ''}`;
-function shareAnswer() {
-const m = main().dataset, c = packCode();
-share({ title: `Is ${m.name} halal?`, text: m.tell + (c ? ' This is for the pack we read. Compare your pack\u2019s list with it.' : ''), url: m.slug ? at(`is/${m.slug}/${c ? `?n=${c}` : ''}`) : m.kind === 'code' ? location.href : ROOT }, brief);
+function shareAnswer(b) {
+const m = main().dataset, c = m.slug && packCode();
+share({ title: `Is ${m.name} halal?`, text: m.tell + (c ? ' This is for the pack we read. Compare your pack\u2019s list with it.' : ''), url: m.slug ? at(`is/${m.slug}/${c ? `?n=${c}` : ''}`) : m.kind === 'code' ? location.href : ROOT }, t => brief(t,b));
 }
 let prompt = null, lastSeen = '';
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; });
@@ -609,42 +620,55 @@ el.innerHTML = `Want it one tap away? ${how.text}${how.act ? ' <button class="bt
 if (how.act) $('button', el).onclick = () => { el.hidden = true; how.act(); };
 el.hidden = false;
 }
-let says = null, sheetFrom = null, sheetGone = false;
+let says = null, sheetFrom = null, sheetPage = '';
 function closeSheet() { const d = $('#sheet'); if (d.open) d.close(); }
 async function sheet(key, from) {
 const d = $('#sheet');
-sheetFrom = from;
+if (sheetPage || d.open) return;
 try { says = says || await fetch(at(set.says)).then(r => { if (!r.ok) throw 0; return r.json(); }); }
-catch (e) { return go(from.href); }
+catch (e) { if (from.isConnected) go(from.href); return; }
 const x = says[key];
 if (d.open || !from.isConnected) return; // tapped twice, or the page has changed meanwhile
 if (!x) return go(from.href);
 d.innerHTML = `<div class="sheet-in"><h2 id="sheet-h" tabindex="-1"><mark>${esc(key.replace(/ \(.*/, ''))}</mark></h2><p>${esc(x[0])}</p>${x[1] ? `<p><strong>Can come from:</strong> ${esc(x[1])}</p>` : ''}
 <h3>What halal groups say</h3><ul class="says">${x[2].map(([n, t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> ${esc(t)}</li>`).join('')}</ul></div>
 <div class="sheet-end"><button class="btn main wide" type="button">Close</button></div>`;
-$('.sheet-end button', d).onclick = () => d.close();
+sheetFrom = from;
+$('.sheet-end button', d).onclick = dismissSheet;
 if (d.showModal) d.showModal(); else return go(from.href);
 keepNotes();
-if (!(history.state && history.state.sheet)) try { history.pushState({ ...history.state, sheet: 1 }, ''); } catch (e) { /* then Back leaves the page at once */ }
+try {
+if (!history.state?.sheet) history.pushState({ ...history.state, sheet: key }, '');
+sheetPage = location.href;
+} catch (e) { /* then Back leaves the page at once */ }
 $('#sheet-h').focus();
 $('.sheet-in', d).scrollTop = 0;
 }
-$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') e.target.close(); });
+function dismissSheet() {
+if (!$('#sheet').open) return;
+closeSheet();
+if (sheetPage && history.state?.sheet) history.back();
+}
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') dismissSheet(); });
+$('#sheet').addEventListener('cancel', e => { e.preventDefault(); dismissSheet(); });
 $('#sheet').addEventListener('close', () => {
-if (history.state && history.state.sheet) { sheetGone = true; setTimeout(() => { sheetGone = false; }, 900); history.back(); }
-if (sheetFrom && sheetFrom.isConnected) sheetFrom.focus({ preventScroll: true });
+if (sheetFrom?.isConnected && !$('#sheet').open) sheetFrom.focus({ preventScroll: true });
 });
-function picker() {
-const eye = $('.eye'), slides = $$('.pick'), dots = $$('.pips i');
-const load = img => { if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } };
-const lazy = $$('.home img[data-src]');
+function loadPicture(img) { if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; } }
+function watchPictures() {
+const lazy = $$('main img[data-src]');
+if (!lazy.length) return;
 if (window.IntersectionObserver) {
 const io = new IntersectionObserver(entries => entries.forEach(e => {
-if (e.isIntersecting) { load(e.target); io.unobserve(e.target); }
+if (e.isIntersecting) { loadPicture(e.target); io.unobserve(e.target); }
 }), { rootMargin: '140px' });
 lazy.forEach(x => io.observe(x));
 onLeave(() => io.disconnect());
-} else lazy.forEach(load);
+} else lazy.forEach(loadPicture);
+}
+function picker() {
+const eye = $('.eye'), slides = $$('.pick'), dots = $$('.pips i');
+watchPictures();
 if (slides.length < 2) return;
 let i = 0, start, swiped = false;
 function step(dir, remember = true) {
@@ -653,7 +677,7 @@ last.hidden = true;
 dots[i].classList.remove('active');
 i = (i + dir + slides.length) % slides.length;
 const now = slides[i];
-load($('img', now));
+loadPicture($('img', now));
 now.hidden = false;
 dots[i].classList.add('active');
 if (focused) now.focus({ preventScroll: true });
@@ -707,6 +731,7 @@ $('[data-letters]').onclick = () => { q.value = ''; numbers(false); run(); q.blu
 function search(on) { // the ring makes room for the list, the field goes to the top
 if (main().classList.contains('searching') === on) return;
 main().classList.toggle('searching', on);
+if (on) form.insertAdjacentHTML('afterbegin','<h1 class="vh">Search by name or barcode</h1>');
 numbers(!!o.numbers);
 $$('.dock a').forEach(a => (a.dataset.tab === (on ? 'check' : 'scan') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 if (on) { cam.end(); scrollTo(0, 0); }
@@ -722,12 +747,12 @@ const links = () => $$('a.row, a.btn, .also a', hits);
 const starts = (x, w) => { const its = plain(`${x.brand} ${x.name}`).split(' '); return w.every(t => its.some(i => i.startsWith(t))); };
 const typeIt = text => `href="${ROOT}label/" data-carry="${esc(text.slice(0, 60))}"`;
 async function run(done, typed) { // done: Enter was pressed, nothing more is coming; typed: by hand just now, not brought back by the way back
-const text = q.value.trim(), on = plain(text).length > 1;
+const text = q.value.trim(), on = plain(text).length > 0;
 clear.hidden = !q.value;
 [$('.try'), $('.rest')].forEach(x => { x.hidden = on; });
 hits.hidden = !on;
 note({ q: q.value });
-clearTimeout(timer); clearTimeout(later);
+clearTimeout(timer); clearTimeout(later); say.textContent = '';
 now = null;
 if (!on) { hits.innerHTML = say.textContent = ''; others = []; return; }
 if (text.length > 70 || text.split(',').length > 3) { // a whole label landed here
@@ -746,19 +771,25 @@ return;
 clearTimeout(later);
 if (q.value.trim() !== text) return;
 }
-if (/^[\d\s-]{6,}$/.test(text)) return number(text, typed);
-const w = finder.ask(text), found = finder.find(text, 40), unsure = finder.guess(text, found, done), ours = unsure ? [] : found;
+if (/^[\d\s-]{6,}$/.test(text) || (done && /^[\d\s-]+$/.test(text))) return number(text, typed);
+const w = finder.ask(text), found = finder.find(text, 40), unsure = finder.guess(text, found, done);
+const match = done && finder.meant(text), ours = match ? [match] : unsure ? [] : found;
 const me = now = { text, w, ours, word: text.length > 2 ? wordHit(text) : null, near: null };
+if (done && !match && !me.word && found.length) {
+me.prompt = found.length > 1 && !unsure && found.some(x => finder.whole(x, text))
+? 'Which one are you holding?' : found.length === 1 ? 'Did you mean this one?' : 'Did you mean one of these?';
+if (!ours.length) me.near = found;
+}
 others = others.filter(x => starts(x, w)); // what still fits stays where it is
 me.wait = true; // the line under the list comes when the list is whole, so nothing jumps
 if (ours.length || others.length || me.word) show(); else later = setTimeout(() => { hits.innerHTML = '<p class="soft">Looking</p>'; }, 300);
-if (done && (ours.length || me.word)) { me.wait = false; return show(); }
+if (done && (ours.length || me.word || me.near)) { clearTimeout(later); me.wait = false; return show(); }
 const suggest = await loadNames().catch(() => null), ask = async (t, limit) => {
 const got = suggest && await suggest(t, { limit }).catch(() => null), seen = new Set();
 me.down = !got; // no signal: only our own products are here
 return (got || []).filter(x => !x.slug && x.barcode && !finder.byCode(x.barcode) && !finder.taken(x.barcode, `${x.brand} ${x.name}`) && !seen.has(plain(x.name)) && seen.add(plain(x.name)));
 };
-const got = await ask(w.join(' '), 24);
+const got = text.length === 1 ? [] : await ask(w.join(' '), 24);
 if (now !== me) return; // somebody has typed on: this one is too late
 others = got; me.wait = false;
 if (others.length) loadAuto().catch(() => {}); // the next tap may need it
@@ -771,6 +802,7 @@ for (const t of less) if (!far.length && near.length < 4) far = await ask(t, 6);
 if (now !== me) return;
 me.near = [...near.filter((x, i) => near.indexOf(x) === i).slice(0, far.length ? 3 : 6), ...far];
 me.near.down = me.down;
+if (me.near.length === 1) me.prompt = 'Did you mean this one?';
 }
 clearTimeout(later);
 show();
@@ -796,15 +828,15 @@ return Math.max(3, Math.min(6, Math.floor((v.offsetTop + v.height - hits.getBoun
 function show() {
 if (!now) return;
 const { text, w, ours, word, near } = now, all = near ? near : [...ours, ...others], most = room() - (word ? 1 : 0), first = all[0];
-hits.innerHTML = (!near && all.length ? '<p class="matches">Matching snacks</p>' : '') + (near ? `<p class="which" tabindex="-1">${near.length ? `Nothing is called <strong>${esc(text)}</strong>. Close names:` : near.down ? 'No signal right now, so we can only search the snacks we have checked ourselves.' : `We know no snack called <strong>${esc(text)}</strong>. We can look it up for you.`}</p>` : '')
-+ `<ul class="rows sugs">${word ? `<li><a class="row sug" href="${ROOT}words/?word=${word.id}"><span class="txt"><span class="n"><mark${word.level === 1 ? '' : ' class="look"'}>${esc(word.word)}</mark></span><i class="soft">${esc(word.line)}</i></span></a></li>` : ''}${all.slice(0, most).map(x => hint(x, w)).join('')}</ul>`
-+ (near ? `<div class="btns after">${near.down ? '' : `<a class="btn main wide" href="${lookUp(text)}">Look it up for me</a>`}<a class="btn${near.down ? ' main' : ''}" href="${ROOT}scan/">Scan the barcode</a><a class="btn" ${typeIt(text)}>Type its list</a></div>`
+hits.innerHTML = (now.prompt ? `<p class="which" tabindex="-1">${now.prompt}</p>` : (!near && all.length ? '<p class="matches">Matching snacks</p>' : '') + (near ? `<p class="which" tabindex="-1">${near.length ? `Nothing is called <strong>${esc(text)}</strong>. Close names:` : near.down ? 'No signal right now, so we can only search the snacks we have checked ourselves.' : `We know no snack called <strong>${esc(text)}</strong>. We can look it up for you.`}</p>` : '')
+) + `<ul class="rows sugs">${word ? `<li><a class="row sug" href="${ROOT}words/?word=${word.id}"><span class="txt"><span class="n"><mark${word.level === 1 ? '' : ' class="look"'}>${esc(word.word)}</mark></span><i class="soft">${esc(word.line)}</i></span></a></li>` : ''}${all.slice(0, most).map(x => hint(x, w)).join('')}</ul>`
++ (near ? `${near.length ? `<p class="soft">${near.length === 1 ? 'If not, we' : 'We'} haven’t checked ${esc(text)} yet.</p>` : ''}<div class="btns after">${near.down ? '' : `<a class="btn main wide" href="${lookUp(text)}">Look it up for me</a>`}<a class="btn${near.down ? ' main' : ''}" href="${ROOT}scan/">Scan the barcode</a><a class="btn" ${typeIt(text)}>Type its list</a><a class="btn" href="${askUrl({name:text})}">Ask us</a></div>`
 : now.wait ? '' : `${ours.length > most ? `<p class="also"><button class="btn" type="button" data-all>All ${ours.length} we have checked</button></p>` : ''}<p class="also">Not here? <a href="${lookUp(text)}">Look it up</a> or <a href="${ROOT}scan/">scan the barcode</a>.</p>`);
 if ($('[data-all]', hits)) $('[data-all]', hits).onclick = () => { hits.innerHTML = `<ul class="rows">${ours.map(it => row(it)).join('')}</ul>`; now = null; $('a', hits).focus({ preventScroll: true }); };
 clearTimeout(timer);
 timer = setTimeout(() => {
 const n = Math.min(all.length, most);
-say.textContent = near ? `Nothing is called ${text}.${n ? ` ${n} close names are listed.` : ''} We can look it up for you.` : first ? `${n} ${n === 1 ? 'guess' : 'guesses'}. First: ${first.name}, ${first.slug ? 'we checked this one' : 'automatic answer'}.` : '';
+say.textContent = near ? `We haven’t checked ${text} yet.${n ? ` ${n} close names are listed.` : ''}${near.down ? ' No signal.' : ' We can look it up for you.'}` : first ? `${n} ${n === 1 ? 'guess' : 'guesses'}. First: ${first.name}, ${first.slug ? 'we checked this one' : 'automatic answer'}.` : '';
 }, 700);
 }
 function number(text, typed) {
@@ -819,11 +851,19 @@ hits.innerHTML = `<p class="soft">${n < 8 || (n > 8 && n < 12) ? `That is ${n} n
 say.textContent = '';
 }
 }
-form.onsubmit = async e => { // Enter takes the first row; a close name is only a guess, so there it stops at the list
+form.onsubmit = async e => {
 e.preventDefault();
+const typed = q.value;
 await run(true);
+if (!q.isConnected || q.value !== typed) return;
 const first = $('[data-whole], .rows a.row', hits), stop = $('.which', hits);
 if (first && !stop) return first.click();
+if (!first && /^[\d -]*$/.test(typed)) {
+hits.hidden = false;
+if (typed.replace(/\D/g, '').length < 6) hits.innerHTML = '<p class="soft">Type the numbers under the bars. Packs have 12 or 13, small packs 8.</p>';
+say.textContent = hits.innerText;
+return;
+}
 q.blur(); // the keyboard goes away, the list stays
 if (stop) stop.focus({ preventScroll: true });
 };
@@ -842,7 +882,7 @@ const start = (o.back || o.first) && history.state && history.state.q || asks.ge
 if (start) { q.value = start; search(true); run(); }
 else if (o.find || asks.has('find')) { search(true); if (o.find || o.first) q.focus(); }
 else if (o.scan || window.early || (o.back && history.state && history.state.cam)) cam.begin();
-else if (INSTALLED || keyOf(location) === 'scan/') cam.again();
+else if (!o.back && (INSTALLED || keyOf(location) === 'scan/')) cam.again();
 window.early = 0;
 homeScreenLine($('#home-tip'));
 }
@@ -865,14 +905,15 @@ m.classList.add('fresh');
 };
 }
 function answer(o) {
+watchPictures();
 paintSave();
 const m = main();
-replay(m);
+if (!m.classList.contains('uncompared')) replay(m);
 if (o.first && document.fonts) document.fonts.ready.then(() => { if (m.isConnected && scrollY < 9) window.seat(m); });
 if (o.back) return;
 useful(m.dataset.slug);
 tip();
-m.classList.add('fresh'); // the ring takes shape once, then it stands
+if (!m.classList.contains('uncompared')) m.classList.add('fresh');
 }
 let scanModule = null;
 const loadScan = () => scanModule || (scanModule = import(at(set.scan)).catch(e => { scanModule = null; throw e; }));
@@ -906,7 +947,13 @@ const box = $('.lens'), eye = $('.eye', box), video = $('video', box), say = $('
 let s = null, on = false, asking = 0, gone = false, later = [];
 const hush = () => later.splice(0).forEach(clearTimeout);
 const tell = (head, text) => { say.innerHTML = `${head}${text ? `<span>${text}</span>` : ''}`; };
-const seat = () => { const r = eye.getBoundingClientRect(); if (r.width) { box.style.setProperty('--cy', `${Math.round(r.top + r.height / 2 - box.getBoundingClientRect().top)}px`); box.style.setProperty('--aim', `${Math.round(r.width)}px`); } };
+const seat = () => {
+const r = eye.parentNode.getBoundingClientRect(), frame = box.getBoundingClientRect();
+if (!r.width) return;
+box.style.setProperty('--cx', `${Math.round(r.left + r.width / 2 - frame.left)}px`);
+box.style.setProperty('--cy', `${Math.round(r.top + r.height / 2 - frame.top)}px`);
+box.style.setProperty('--aim', `${eye.offsetWidth}px`);
+};
 function state(name) { // the ring moves to its new place with one transform, everything else is there at once
 const a = eye.getBoundingClientRect(), was = box.dataset.state;
 if (was === name) return;
@@ -927,6 +974,7 @@ setTimeout(open, calm() ? 0 : 220, r.code13);
 };
 const open = async code => {
 if (gone || box.dataset.state === 'idle') return;
+note({ cam: 0 }); // a completed scan must not immediately scan again on Back
 end(true);
 try { await index(); } catch (e) { /* the next screen says so */ }
 if (gone || box.dataset.state === 'idle') return;
@@ -970,14 +1018,14 @@ const h = await m.startScanner({
 video,
 onCode: found,
 onState: x => {
-if (gone || x === 'stopped') return;
+if (gone || !on || x === 'stopped' || x === 'slow') return; // 'slow' is advisory. Keep looking and let the timed hints help.
 if (x === 'asking') asking = performance.now();
 else if (x === 'running') {
 camera = true;
 state('on'); tell('Hold the barcode inside the ring'); note({ cam: 1 }); torch();
 hush();
 later = [setTimeout(() => loadAuto().catch(() => {}), 500), // ready before the first barcode is
-setTimeout(() => { box.classList.add('slow'); tell('Can\u2019t read it yet', s && s.hasTorch ? 'Go a little closer, or turn on the light.' : 'Go a little closer and find more light. Tilt a shiny bag.'); }, 6000),
+setTimeout(() => { box.classList.add('slow'); tell('Can\u2019t read it yet', s && s.hasTorch ? 'Go a little closer, or turn on the light.' : 'Go a little closer and find more light. Tilt a shiny bag.'); seat(); }, 6000),
 setTimeout(() => tell('Still nothing?', 'Type the numbers under the bars instead.'), 14000)];
 }
 else stuck(x);
@@ -987,17 +1035,19 @@ if (gone || !on) { h.stop(); return; }
 s = h;
 torch();
 }
-const torch = () => { const has = !!(s && s.hasTorch); light.hidden = !has; light.parentNode.classList.toggle('torch', has); };
+const torch = () => { const has = !!(s && s.hasTorch); light.hidden = !has; light.parentNode.classList.toggle('torch', has); seat(); };
 starts.forEach(b => { b.onclick = begin; });
-stop.onclick = () => { end(); note({ cam: 0 }); starts[starts.length - 1].focus({ preventScroll: true }); };
+stop.onclick = () => { end(); tell('Stopped'); $('#heard').textContent = 'Stopped'; note({ cam: 0 }); starts[starts.length - 1].focus({ preventScroll: true }); };
 light.onclick = () => { const v = light.getAttribute('aria-pressed') !== 'true'; light.setAttribute('aria-pressed', v); if (s) s.torch(v); };
+$('.barcode-photo', box).onclick = () => photo.click();
 photo.onchange = async () => {
 const f = photo.files[0];
 photo.value = '';
 if (!f) return;
 end(true); state('asking'); tell('Reading the photo');
 let r;
-try { r = await (await loadScan()).decodeFile(f); } catch (e) { return stuck('broken'); }
+try { r = await (await loadScan()).decodeFile(f); } catch (e) { if (!gone && box.dataset.state === 'asking') stuck('broken'); return; }
+if (gone || box.dataset.state !== 'asking') return;
 if (r) found(r); else stuck('photo');
 };
 addEventListener('resize', seat); onLeave(() => removeEventListener('resize', seat));
@@ -1174,7 +1224,12 @@ m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<p class="origi
 <section class="part whatnow"><h2>What now?</h2><p class="soft">${next}</p><a class="btn main wide" href="${ROOT}scan/">${icon('bars')}<span>Scan the next one</span></a>${o.again ? '<button class="btn wide" type="button" data-again>Change the list</button>' : ''}<a class="btn wide" href="${askUrl(o)}">Ask us to check it</a>${a === 'halal' ? '' : `<a class="btn wide" href="${ROOT}swaps/">See certified halal swaps</a>`}<div class="keepit"><button class="btn" type="button" data-share>${icon('share')}<span>Share</span></button></div></section>
 <p class="truth">This is a label check, not a halal certificate.</p>
 ${o.source ? `<p class="after"><a class="btn wide" href="${ROOT}label/${o.code ? `?n=${o.code}` : ''}"${o.name ? ` data-carry="${esc(o.name)}"` : ''}>My pack lists something else</a></p>` : ''}${o.source === 'off' || (o.from && /openfoodfacts\.org/.test(o.from.url)) ? CREDIT : ''}</div>`;
-Object.assign(m.dataset, { name: title, tell: `${title}: ${SAY[a]}. ${r.line} Automatic answer by its ingredient list.` });
+if (o.source && a === 'halal') {
+m.classList.add('reference');
+$('.why', m).insertAdjacentHTML('afterend', '<p class="yourpack">Recipes change. Compare this list with your pack.</p>');
+$('.whatnow .soft', m).textContent = 'Check the ingredients on your pack before you decide.';
+}
+Object.assign(m.dataset, { name: title, tell: `Is ${title} halal? Check the ingredient list on your pack for an automatic answer.` });
 window.chips(m);
 replay(m);
 if (whoWaits()) park(null);
@@ -1351,21 +1406,26 @@ choose.disabled = false;
 };
 }
 loadAuto().catch(() => { /* asked again when it is needed */ });
+let pending = false;
+yes.onclick = e => { if (asks() && e.detail > 1) e.preventDefault(); }; // a double click is not consent
 form.onsubmit = async e => {
 e.preventDefault();
+if (pending) return;
+pending = true;
+const confirming = asks(), before = box.value;
 const engine = await loadAuto().catch(() => null);
-if (!box.isConnected) return;
+pending = false;
+if (!box.isConnected || before !== box.value || confirming !== asks()) return;
 if (!engine) return tell('We need signal once to work this out. Try again when you have some.');
-const text = box.value.trim(), w = whoWaits(), sure = asks() || compared === text || !!(w && w.sure && w.text === text); // sure: a person has compared it with the pack
+const text = box.value.trim(), w = whoWaits(), sure = confirming || !!(w && w.sure && w.text === text && w.code === o.code && w.name === o.name); // sure: a person has compared it with the pack
 const r = engine.autoAnswer(text, o.front || o.name || '', { whole: sure || !seenBy }), key = o.code || keyOfText(text);
 if (!r.answer) { if (asks()) askWhole(false); box.focus({ preventScroll: true }); tell(r.line); return; }
-if (!sure && (r.answer === 'HALAL' || !mayAnswer(key))) { box.blur(); return move('on', () => askWhole(true)); } // with no free check left everybody is asked, so the question gives nothing away
-if (sure) compared = text;
+if (!sure && (r.answer === 'HALAL' || !mayAnswer(key))) { box.blur(); pending = true; return move('on', () => { pending = false; if (box.isConnected && box.value === before) askWhole(true); }); } // with no free check left everybody is asked, so the question gives nothing away
 if (!mayAnswer(key)) { park({ to: `label/${o.code ? `?n=${o.code}` : ''}`, name: o.name || '', n: parts(text).length, code: o.code, text, sure }); return go(at('pro/?full')); }
 box.blur();
 lastPaste = text;
 count(key);
-move('on', () => autoScreen({ text, code: o.code, name: o.name, source: '', sure, again: () => { giveBack = text; carried = o.name || ''; go(location.href, { replace: true }); } }, r));
+move('on', () => { if (box.isConnected) autoScreen({ text, code: o.code, name: o.name, source: '', sure, again: () => { giveBack = text; carried = o.name || ''; go(location.href, { replace: true }); } }, r); });
 };
 let came = '';
 try { came = sessionStorage.getItem('halal-or-nah label') || ''; sessionStorage.removeItem('halal-or-nah label'); } catch (e) { /* nothing came along */ }
@@ -1383,7 +1443,6 @@ if (name) { note({ name }); $('h1').textContent = name; $('.lead').textContent =
 $('.paste').outerHTML = LIST_FORM;
 if (listForm({ name, code: gtin(new URLSearchParams(location.search).get('n') || '') })) $('.paste button[type=submit]').click(); // a whole label came over from the search
 }
-let compared = ''; // the list somebody has compared with the pack
 let lastPaste = '', giveBack = '', carried = ''; // the last list, for a message to us; a list to put back into the box; a name on its way there
 const codeInAddress = () => { const m = location.hash.match(/^#pro=(.{1,90})$/); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return m[1]; } };
 const MANY = /(?:[^s\u2019']s|ies)$/i, KNOWN = /^(?:skittles|doritos|cheetos|takis|cheerios|twizzlers|fritos|funyuns|pringles|nerds|gushers|ruffles|starbursts?|smarties|pop-tarts|m&m\u2019?'?s)\b/i;
@@ -1494,7 +1553,7 @@ function stand(x) { // one pack on the shelf
 const it = finder && finder.bySlug(x.s), held = finder && !it, loose = !held && x.c && (!it || it.loose.includes(x.c)); // loose: saved from a pack nobody has compared yet
 const a = held || loose ? '' : it ? it.answer : x.a, pic = it && it.pic ? it.pic.replace(/\.s\.webp$/, '.m.webp') : '', name = it ? it.name : x.n;
 const note = held ? 'We are reading this label again.' : a && it && x.a && a !== x.a ? 'Answer updated. Tap to check again.' : '';
-return `<li class="stand"><a href="${ROOT}is/${x.s}/${loose ? `?n=${x.c}` : ''}"><span class="glass">${pic ? `<img${/\.webp$/.test(pic) ? '' : ' class="flat"'} src="${ROOT}${pic}" alt="" decoding="async">` : `<span class="letter" aria-hidden="true">${esc(name.replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase())}</span>`}</span>${loose ? '<span class="tag pack">Check this pack</span>' : ''}<b>${nm(name)}</b>${note ? `<i>${note}</i>` : ''}</a><button class="off" type="button" data-off="${esc(x.s)}" aria-label="Remove ${esc(x.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`;
+return `<li class="stand"><a href="${ROOT}is/${x.s}/${loose ? `?n=${x.c}` : ''}"><span class="glass">${pic ? `<img${/\.webp$/.test(pic) ? '' : ' class="flat"'} src="${ROOT}${pic}" alt="" width="114" height="103" decoding="async">` : `<span class="letter" aria-hidden="true">${esc(name.replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase())}</span>`}</span>${loose ? '<span class="tag pack">Check this pack</span>' : ''}<b>${nm(name)}</b>${note ? `<i>${note}</i>` : ''}</a><button class="off" type="button" data-off="${esc(x.s)}" aria-label="Remove ${esc(x.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`;
 }
 async function savedList() {
 const box = $('#saved-list'), empty = box.innerHTML, lead = $('#saved-lead');
@@ -1529,8 +1588,9 @@ function listText() {
 const links = saved.map(x => {
 const it = finder && finder.bySlug(x.s);
 if (finder && !it) return '';
-const path = `is/${x.s}/${x.c && (!it || it.loose.includes(x.c)) ? `?n=${x.c}` : ''}`;
-return `${it ? it.name : x.n}\n${at(path)}`;
+const loose = x.c && (!it || it.loose.includes(x.c));
+const path = `is/${x.s}/${loose ? `?n=${x.c}` : ''}`;
+return `${loose ? 'Not compared yet, check the pack\n' : ''}${it ? it.name : x.n}\n${at(path)}`;
 });
 return ['My snacks from Halal or Nah', ...links.filter(Boolean), 'Open a snack to see what its US label says.'].join('\n\n');
 }
@@ -1591,7 +1651,15 @@ observer.observe($('.jump'), { childList: true });
 onLeave(() => observer.disconnect());
 }
 const SCREENS = { home, answer, code, label, swaps, saved: savedList, words, ask, pro: proPage };
+function pinLinks(root, address) {
+for (const e of $$('img, a[href^="."]', root)) {
+const attr = e.tagName === 'A' ? 'href' : e.hasAttribute('src') ? 'src' : 'data-src';
+const path = e.getAttribute(attr);
+if (path) e.setAttribute(attr, new URL(path, address).href);
+}
+}
 function enter(o = {}) {
+if (o.first) pinLinks(main(), location.href);
 const f = SCREENS[main().dataset.kind];
 if (f) f(o);
 }
@@ -1674,7 +1742,7 @@ enter({ first: true });
 if (navigator.serviceWorker && navigator.serviceWorker.controller) checkVersion(); // this page came from the phone: is there anything newer?
 if (history.state && history.state.y) requestAnimationFrame(() => scrollTo(0, history.state.y));
 if (cookieIds().length > saved.length) mergeSaved().then(n => { if (n) paintSave(); }).catch(() => {});
-index().catch(() => {});
+if (main().dataset.kind === 'home') index().catch(() => {});
 const idle = window.requestIdleCallback || (f => setTimeout(f, 400));
 const later = () => idle(() => {
 take(set.bundle).then(b => { if (!pages) pages = b.pages; }).catch(() => {});
