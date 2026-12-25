@@ -1,4 +1,4 @@
-const V = '1b1ef0085f', CORE = ["shell.html", "a/app.ba96fce073.js", "a/auto.9a5341e979.js", "a/names.98b3e95652.js", "a/archivo.f97f4456dc.woff2", "a/index.8f62d1cb74.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.9c35c3fbcc.json", "a/says.4dd017a680.json", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.9c35c3fbcc.json";
+const V = 'c4969fc9fd', CORE = ["shell.html", "a/app.6a34d76938.js", "a/auto.46dc732fb5.js", "a/names.98b3e95652.js", "a/archivo.5c0e9a7fad.woff2", "a/index.8f62d1cb74.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.d046b78182.json", "a/says.4dd017a680.json", "a/takis-fuego.a0e5d52d.a2d8ce978a.webp", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.d046b78182.json";
 const MINE = 'halal-or-nah ', HERE = MINE + V, PICS = 'halal-or-nah pictures', BASE = new URL('./', self.location).href;
 const at = p => new URL(p, BASE).href;
 let shell = null, pages = null;
@@ -47,7 +47,7 @@ const key = decodeURI(url.origin + url.pathname).slice(BASE.length).replace(/ind
 const p = pages[key] || (key && !key.endsWith('/') ? pages[key + '/'] : null);
 if (!p) return null;
 if (key && key !== '404' && !key.endsWith('/')) return Response.redirect(at(key + '/') + url.search, 302);
-const theme = `<meta name="theme-color" content="${p.h || '#0a5038'}">`;
+const theme = `<meta name="theme-color" content="${p.h || '#041612'}">`;
 const put = { TITLE: esc(p.t), MAIN: p.m, CLS: p.c, KIND: p.k, ROOT: key === '404' ? BASE : '../'.repeat(key.split('/').length - 1) || './' };
 let html = shell.replace('<meta name="theme-color" content="__THEME__">', theme).replace('data-kind="__KIND__"__ATTRS__', () => `data-kind="${p.k}"${p.a}`);
 if (p.b) html = html.replace(`data-tab="${p.b}"`, `data-tab="${p.b}" aria-current="page"`);
