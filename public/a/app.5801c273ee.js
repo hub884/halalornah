@@ -943,8 +943,8 @@ if (x === 'load') return ['The scanner did not load', navigator.onLine === false
 return [`This browser can\u2019t open the camera`, 'Type the name of your snack below. That works right here.', [], 0, 1];
 }
 function lens(o) {
-const box = $('.lens'), eye = $('.eye', box), video = $('video', box), say = $('#scan-say'), light = $('[data-light]', box), stop = $('[data-stop]', box), photo = $('#photo'), help = $('.help', box), starts = $$('[data-start]', box);
-let s = null, on = false, asking = 0, gone = false, later = [];
+const box = $('.lens'), eye = $('.eye', box), video = $('video', box), pane = $('canvas', box), say = $('#scan-say'), light = $('[data-light]', box), stop = $('[data-stop]', box), photo = $('#photo'), help = $('.help', box), starts = $$('[data-start]', box);
+let s = null, on = false, asking = 0, gone = false, later = [], since = 0, turn = 0;
 const hush = () => later.splice(0).forEach(clearTimeout);
 const tell = (head, text) => { say.innerHTML = `${head}${text ? `<span>${text}</span>` : ''}`; };
 const seat = () => {
@@ -965,12 +965,30 @@ const b = eye.getBoundingClientRect();
 if (Math.abs(a.width - b.width) > 2 && a.width && b.width && !calm() && eye.animate) eye.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.16,.84,.3,1)' });
 if (name === 'on' || name === 'asking') seat();
 }
+const mirror = () => {
+const pen = pane.getContext('2d');
+let last = 0;
+cancelAnimationFrame(turn); // 'running' comes again after the page was hidden
+if (!pen) return;
+const step = t => {
+if (gone || !on || box.dataset.state !== 'on') return; // the last frame stays while the ring closes on the bars
+turn = requestAnimationFrame(step);
+const vw = video.videoWidth, vh = video.videoHeight;
+if (t - last < 30 || video.readyState < 2 || !vw || !vh) return;
+last = t;
+const d = Math.min(devicePixelRatio || 1, 2), k = Math.min(1, Math.max(pane.clientWidth * d / vw, pane.clientHeight * d / vh));
+const w = Math.max(1, Math.round(vw * k)), h = Math.max(1, Math.round(vh * k));
+if (pane.width !== w || pane.height !== h) { pane.width = w; pane.height = h; }
+pen.drawImage(video, 0, 0, w, h); // object-fit crops it exactly like the video
+};
+turn = requestAnimationFrame(step);
+};
 const found = r => {
 if (gone) return;
 if (navigator.vibrate && !(navigator.userActivation && !navigator.userActivation.hasBeenActive)) navigator.vibrate(40); // a browser refuses it before the first tap
 if (box.dataset.state !== 'on') return open(r.code13);
 hush(); state('found'); tell('Got it'); video.pause(); // the ring closes on the bars for a moment
-setTimeout(open, calm() ? 0 : 220, r.code13);
+setTimeout(open, Math.max(calm() ? 0 : 220, 800 - (performance.now() - since)), r.code13); // a barcode read at once must not skip the picture
 };
 const open = async code => {
 if (gone || box.dataset.state === 'idle') return;
@@ -1006,6 +1024,7 @@ async function begin() {
 if (on || gone) return;
 on = true;
 if (scrollY) scrollTo(0, 0);
+pane.width = 0; // nothing of the last scan
 tell('Opening the camera'); state('asking');
 let m;
 const [mod, yes] = await Promise.all([loadScan().catch(() => null), allowed()]);
@@ -1022,7 +1041,7 @@ if (gone || !on || x === 'stopped' || x === 'slow') return; // 'slow' is advisor
 if (x === 'asking') asking = performance.now();
 else if (x === 'running') {
 camera = true;
-state('on'); tell('Hold the barcode inside the ring'); note({ cam: 1 }); torch();
+state('on'); since = performance.now(); mirror(); tell('Hold the barcode inside the ring'); note({ cam: 1 }); torch();
 hush();
 later = [setTimeout(() => loadAuto().catch(() => {}), 500), // ready before the first barcode is
 setTimeout(() => { box.classList.add('slow'); tell('Can\u2019t read it yet', s && s.hasTorch ? 'Go a little closer, or turn on the light.' : 'Go a little closer and find more light. Tilt a shiny bag.'); seat(); }, 6000),
