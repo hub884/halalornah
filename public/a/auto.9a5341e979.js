@@ -979,4 +979,62 @@ return food && Object.assign(food, (({ name, size }) => ({ title: name, size }))
 };
 })();
 return { foodByBarcode, cleanName };
+})(), ...(() => {
+const research = (() => {
+const TEXT = { lists: 'Checking our lists', world: 'Looking in the worldwide food list', web: 'Searching the maker\u2019s page', reading: 'Reading the ingredients', rules: 'Checking every ingredient' };
+const ORDER = Object.keys(TEXT), STOP = 20000, text = x => (typeof x === 'string' ? x : '');
+return function research({ barcode = '', name = '', onStep, signal } = {}) {
+const began = Date.now(), code = gtin(barcode), title = String(name || '').trim().slice(0, 80), stop = new AbortController();
+let at = -1, over = false;
+const step = id => { const i = ORDER.indexOf(id); if (over || i <= at) return; at = i; if (onStep) onStep({ id, text: TEXT[id] }); };
+const gone = () => navigator.onLine === false;
+async function server(more) { // lines of JSON: steps, then the result. null = no such server here, or it has reached a limit of its own
+const ask = new URLSearchParams({ ...(code ? { code } : {}), ...(title ? { q: title } : {}), ...more });
+const r = await fetch(`/api/look?${ask}`, { signal: stop.signal, credentials: 'omit', referrerPolicy: 'origin', cache: 'no-store' });
+if (!/ndjson/.test(r.headers.get('content-type') || '')) return null;
+let last = null, rest = '';
+const take = more => { const all = (rest + more).split('\n'); rest = all.pop(); for (const l of all) if (l.trim()) { const d = JSON.parse(l); if (d.step) step(d.step); else last = d; } };
+if (r.body && r.body.getReader) { const from = r.body.getReader(), read = new TextDecoder(); for (;;) { const { value, done } = await from.read(); if (done) break; take(read.decode(value, { stream: true })); } } else take(await r.text());
+take('\n');
+return last || { status: 'busy', why: 'limit' }; // a line that ends without a result
+}
+async function phone() { // the food list, asked by the phone: only a list that is English already can be used
+step('world');
+const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${/^00000\d{8}$/.test(code) ? code.slice(5) : code}.json?fields=code,lang,product_name,product_name_en,brands,ingredients_text,ingredients_text_en,ingredients_n,unknown_ingredients_n`, { signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+if (r.status === 404) return {};
+if (!r.ok) throw new Error('down');
+const p = (await r.json()).product || {}, raw = text(p.ingredients_text_en) || (p.lang === 'en' ? text(p.ingredients_text) : '');
+const unsafe = /[\u2600-\u27bf]|\bnone of our products\b|\b(?:do|does) not contain\b|\bcontains? no\b|\bfree (?:from|of)\b/i.test(raw) || (p.ingredients_n > 2 && p.unknown_ingredients_n / p.ingredients_n > 0.6), list = unsafe ? '' : raw;
+return { name: text(p.product_name_en) || text(p.product_name), brand: text(p.brands).split(',')[0].trim(), ingredients: list.replace(/_/g, '').replace(/\s+/g, ' ').trim(), foreign: !list && !!p.ingredients_text };
+}
+async function run() {
+step('lists');
+if (!code && title.length < 3) return { status: 'not_found' };
+if (gone()) return { status: 'offline' };
+let r = null, lost = 0;
+try { r = await server({}); } catch (e) { lost++; }
+if (r && r.status !== 'self') return r;
+let own = null;
+if (code) try { own = await phone(); } catch (e) { lost++; }
+if (own && own.ingredients) return { status: 'found', ...own, whole: false, source: { label: 'Open Food Facts', url: `https://world.openfoodfacts.org/product/${code}` }, readOn: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) };
+if (r) { try { r = await server({ world: 'no' }); } catch (e) { r = null; lost++; } if (r && r.status === 'found') return r; }
+if (gone() || lost > 1 || (lost && !code)) return { status: 'offline' };
+return own && !own.foreign && !(r && r.status === 'busy') ? { status: 'not_found', name: own.name, brand: own.brand } : { status: 'busy', why: (r && r.why) || 'limit' };
+}
+return new Promise(done => {
+const end = r => {
+if (over) return;
+const url = r.source && /^https:\/\//.test(r.source.url) ? r.source.url : '', found = r.status === 'found' && text(r.ingredients) && url;
+if (found) step('rules');
+over = true; clearTimeout(clock); stop.abort(); if (signal) signal.removeEventListener('abort', leave);
+done({ status: found ? 'found' : r.status === 'found' ? 'not_found' : r.status, name: text(r.name), brand: text(r.brand), ingredients: found ? r.ingredients : '', whole: !!found && r.whole === true, source: found ? { label: text(r.source.label), url } : null, readOn: found ? text(r.readOn) : '', why: text(r.why), ms: Date.now() - began });
+};
+const leave = () => end({ status: 'cancelled' }), clock = setTimeout(() => end({ status: 'busy', why: 'time' }), STOP);
+if (signal && signal.aborted) return leave();
+if (signal) signal.addEventListener('abort', leave);
+run().then(end, () => end({ status: gone() ? 'offline' : 'busy', why: 'limit' }));
+});
+};
+})();
+return { research };
 })() });

@@ -49,9 +49,6 @@
       "invocation_logs": false
     }
   },
-  "vars": {
-    "LOOK": "off"
-  },
   "migrations": [
     {
       "tag": "v1",
@@ -97,9 +94,6 @@
         "enabled": true,
         "invocation_logs": false
       }
-    },
-    "vars": {
-      "LOOK": "off"
     }
   },
   "routes": [
