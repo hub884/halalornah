@@ -178,22 +178,22 @@ return p[b.length];
 }
 const forms = w => [...new Set([w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ies$/, 'y')])].filter(x => x === w || x.length > 2);
 const same = (a, b) => { if (a === b) return true; const f = forms(b); return forms(a).some(x => f.includes(x)); };
-const KIND = new Set(`ale american apple bacon ball bar base based bbq bean bear beef beer berry biscuit black blue boneless bread brown brownie burger butter cajun cake candy cane caramel
-cereal cheddar cheese cherry chicken chili chip chocolate christmas chunk cider cinnamon cocoa coconut coffee cola cookie corn cracker cream creamy creme crispy crunchy crust cup cupcake
-dark dessert diet dinner dip donut dough doughnut drink dry egg energy extract extreme fish flavor flavored float frappe free french fresh fried fries frosted frosting frozen fruit fruity fudge
-gelatin ginger ginseng glazed grape green guacamole gum gummi gummy ham hard hazelnut honey hot ice icing instant jalapeno jam jelly jerky juice juicy ketchup kombucha korean lemon lemonade lime lollipop
-mac macaroni malt malted mango marinade marshmallow marshmellow mayo meat milk mini mint mix mixed mocha mustard nacho noodle nugget nut oat oatmeal onion orange original pancake pasta patties pbj peach peanut peelable
-pepperoni peppermint pickle pie piece pineapple pistachio pizza plain plant popcorn popsicle pork potato pouch powder pretzel protein pudding pumpkin punch pure ramen raspberry raw red refrigerated regular rice ring
-roasted roll salad salt salted salty sandwich sauce sausage seasoning shake shell slice slush smoked smoothie snack snake soda soup sour soy sparkling speculoos spicy spread steak stick straw strawberry sugar sweet
-syrup tangy tea teriyaki toast tomato tortilla treat truffle tube turkey twist vanilla vegan veggie waffle water watermelon white wing worm wrapped yellow yogurt and with no`.split(/\s+/).flatMap(forms));
-const OTHER = new Set(['whopper']); // the whole name of something else: that burger is not our candy, Whoppers
+const KIND = new Set(`ale american apple assorted bacon ball bar base based bbq bean bear beef beer berry biscuit black blue boneless bread brown brownie buffalo burger butter cajun cake candy cane caramel
+cereal cheddar cheese cherry chewy chicken chili chip chocolate christmas chunk chunky cider cinnamon cocoa coconut coffee cola cookie cool corn cracker cream creamy creme crispy crunchy crust cube cup cupcake
+dark dessert diet dinner dip donut dough doughnut drink dry egg energy extract extreme fish flamin flaming flavor flavored float frappe free freeze french fresh fried fries frost frosted frosting frozen fruit fruity fudge
+gelatin ginger ginseng glacier glazed grape green guacamole gum gummi gummy ham hard hazelnut honey hot ice icing instant jalapeno jam jelly jerky juice juicy ketchup kettle kombucha korean lemon lemonade lime limon lollipop
+mac macaroni malt malted mango marinade marshmallow marshmellow mayo meat milk mini mint mix mixed mocha mustard nacho neapolitan noodle nugget nut oat oatmeal onion orange original pancake pasta patties pbj peach peanut peelable
+pepperoni peppermint pickle pie piece pineapple pistachio pizza plain plant popcorn popsicle pork potato pouch powder pretzel protein pudding puff pumpkin punch pure queso ramen raspberry raw red refrigerated regular rice ring
+roasted roll salad salt salted salty sandwich sauce sausage sea seasoning shake shell simply slice slush smoked smokehouse smoothie snack snake soda soup sour soy sparkling speculoos spicy spread steak stick straw strawberry sugar sweet
+syrup tangy tea teriyaki toast tomato tortilla treat truffle tube turkey twist vanilla vegan veggie waffle water watermelon white wing worm wrapped yellow yogurt zero and with no`.split(/\s+/).flatMap(forms));
+const OTHER = new Set(['whopper', 'simply', 'breyers', 'gatorade zero', 'haagen dazs', 'motts']); // the whole name of something else: that burger is not our candy, Whoppers, that juice is not Simply Cheetos. Or a brand with dozens of flavors, and we have read one
 const kind = w => w.every(x => /^\d+$/.test(x) || forms(x).some(y => KIND.has(y)));
 function makeSearch(index) {
 const items = index.products.map(([slug, name, brand, answer, shelf, nicks, pic, bars, marks]) => {
 const codes = bars.map(c => c.slice(0, 13)), loose = bars.filter(c => c[13]).map(c => c.slice(0, 13)); // ? = nobody compared that pack yet
-const n = plain(name), b = plain(brand), k = nicks.map(plain);
+const n = plain(name), b = plain(brand), k = nicks.map(plain), called = nicks.filter(x => x[0] === '=').map(plain); // = : in everyday speech this is its name (hot cheetos)
 const tokens = [...new Set([...n.split(' '), ...b.split(' '), ...k.join(' ').split(' ')])].filter(Boolean);
-return { slug, name, brand, answer, shelf, pic, codes, loose, marks: marks.map ? marks : [], say: marks.map ? '' : marks, n, b, k, tokens, own: [...new Set([...n.split(' '), ...b.split(' ')])], many: tokens.map(forms), tight: [n, ...k].map(s => s.replace(/ /g, '')),
+return { slug, name, brand, answer, shelf, pic, codes, loose, marks: marks.map ? marks : [], say: marks.map ? '' : marks, n, b, k, called, tokens, own: [...new Set([...n.split(' '), ...b.split(' ')])], many: tokens.map(forms), tight: [n, ...k].map(s => s.replace(/ /g, '')),
 starts: [n, ...k].flatMap(s => s.split(' ').map((_, i, a) => a.slice(i).join(''))) }; // the name without spaces, from each of its words on
 });
 const FILL = new Set('is are the a an it do does can could i you we muslims muslim eat drink have halal haram nah or not ok okay safe for to in of my this'.split(' '));
@@ -257,7 +257,7 @@ return out.filter(x => (x[0] >= top - 95 || x[0] >= 80) && x[2] === best).slice(
 }
 function meant(query) {
 const all = find(query, 40), one = all.length === 1 && !all.close ? all[0] : null, q = ask(query).join(' '), t = q.replace(/ /g, '');
-const named = all.filter(it => it.n === plain(query) || `${it.b} ${it.n}` === q || ask(it.name).join(' ') === q || it.tight[0] === t);
+const named = all.filter(it => it.n === plain(query) || `${it.b} ${it.n}` === q || ask(it.name).join(' ') === q || it.tight[0] === t || it.called.includes(q));
 if (named.length === 1) return named[0];
 if (!one || OTHER.has(q)) return null;
 const w = ask(query), name = ask(one.name), brand = one.b.split(' ');
@@ -1259,7 +1259,7 @@ function placeOf(text, word, k, n) { // "Gelatin is ingredient 3 of 12." The sam
 const [a, b] = parts(text)[k], [, head, rest] = text.slice(a, b).trim().match(/^([^([{]*)([\s\S]*)$/), is = /,| and |[^s\u2019']s$/i.test(word) ? 'are' : 'is';
 const name = word[0].toUpperCase() + (word === word.toUpperCase() || word === word.toLowerCase() ? word.slice(1).toLowerCase() : word.slice(1));
 if (head.toLowerCase().includes(word.toLowerCase()) || !rest) return `${name} ${is} ingredient ${k + 1} of ${n}.`;
-const h = head.replace(/^.*?%\s*(?:or less\b\s*)?(?:of(?: the following)?\b)?/, '').replace(/\s+/g, ' ').replace(/^[ :\u2013-]+|[ :\u2013-]+$/g, '').toLowerCase();
+const h = head.replace(/^.*?%\s*(?:or less\b\s*)?(?:of(?: the following)?\b)?/i, '').replace(/\s+/g, ' ').replace(/^[ :\u2013-]+|[ :\u2013-]+$/g, '').toLowerCase();
 return `${name} ${is} inside ingredient ${k + 1} of ${n}${h.length > 2 && h.length < 38 ? `: ${h}` : ''}.`;
 }
 function autoScreen(o, r) {
