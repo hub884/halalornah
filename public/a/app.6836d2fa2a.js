@@ -227,7 +227,7 @@ return best;
 function find(query, limit = 20) {
 const words = ask(query), q = words.join(' ');
 if (!q) return [];
-const tight = q.replace(/ /g, ''), out = [];
+const tight = q.replace(/ /g, ''), side = [q, plain(query)].filter(x => x.includes(' ')).map(x => ` ${x}`), out = [];
 for (const it of items) {
 let s = 0;
 if (it.n === q || it.k.includes(q)) s = 200;
@@ -235,6 +235,7 @@ else if (it.n.startsWith(q)) s = 150;
 else if (it.k.some(k => k.startsWith(q))) s = 135;
 else if (it.b.startsWith(q)) s = 130;
 else if (tight.length > 2 && it.tight.some(t => t.startsWith(tight))) s = 120;
+else if (side.some(x => ` ${it.n}`.includes(x))) s = 110; // the words side by side, as in the name
 let sum = 0, all = true, fit = s > 0 ? 2 : 0; // 2: all that was typed is there, 1: only the start of a word, 0: with a typo
 const taken = words.filter(w => it.tokens.includes(w)), v = words.map((w, i) => wordScore(w, it, i === words.length - 1, taken));
 for (const x of v) { if (!x) all = false; sum += x; }
@@ -285,6 +286,11 @@ const w = ask(query), t = w.join('');
 const joined = s => s.split(' ').some((_, i, a) => a.some((_, j) => j >= i && same(a.slice(i, j + 1).join(''), t))); // koolaid, Kool-Aid
 return w.every(x => it.tokens.some(y => same(x, y))) || [it.n, `${it.b} ${it.n}`, ...it.k].some(joined);
 }
+function listed(query, done) {
+const found = find(query, 40), unsure = guess(query, found, done), match = (done && meant(query)) || null, w = ask(query), last = w[w.length - 1];
+const has = it => whole(it, query) || (!done && w.length > 1 && w.slice(0, -1).every(x => it.tokens.some(y => same(x, y))) && it.tokens.some(y => y.startsWith(last))); // soy sau
+return { found, unsure, match, ours: match ? [match] : unsure ? found.filter(has) : found };
+}
 function near(query, limit = 4) {
 const words = ask(query).filter(w => w.length > 2), out = [];
 const has = (it, w) => it.own.some(t => same(t, w));
@@ -297,7 +303,7 @@ if (s > 2.5) out.push([s, it]);
 }
 return out.sort((a, b) => b[0] - a[0] || a[1].n.length - b[1].n.length).slice(0, limit).map(x => x[1]);
 }
-return { items, signs: index.signs || [], find, meant, guess, whole, near, ask, byCode: code => items.find(it => it.codes.includes(code)), bySlug: slug => items.find(it => it.slug === slug) };
+return { items, signs: index.signs || [], find, meant, guess, listed, whole, near, ask, byCode: code => items.find(it => it.codes.includes(code)), bySlug: slug => items.find(it => it.slug === slug) };
 }
 const checks = d => {
 let sum = 0;
@@ -319,7 +325,7 @@ return checks(d) ? d.padStart(13, '0') : '';
 }
 return (d.length === 12 || d.length === 13) && checks(d) ? d.padStart(13, '0') : '';
 }
-const SITE = {"FINAL_ADDRESS": true, "email": "thehalalornah@vaultra.us", "PRO_YEAR_PRICE": "$29.99", "PRO_MONTH_PRICE": "$4.99", "PRO_YEAR_URL": "https://vaultra.us/cart/68555359944781:1", "PRO_MONTH_URL": "https://vaultra.us/cart/68555359977549:1", "PRO_CODES": [], "FREE_START": 3, "FREE_A_DAY": 1, "SUPPORT_EMAIL": "thehalalornah@vaultra.us", "RING": {"caps": {" ": 200, "!": 300, "\"": 454, "#": 598, "$": 555, "%": 973, "&": 760, "'": 252, "(": 363, ")": 363, "*": 407, "+": 641, ",": 306, "-": 333, ".": 306, "/": 300, "0": 593, "1": 594, "2": 594, "3": 594, "4": 595, "5": 593, "6": 594, "7": 594, "8": 594, "9": 593, ":": 335, ";": 335, "<": 641, "=": 641, ">": 641, "?": 613, "@": 1000, "A": 723, "B": 720, "C": 732, "D": 738, "E": 682, "F": 620, "G": 802, "H": 752, "I": 299, "J": 601, "K": 722, "L": 589, "M": 869, "N": 752, "O": 792, "P": 680, "Q": 792, "R": 729, "S": 678, "T": 639, "U": 745, "V": 692, "W": 963, "X": 704, "Y": 697, "Z": 651, "[": 349, "\\": 300, "]": 349, "^": 641, "_": 517, "`": 226, "a": 578, "b": 607, "c": 570, "d": 607, "e": 582, "f": 323, "g": 606, "h": 600, "i": 265, "j": 263, "k": 567, "l": 265, "m": 888, "n": 600, "o": 612, "p": 607, "q": 607, "r": 378, "s": 555, "t": 339, "u": 599, "v": 545, "w": 794, "x": 570, "y": 545, "z": 518, "{": 393, "|": 252, "}": 393, "~": 641}, "halal": [3001, 688, 5], "haram": [3472, 688, 5], "depends": [5777, 688, 9], "likely": [3472, 1250, 15]}, "GROUND": "#041612", "MEANS": {"halal": "We read the whole label and nothing haram is on it. A halal certificate also checks the kitchen and the machines. We don’t.", "haram": "The label names something haram, like pork. Or it has meat, animal fat or gelatin and names no halal source.", "likely": "One of the ingredients often comes from a haram source, and the label does not say where this one is from. So we are careful.", "depends": "Halal groups do not agree on one of the ingredients. Or it is a restaurant, and one place can differ from the next."}, "ICONS": {"bars": "<path d=\"M3 5v14M6.5 5v14M9.5 5v14M13 5v14M15.5 5v14M18.5 5v14M21 5v14\"/>", "check": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.75\"/><path d=\"m15.5 15.5 5.75 5.75\"/>", "share": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"5.6\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"18.4\" r=\"2.6\"/><path d=\"M8.4 10.7l6.8-3.8M8.4 13.3l6.8 3.8\"/>", "type": "<path d=\"M3 6h18v12H3Z\"/><path d=\"M6.5 10v4M10 10v4M13 10v4M16.5 10v4\"/>", "photo": "<path d=\"M3 7h4l2-3h6l2 3h4v13H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.75\"/>", "on": "<path d=\"M4 12h15M13 5.5l6.5 6.5-6.5 6.5\"/>"}};
+const SITE = {"FINAL_ADDRESS": true, "email": "thehalalornah@vaultra.us", "PRO_YEAR_PRICE": "$29.99", "PRO_MONTH_PRICE": "$4.99", "PRO_YEAR_URL": "https://vaultra.us/cart/68555359944781:1", "PRO_MONTH_URL": "https://vaultra.us/cart/68555359977549:1", "PRO_CODES": [], "PRO_RENEWS": false, "FREE_START": 3, "FREE_A_DAY": 1, "SUPPORT_EMAIL": "thehalalornah@vaultra.us", "RING": {"caps": {" ": 200, "!": 300, "\"": 454, "#": 598, "$": 555, "%": 973, "&": 760, "'": 252, "(": 363, ")": 363, "*": 407, "+": 641, ",": 306, "-": 333, ".": 306, "/": 300, "0": 593, "1": 594, "2": 594, "3": 594, "4": 595, "5": 593, "6": 594, "7": 594, "8": 594, "9": 593, ":": 335, ";": 335, "<": 641, "=": 641, ">": 641, "?": 613, "@": 1000, "A": 723, "B": 720, "C": 732, "D": 738, "E": 682, "F": 620, "G": 802, "H": 752, "I": 299, "J": 601, "K": 722, "L": 589, "M": 869, "N": 752, "O": 792, "P": 680, "Q": 792, "R": 729, "S": 678, "T": 639, "U": 745, "V": 692, "W": 963, "X": 704, "Y": 697, "Z": 651, "[": 349, "\\": 300, "]": 349, "^": 641, "_": 517, "`": 226, "a": 578, "b": 607, "c": 570, "d": 607, "e": 582, "f": 323, "g": 606, "h": 600, "i": 265, "j": 263, "k": 567, "l": 265, "m": 888, "n": 600, "o": 612, "p": 607, "q": 607, "r": 378, "s": 555, "t": 339, "u": 599, "v": 545, "w": 794, "x": 570, "y": 545, "z": 518, "{": 393, "|": 252, "}": 393, "~": 641}, "halal": [3001, 688, 5], "haram": [3472, 688, 5], "depends": [5777, 688, 9], "likely": [3472, 1250, 15]}, "GROUND": "#041612", "MEANS": {"halal": "We read the whole label and nothing haram is on it. A halal certificate also checks the kitchen and the machines. We don’t.", "haram": "The label names something haram, like pork. Or it has meat, animal fat or gelatin and names no halal source.", "likely": "One of the ingredients often comes from a haram source, and the label does not say where this one is from. So we are careful.", "depends": "Halal groups do not agree on one of the ingredients. Or it is a restaurant, and one place can differ from the next."}, "ICONS": {"bars": "<path d=\"M3 5v14M6.5 5v14M9.5 5v14M13 5v14M15.5 5v14M18.5 5v14M21 5v14\"/>", "check": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.75\"/><path d=\"m15.5 15.5 5.75 5.75\"/>", "share": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"5.6\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"18.4\" r=\"2.6\"/><path d=\"M8.4 10.7l6.8-3.8M8.4 13.3l6.8 3.8\"/>", "type": "<path d=\"M3 6h18v12H3Z\"/><path d=\"M6.5 10v4M10 10v4M13 10v4M16.5 10v4\"/>", "photo": "<path d=\"M3 7h4l2-3h6l2 3h4v13H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.75\"/>", "on": "<path d=\"M4 12h15M13 5.5l6.5 6.5-6.5 6.5\"/>"}};
 const SAY = { halal: 'HALAL', haram: 'HARAM', likely: 'MOST LIKELY HARAM', depends: 'IT DEPENDS' };
 const set = document.querySelector('script[data-root]').dataset;
 const ROOT = new URL(set.root, location.href).href;
@@ -772,13 +778,12 @@ clearTimeout(later);
 if (q.value.trim() !== text) return;
 }
 if (/^[\d\s-]{6,}$/.test(text) || (done && /^[\d\s-]+$/.test(text))) return number(text, typed);
-const w = finder.ask(text), found = finder.find(text, 40), unsure = finder.guess(text, found, done);
-const match = done && finder.meant(text), ours = match ? [match] : unsure ? [] : found;
+const w = finder.ask(text), { found, unsure, match, ours } = finder.listed(text, done);
 const me = now = { text, w, ours, word: text.length > 2 ? wordHit(text) : null, near: null };
 if (done && !match && !me.word && found.length) {
 me.prompt = found.length > 1 && !unsure && found.some(x => finder.whole(x, text))
 ? 'Which one are you holding?' : found.length === 1 ? 'Did you mean this one?' : 'Did you mean one of these?';
-if (!ours.length) me.near = found;
+if (unsure) me.near = found;
 }
 others = others.filter(x => starts(x, w)); // what still fits stays where it is
 me.wait = true; // the line under the list comes when the list is whole, so nothing jumps
@@ -792,6 +797,7 @@ return (got || []).filter(x => !x.slug && x.barcode && !finder.byCode(x.barcode)
 const got = text.length === 1 ? [] : await ask(w.join(' '), 24);
 if (now !== me) return; // somebody has typed on: this one is too late
 others = got; me.wait = false;
+if (others.length && found.close && !others.some(x => starts(x, w))) me.ours = found; // a slip (kikoman), and no pack is called that: ours still come first
 if (others.length) loadAuto().catch(() => {}); // the next tap may need it
 if (!ours.length && !others.length && !me.word) { // nothing has all that was typed: what comes nearest, and nothing green beside a guess
 const near = [...found, ...finder.near(text)], last = w[w.length - 1], less = [];
@@ -1109,6 +1115,34 @@ const keyOfText = t => 'list ' + short(t.toLowerCase().replace(/[^a-z0-9]+/g, ' 
 const utf = t => new TextEncoder().encode(t), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const sha = async t => hex(await crypto.subtle.digest('SHA-256', utf(t)));
 const slow = async t => hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: utf('halalornah'), iterations: 200000 }, await crypto.subtle.importKey('raw', utf(t), 'PBKDF2', false, ['deriveBits']), 256)).slice(0, 16);
+const keepPro = p => {
+store.set('pro', p);
+document.cookie = `pro=${p.until}~${p.used.join('.')}; path=${cookiePath}; max-age=34560000; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`;
+};
+const ROLL = 45; // this many days a phone keeps Pro without having looked again
+async function overCodes() {
+const r = await fetch(at('ended.json'), { cache: 'no-store' });
+if (!r.ok) throw new Error(r.status);
+const all = await r.json();
+if (all.v !== 1) throw new Error(all.v);
+return all.ended;
+}
+function rolled(p, over) {
+const ends = p.used.some(k => !over[k]) ? '' : p.used.map(k => over[k]).sort().pop() || '', d = new Date();
+d.setDate(d.getDate() + ROLL);
+return { ...p, until: ends || phoneDay(d), ends, asked: phoneDay() };
+}
+async function askAgain() {
+const due = () => { const p = proKept(); return SITE.PRO_RENEWS && p && p.used && p.used.length && p.asked !== phoneDay() ? p : null; };
+if (!due()) return false;
+let over;
+try { over = await overCodes(); } catch (e) { return false; }
+const p = due(); // a code may have come in meanwhile
+if (!p) return false;
+keepPro(rolled(p, over));
+window.chips();
+return true;
+}
 const showCode = c => (/^[YM][0-9A-F]{10}$/.test(c) ? `${c[0]}-${c.slice(1, 6)}-${c.slice(6)}` : c);
 async function useCode(typed) {
 const all0 = String(typed).toUpperCase().replace(/[^A-Z0-9]/g, ''), raw = (all0.match(/[YM][0-9A-FOIL]{10}$/) || all0.match(/[YM][0-9A-FOIL]{10}/) || [all0])[0], code = raw.replace(/O/g, '0').replace(/[IL]/g, '1');
@@ -1117,7 +1151,7 @@ let key, hand;
 try { key = await slow(code); hand = await sha(`halalornah:${raw}`); }
 catch (e) { return { wrong: 'This browser cannot check a code. Open the page in Safari or Chrome.' }; }
 const old = proKept(), used = (old && old.used) || [];
-if (used.includes(key)) return old.until >= phoneDay() ? { until: old.until } : { wrong: `This code ran until ${longDay(old.until)}.` };
+if (used.includes(key) && !SITE.PRO_RENEWS) return old.until >= phoneDay() ? { until: old.until } : { wrong: `This code ran until ${longDay(old.until)}.` };
 const own = (SITE.PRO_CODES || []).find(x => x.hash && x.hash.length > 15 && (hand.startsWith(x.hash) || key === x.hash)); // handed out by hand
 let days = own ? own.days : 0;
 if (!days) {
@@ -1132,15 +1166,24 @@ const plan = code.length === 11 && all.plans[code[0]];
 if (plan && plan.hashes.includes(key)) days = plan.days;
 }
 if (!days) return { wrong: 'We don\u2019t know this code. Compare it with your email once more, or write to us:', help: true };
+if (SITE.PRO_RENEWS) {
+let over = null;
+try { over = await overCodes(); } catch (e) { /* asked once more with the next opening */ }
+if (over && over[key] && over[key] < phoneDay()) return { wrong: `This code ran until ${longDay(over[key])}.` };
+const p = rolled({ used: [...used.filter(k => k !== key), key], code: showCode(code) }, over || {});
+if (!over) p.asked = '';
+keepPro(p);
+return { until: p.until, ends: p.ends };
+}
 const d = old && old.until > phoneDay() ? new Date(`${old.until}T12:00`) : new Date(); // a second code adds its days to what is left
 d.setDate(d.getDate() + days);
 const p = { until: phoneDay(d), used: [...used, key], code: showCode(code) };
-store.set('pro', p);
-document.cookie = `pro=${p.until}~${p.used.join('.')}; path=${cookiePath}; max-age=34560000; samesite=lax${location.protocol === 'https:' ? '; secure' : ''}`;
+keepPro(p);
 return { until: p.until };
 }
 const SHAPE = SITE.RING, TAU = Math.PI * 2;
-const NOT_FOOD = /^\s*(?:contains?\s*:|(?:may|might) (?:also )?contain|contains (?:milk|soy|wheat|eggs?|peanuts?|tree nuts?|almonds?|coconut)\b(?! ?fat| ?powder| ?solids| ?oil)|allergen|manufactured|made (?:in|on)|produced|processed (?:in|on)|packaged|packed|distributed|\*)/i;
+const NOT_FOOD = /^\s*(?:contains?\s*:|(?:may|might) (?:also )?contain|contains (?:milk|soy|wheat|eggs?|peanuts?|tree nuts?|almonds?|coconut)\b(?! ?fat| ?powder| ?solids| ?oil)|allergen|manufactured|made (?:in|on)|produced|processed (?:in|on)|packaged|packed|distributed)/i;
+const STAR = /^\s*\*+ ?(?:(?:(?:certified )?organic(?:ally)?(?: ingredients?| produced| grown)?|dried|dehydrated|non[- ]?gmo)\s*$|ingredients? (?:not|in)|one of|rainforest|fair ?trade|certified|adds?|trivial|dietary|refers|denotes|indicates|means|not |less than|contains|contributes|percent|daily|the |this |these |made |phenyl|sodium caseinate is)/i; // what a star means. After a comma any other word with one is an ingredient: *CANE SUGAR
 const OPEN = /(?:\bless(?: of)?|% of|\bfollowing(?: ingredients)?|\beach of)\s*:?\s*$/i; // "2% or less of (salt, sugar)": these brackets hold more ingredients
 function parts(text) { // where each ingredient begins and ends: commas outside of brackets
 const split = deep => {
@@ -1152,8 +1195,9 @@ if (c && '([{'.includes(c)) { nest.push(OPEN.test(text.slice(s, i)) ? 0 : 1); de
 else if (c && ')]}'.includes(c)) depth -= nest.pop() || 0;
 const stop = i === text.length || ('.;'.includes(c) && !(deep && depth) && !(text[i + 1] || '').trim());
 if (stop || ((deep || !depth) && ',;'.includes(c) && !(c === ',' && /\d/.test(text[i - 1] || '') && /\d/.test(text[i + 1] || '')))) {
-note = note || NOT_FOOD.test(text.slice(s, i));
-if (!note && /[A-Za-z]/.test(text.slice(s, i))) out.push([s, i]);
+const x = text.slice(s, i);
+note = note || NOT_FOOD.test(x) || (/^\s*\*/.test(x) && (text[s - 1] === '.' || STAR.test(x)));
+if (!note && /[A-Za-z]/.test(x)) out.push([s, i]);
 note = note && !stop; s = i + 1;
 }
 }
@@ -1223,6 +1267,7 @@ const a = GO[r.answer], where = parts(o.text), n = where.length, hits = [], at0 
 for (const d of r.deciders) {
 const k = where.findIndex(([s, e]) => s <= d.start && d.start < e);
 if (k > -1) { if (!hits.includes(k)) hits.push(k); if (!at0.has(d.word.toLowerCase())) at0.set(d.word.toLowerCase(), k); }
+else if (d === r.deciders[0]) break; // the word on the ring has no place in the count: no number of another word beside it
 }
 const m = main();
 m.className = `answer auto is-${a}${o.back ? '' : ' fresh'}`;
@@ -1478,6 +1523,7 @@ main().classList.toggle('offer', full && !p);
 $('.pass', box).disabled = full && !p;
 if (!p) return;
 $('#pro-until').textContent = longDay(p.until);
+if (SITE.PRO_RENEWS) { $('[data-rolling]', box).hidden = !!p.ends; $('[data-ending]', box).hidden = !p.ends; }
 const mine = (store.get('pro', null) || {}).code, line = $('.mycode', box); // for the other phones of the family and for the page on the home screen
 line.hidden = !mine;
 if (mine) {
@@ -1519,12 +1565,15 @@ $('.compare-link span', box).textContent = open ? 'Close comparison' : 'Compare 
 if (open) { display(); if (document.activeElement === b && b.matches(':focus-visible')) slider.focus({ preventScroll: true }); comparison.scrollIntoView({ block: 'nearest' }); }
 });
 paint(pro());
+askAgain().then(asked => { if (asked && !gone) paint(pro()); });
 const pick = () => {
 const v = $('input[name=plan]:checked', box).value, url = v === 'year' ? SITE.PRO_YEAR_URL : SITE.PRO_MONTH_URL;
 const term = $('.pass-term', box);
-term.textContent = v === 'year' ? '1 year' : '1 month';
+const each = SITE.PRO_RENEWS, price = v === 'year' ? SITE.PRO_YEAR_PRICE : SITE.PRO_MONTH_PRICE;
+term.textContent = each ? (v === 'year' ? 'Yearly' : 'Monthly') : v === 'year' ? '1 year' : '1 month';
+if (each) $('.once', box).textContent = `Renews every ${v} at ${price}. Cancel any time.`;
 box.classList.toggle('monthly', v === 'month');
-buy.innerHTML = url ? `<span>Get Pro for ${esc(v === 'year' ? SITE.PRO_YEAR_PRICE : SITE.PRO_MONTH_PRICE)}</span>${icon('on')}` : 'Opens soon';
+buy.innerHTML = url ? `<span>Get Pro for ${esc(price)}${each ? ` a ${v}` : ''}</span>${icon('on')}` : 'Opens soon';
 if (url) { buy.href = url; buy.removeAttribute('aria-disabled'); } else { buy.removeAttribute('href'); buy.setAttribute('aria-disabled', 'true'); }
 };
 $$('input[name=plan]', box).forEach(i => { i.onchange = pick; });
@@ -1555,7 +1604,7 @@ const m = main(); // the moment it was bought for: the ring closes in gold
 m.classList.add('won', 'fresh');
 const over = setTimeout(() => m.classList.remove('fresh'), 3200);
 onLeave(() => clearTimeout(over));
-paint({ until: r.until });
+paint(r);
 if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([25, 70, 45]);
 scrollTo(0, 0);
 $('.won-h', box).focus({ preventScroll: true });
@@ -1754,7 +1803,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localh
 navigator.serviceWorker.register(at('sw.js'), { scope: ROOT, updateViaCache: 'none' }).then(r => { worker = r; }).catch(() => {});
 navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.v && e.data.v !== set.v) freshen(); });
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) return renew(); opened = Date.now(); window.ended(); checkVersion(); }); // it may be a new day
+document.addEventListener('visibilitychange', () => { if (document.hidden) return renew(); opened = Date.now(); window.ended(); checkVersion(); askAgain(); }); // it may be a new day
 addEventListener('online', checkVersion);
 window.ready = 1;
 enter({ first: true });
@@ -1766,6 +1815,7 @@ const idle = window.requestIdleCallback || (f => setTimeout(f, 400));
 const later = () => idle(() => {
 take(set.bundle).then(b => { if (!pages) pages = b.pages; }).catch(() => {});
 setTimeout(checkVersion, 1500);
+askAgain();
 const c = navigator.connection || {};
 if (!c.saveData && !/2g/.test(c.effectiveType || '') && navigator.serviceWorker) navigator.serviceWorker.ready.then(async r => { const f = await index(); setTimeout(() => r.active && r.active.postMessage({ pics: [...f.items.map(x => x.pic).filter(Boolean), ...f.signs] }), 3000); }).catch(() => {});
 }, { timeout: 2500 });
