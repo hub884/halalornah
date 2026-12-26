@@ -498,6 +498,7 @@ if (a.target || a.hasAttribute('download')) return;
 const k = keyOf(a);
 if (k !== null && pages && pages[k] && !stale) {
 e.preventDefault();
+if (k === 'swaps/') fromPack = main().dataset.slug || '';
 carried = a.dataset.carry || ''; // never in the address: that would tell our host what somebody typed
 go(a.href, { find: a.hasAttribute('data-find'), numbers: 'numbers' in a.dataset, scan: a.matches('.dock [data-tab=scan]') || k === 'scan/', replace: a.href === location.href });
 }
@@ -749,6 +750,21 @@ try { history.pushState({ y: 0, in: 1, i: ++depth }, '', at('?find')); } catch (
 search(true);
 });
 let timer, later, others = [], now = null;
+const count = $('.numbers .count');
+if (count && !calm() && window.IntersectionObserver) { // our biggest number runs up once, as it comes into view
+const end = +count.dataset.count, io = new IntersectionObserver(([x]) => {
+if (!x.isIntersecting) return;
+io.disconnect();
+const from = performance.now(), step = t => {
+const part = Math.min(1, Math.max(0, (t - from) / 1300));
+count.textContent = Math.round(end * (1 - (1 - part) ** 4)).toLocaleString('en-US');
+if (part < 1 && count.isConnected) requestAnimationFrame(step);
+};
+requestAnimationFrame(step);
+});
+io.observe(count);
+onLeave(() => io.disconnect());
+}
 const links = () => $$('a.row, a.btn, .also a', hits);
 const starts = (x, w) => { const its = plain(`${x.brand} ${x.name}`).split(' '); return w.every(t => its.some(i => i.startsWith(t))); };
 const typeIt = text => `href="${ROOT}label/" data-carry="${esc(text.slice(0, 60))}"`;
@@ -1259,7 +1275,7 @@ function placeOf(text, word, k, n) { // "Gelatin is ingredient 3 of 12." The sam
 const [a, b] = parts(text)[k], [, head, rest] = text.slice(a, b).trim().match(/^([^([{]*)([\s\S]*)$/), is = /,| and |[^s\u2019']s$/i.test(word) ? 'are' : 'is';
 const name = word[0].toUpperCase() + (word === word.toUpperCase() || word === word.toLowerCase() ? word.slice(1).toLowerCase() : word.slice(1));
 if (head.toLowerCase().includes(word.toLowerCase()) || !rest) return `${name} ${is} ingredient ${k + 1} of ${n}.`;
-const h = head.replace(/^.*?%\s*(?:or less\b\s*)?(?:of(?: the following)?\b)?/i, '').replace(/\s+/g, ' ').replace(/^[ :\u2013-]+|[ :\u2013-]+$/g, '').toLowerCase();
+const h = head.replace(/^.*?%\s*(?:or less\b\s*)?(?:of(?: the following)?\b)?/i, '').replace(/\s+/g, ' ').replace(/^[ :\u2013-]+|[ :\u2013-]+$/g, '').replace(/^(?:and|or) /i, '').toLowerCase();
 return `${name} ${is} inside ingredient ${k + 1} of ${n}${h.length > 2 && h.length < 38 ? `: ${h}` : ''}.`;
 }
 function autoScreen(o, r) {
@@ -1617,51 +1633,6 @@ addEventListener('hashchange', () => { // the button in the email, tapped while 
 if (!codeInAddress()) return;
 if (main().dataset.kind === 'pro') proPage(); else go(at('pro/') + location.hash, { replace: true });
 });
-function stand(x) { // one pack on the shelf
-const it = finder && finder.bySlug(x.s), held = finder && !it, loose = !held && x.c && (!it || it.loose.includes(x.c)); // loose: saved from a pack nobody has compared yet
-const a = held || loose ? '' : it ? it.answer : x.a, pic = it && it.pic ? it.pic.replace(/\.s\.webp$/, '.m.webp') : '', name = it ? it.name : x.n;
-const note = held ? 'We are reading this label again.' : a && it && x.a && a !== x.a ? 'Answer updated. Tap to check again.' : '';
-return `<li class="stand"><a href="${ROOT}is/${x.s}/${loose ? `?n=${x.c}` : ''}"><span class="glass">${pic ? `<img${/\.webp$/.test(pic) ? '' : ' class="flat"'} src="${ROOT}${pic}" alt="" width="114" height="103" decoding="async">` : `<span class="letter" aria-hidden="true">${esc(name.replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase())}</span>`}</span>${loose ? '<span class="tag pack">Check this pack</span>' : ''}<b>${nm(name)}</b>${note ? `<i>${note}</i>` : ''}</a><button class="off" type="button" data-off="${esc(x.s)}" aria-label="Remove ${esc(x.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`;
-}
-async function savedList() {
-const box = $('#saved-list'), empty = box.innerHTML, lead = $('#saved-lead');
-let gone = false;
-onLeave(() => { gone = true; });
-const honest = () => savedSay().then(t => { if (saved.length) lead.textContent = t; });
-if (navigator.serviceWorker) navigator.serviceWorker.ready.then(honest);
-const paint = () => {
-if (gone) return;
-if (!saved.length) lead.textContent = 'Your snack shelf, ready for the next trip.'; else honest();
-if (!saved.length) { box.innerHTML = empty; return; }
-box.innerHTML = `<ul class="shelves">${saved.map(stand).join('')}</ul><div class="btns after"><button class="btn wide" type="button" data-send-list>Share the list</button></div>`;
-$('[data-send-list]', box).onclick = () => share({ title: 'My list from Halal or Nah', text: listText() }, $('.after', box));
-};
-box.addEventListener('click', e => {
-const b = e.target.closest('[data-off]');
-if (!b) return;
-const old = saved.slice(), i = saved.findIndex(x => x.s === b.dataset.off), name = saved[i].n;
-saved.splice(i, 1); keepSaved(); paint();
-const next = $$('[data-off]', box)[Math.min(i, saved.length - 1)] || $('h1');
-next.focus();
-const note = said(`Removed ${name}.`, 'Undo', () => { saved = old; keepSaved(); paint(); const again = $(`[data-off="${CSS.escape(old[i].s)}"]`, box); if (again) again.focus(); });
-const ul = $('.shelves', box), li = document.createElement('li'); // it stands where the row was
-if (!saved.length) return box.prepend(note);
-li.className = 'gone'; li.append(note); ul.insertBefore(li, ul.children[i] || null);
-});
-paint();
-try { await index(); await mergeSaved(); } catch (e) { /* what is on the phone is enough */ }
-paint();
-}
-function listText() {
-const links = saved.map(x => {
-const it = finder && finder.bySlug(x.s);
-if (finder && !it) return '';
-const loose = x.c && (!it || it.loose.includes(x.c));
-const path = `is/${x.s}/${loose ? `?n=${x.c}` : ''}`;
-return `${loose ? 'Not compared yet, check the pack\n' : ''}${it ? it.name : x.n}\n${at(path)}`;
-});
-return ['My snacks from Halal or Nah', ...links.filter(Boolean), 'Open a snack to see what its US label says.'].join('\n\n');
-}
 function words() {
 const id = new URLSearchParams(location.search).get('word');
 const el = id && (document.getElementById(`w-${id}`) || $$('details[data-key]').find(d => d.dataset.key.split(' ').includes(id)));
@@ -1701,24 +1672,28 @@ const text = $('#msg').value.trim();
 if (a.dataset.send === 'email') { a.href = `mailto:${SITE.email}?subject=${encodeURIComponent('Please check this one')}&body=${encodeURIComponent(text)}`; return; }
 copy(text).then(ok => { if (ok) a.after(said('Your message is copied. Paste it there.')); });
 }
-function swaps() {
-const select = $('#craving');
-const update = () => {
-const previous = select.value;
-select.length = 1;
-for (const a of $$('.jump a')) select.add(new Option(a.textContent, a.hash.slice(1)));
-select.value = document.getElementById(previous) ? previous : '';
-};
-update();
-select.onchange = () => {
-for (const section of $$('.swaps section[id]')) section.hidden = !!select.value && select.value !== section.id;
-};
-select.options[0].textContent = 'All categories';
-const observer = new MutationObserver(() => { update(); select.onchange(); });
-observer.observe($('.jump'), { childList: true });
-onLeave(() => observer.disconnect());
+let fromPack = '', loadingBook;
+function book() {
+if (pages) return Promise.resolve(pages);
+if (!loadingBook) loadingBook = take(set.bundle).then(b => pages || b.pages).finally(() => { loadingBook = null; });
+return loadingBook;
 }
-const SCREENS = { home, answer, code, label, swaps, saved: savedList, words, ask, pro: proPage };
+async function pantry(o) {
+const host = main(), from = fromPack;
+fromPack = '';
+let show;
+try { ({show} = await import(at('a/pantry.01abc5f958.js'))); }
+catch {
+if (host.isConnected) { host.classList.add('all'); watchPictures(); }
+return;
+}
+if (!host.isConnected) return;
+show({host, $, $$, esc, nm, icon, share, said, onLeave, at, index, store, calm, note,
+get saved() { return saved; }, get finder() { return finder; },
+write(items) { saved = items; keepSaved(); }, mergeSaved, savedSay, book, loadPicture, from,
+back: o.back || o.first});
+}
+const SCREENS = { home, answer, code, label, swaps: pantry, saved: pantry, words, ask, pro: proPage };
 function pinLinks(root, address) {
 for (const e of $$('img, a[href^="."]', root)) {
 const attr = e.tagName === 'A' ? 'href' : e.hasAttribute('src') ? 'src' : 'data-src';
@@ -1761,7 +1736,7 @@ const t = document.createElement('template');
 t.innerHTML = `<main${p.a}>${p.m}</main>`;
 window.ended(t.content);
 const n = t.content.firstChild, looks = x => [x.dataset.answer, ...$$('.pick, .why, .packs, .packs-note, .variant, .forpack, .order, .truth, .label, .row, .swap', x).map(y => y.textContent)].join('|');
-if (looks(n) !== looks(m)) {
+if (kind === 'saved' || looks(n) !== looks(m)) {
 const was = m.dataset.answer;
 draw(p, { keep: true });
 if (was && was !== n.dataset.answer) $('.body', main()).prepend(said(p.k === 'answer' ? 'We just updated this answer.' : 'We took this answer down to check it again.'));
@@ -1813,7 +1788,20 @@ if (cookieIds().length > saved.length) mergeSaved().then(n => { if (n) paintSave
 if (main().dataset.kind === 'home') index().catch(() => {});
 const idle = window.requestIdleCallback || (f => setTimeout(f, 400));
 const later = () => idle(() => {
-take(set.bundle).then(b => { if (!pages) pages = b.pages; }).catch(() => {});
+(async () => {
+const compact = $('style[data-compact]');
+if (compact) {
+if (!navigator.serviceWorker) return;
+await navigator.serviceWorker.ready;
+const shell = await (await caches.open('halal-or-nah ' + set.v)).match(at('shell.html'));
+if (!shell) return;
+const html = new DOMParser().parseFromString(await shell.text(), 'text/html');
+compact.textContent = $('style', html).textContent.replaceAll('__ROOT__', ROOT);
+$('body > .shapes').replaceWith($('.shapes', html));
+compact.removeAttribute('data-compact');
+}
+if (!pages) { const b = await book(); if (!pages) pages = b; }
+})().catch(() => {});
 setTimeout(checkVersion, 1500);
 askAgain();
 const c = navigator.connection || {};
