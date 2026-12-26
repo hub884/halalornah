@@ -1,4 +1,4 @@
-const V = '7e5e75e8c2', CORE = ["shell.html", "a/app.5801c273ee.js", "a/auto.46dc732fb5.js", "a/names.98b3e95652.js", "a/archivo.5c0e9a7fad.woff2", "a/index.ad074d9a24.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.2a16f183cb.json", "a/says.4dd017a680.json", "a/takis-fuego.a0e5d52d.a2d8ce978a.webp", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.2a16f183cb.json";
+const V = '3a3fb05e5b', CORE = ["shell.html", "a/app.6836d2fa2a.js", "a/auto.f125e41dca.js", "a/names.84cfefd3c7.js", "a/archivo.5c0e9a7fad.woff2", "a/index.ad074d9a24.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.ae389bda01.json", "a/says.4dd017a680.json", "a/takis-fuego.a0e5d52d.a2d8ce978a.webp", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.ae389bda01.json";
 const MINE = 'halal-or-nah ', HERE = MINE + V, PICS = 'halal-or-nah pictures', BASE = new URL('./', self.location).href;
 const at = p => new URL(p, BASE).href;
 let shell = null, pages = null;
@@ -59,7 +59,7 @@ self.addEventListener('fetch', e => {
 const r = e.request, url = new URL(r.url);
 if (r.method !== 'GET' || !r.url.startsWith(BASE)) return;
 const path = r.url.slice(BASE.length).split('?')[0];
-if (path === 'version.json' || path === 'sw.js' || path === 'codes.json' || path.startsWith('share/') || path.startsWith('api/')) return; // api/: our server, never from the phone
+if (path === 'version.json' || path === 'sw.js' || path === 'codes.json' || path === 'ended.json' || path.startsWith('share/') || path.startsWith('api/')) return; // api/: our server, never from the phone
 if (r.mode === 'navigate') {
 if (e.resultingClientId) ours.add(e.resultingClientId);
 e.respondWith((async () => {

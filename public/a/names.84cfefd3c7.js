@@ -1,6 +1,6 @@
 export const makeSuggest = plain => {
 const suggest = (() => {
-const OWN = {"v": "268b25"}; // null, or { v }: which edition
+const OWN = {"v": "4d234a"}; // null, or { v }: which edition
 const START = 32, MARK = 26, NAME = 16; // a word at the start of the brand, of a well-known name inside, of the name. The same in tools/names_build.py
 const TIME = 6000, SIGNS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 const SMALL = new Set('and with in of the a an to for from by or on at n is made flavor flavors flavored flavour s oz'.split(' '));

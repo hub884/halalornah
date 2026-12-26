@@ -136,66 +136,68 @@ wildberry wildflower wintergreen wok wonton woodsmoke worcestershire worchesters
 yellowfin yerba yest yoghurt yogurt yolk yolks yuca yucca yukon yumberry yummi yuzu za'atar zante zein zero zest zinc ziti zucchini
 `), SAID = set(`
 a about above absorbed acidity acidulant activated active actual add added adding addition additional additionally additive additives adds adjust african after aged agent agents aid aids air
-alaska alaskan alkali alkalized all allergen allergens allergies allergy alliance allow also alternative aluminum amazing american amount amounts an and anhydrous animals anti antibiotic
-antibiotics anticaking antimicrobial antioxidant antioxidants any apparent approved approx approximately arctic are aroma aromatic art artesian artificial artificially artisan as asadero
-asiago asian aspergillus assam assorted at atlantic attached australian back backs bacterial bag baked baker's bakers balance ball balls bark barrel barrels bartlett base based bass batch
-bavarian be beads beat beefsteak been before belgian beluga best between beverage beverages beyond big billion binder bing biodynamic bioengineered bison bite bites bits bitter bittersweet
-black blackened bleached blend blended blends blood body boiled bold bone boneless bones boston both bottle bottled bottom bottoms bouillon bovine braised brand brazilian breakfast breast
-breasts brew brewed brewer brewers brewing brie bright brilliant brine broad broiled broken bromated brothers brown bst bud buds buffered bulk bulking burger burgers burnt businesses by
-caking calf california calories can canada canadian canary cancha canned carbonation card care carefully caret carolina carrier case casing casings cask caught cell cells center centers
-certified ceylon cfu chain char charbroiled chemical chewing chewy chill chilled china chinese choice chopped chulpe chunk chunks chunky clam clams clarified clasico class classic clean
-cleaned clear clouding cloudy club cluster clusters cncm coarse coarsely coated coating coatings cold colombian colorant colorants colored coloured colusari com comb combination comes
-communities complete complex compliance components compound compressed concentrate concentrated concentrates conditioner conditioners conditions cone cones confectionery consist consisting
-contain contained container containing contains content contents control controlled controls cook cooked cooking cool core cottage country covered cow cow's cows crab crabmeat crabs cracked
-crafted creamy crete crimson crisp crisped crispy crop crops crumble crumbled crunch crunchy crush crushed crustacean crustaceans crystal crystalline crystallized crystals cubed cubes
-cultivated cup cups curd curds cure cured curing curls current custom cut cutting daily danish darjeeling dark day days deactivated deboned decorated decorating decoration decorations
-decorative deep defatted degermed degerminated deglet dehydrated delicious deluxe deodorized derivative derivatives derived desiccated designer dessert dessicated developing dice diced dices
-diet dietary difference different digest digestion digestive diluted dip dipped dipping discoloration dispense distillate distilled dl does domestic dop double down drained dried drink
-drinks drizzle drizzled drop drops dry due during dust dusted dusting dusty dutch each eat ecuadorian edible effect either electrolytes elements elk emulsified emulsifier emulsifiers
-emulsifying encapsulated encased ends energy engineered engineering english enhance enhanced enhancer enhancers enriched enriching enrichment enrobed ensure epg epic equipment equivalent
-essential ethical european everything except excess excessive expeller extend extra extracted extraction extruded eye eyed eyes facility fair fairer fairtrade family fancy farm farmed
-farmers farms fashioned favor fcc fda fed fermentation fermented feta field file filets filled filler fillet fillets filling filtered fine finely finest finished finishing fire firming
-firmness five flake flaked flame flamebroiled flat flavored flavorful flavoured flesh florida flow flushed foam foaming follow following food foods for forest form formation formula
-formulation fortified found four fraction fractionated fragment fragments france free freeze french fresh freshly freshness freshwater fried friendly fries frisse from frozen fry frying full
-fully fungal future garden garnish gel gelling gem gems general genetic genetically giant glace glaze glazing global gmo goat gold golden good goose gouda gourmet grade gram grand granular
-granulated grass grated grating gravenstein great greater greek green grey grill grilled grind ground grown guo halal half halved halves hamburger hamburgers han hand handmade hard hardwood
-harmless harvest harvested has havarti have hawaiian heal hearts heat heavy heirloom help hen hens high highly himalayan holiday holy homemade homestyle homogenized hormone hormones hot
-house hull hulled hulls human humane humectant hungarian hydrated hydration hydrogenated hydrolysed hydrolyzed ice idaho identical identity if igp imitation impart imparts imported improve
-improved improver improvers improves in inactivated inactive include included includes including india indian indicates individually indonesian inert info information infused ingredient
-ingredients inhibit inhibitor inhibitors injected inner inside insignificant inspired instant instantized interesterified intersterified into invert ionized irish irradiated is isolate
-isolated isolates israeli it italian italy its itself japanese jasmati java jerky jersey jumbo jupiter just keep kentucky kettle key kid king kit kitniyot knot kombucha korean kosher label
-lady lamp land large laxative layer layered lean least leavened leaves leaving less lessof level life light lightly like line lines link links lion lipases liquid liquor list lite little
-live liver livers living lobster local loins long loss louisiana love low lower lowfat luo madagascar made maine maintain maintains make makes mammoth manufacture manufactured manufacturer
-manufacturing marble marinade marinated marked marks mascarpone mashed mass material matpe matter max may means mechanically mediterranean medium meet melt mexican mexico michigan microbial
-microcrystalline microencapsulated microgreens micronutrients mild mill milled million min mini miniatures minimally minimum minnesota minor mississippi mix mixed mixes mixture modified
-moist moisture mollusk mollusks mono months more most mountain msc mtcc multigrain mussel mussels must native natural naturally nature nbsp neat needed negligible net neufchatel neutral
-never new nine nitrogen no non nonfat nongenetically nonhydrogenated nonnutritive nonpareil nonpareils north northern northwest norwegian not ntss nuggets number nutrient nutrients nutrition
-nutritive occasional occur occuring occurring occurs ocean octopus of off old on one only opportunities or oregon organic organically oriental origin original orless oryza osmosis other our
-out outer outside oven over overlay own oxidant oxidation oxidized oyster oysters pacific pack package packaged packaging packed packet packets pad pan paper parboiled parfried park part
-partially partly parts passover pastel pasteurised pasteurized pasture patch patent patties patty pearl pearled pearlescent pecorino peeled pen per percent permitted peru peruvian petite pgi
-pheasant phenylketonurics philippines picked pickling piece pieces pig pigment pigments pigs pink pinwheels pitted plain plant plants plasma please plus pocket polish polished polishing
-popped popping porcine portion pouch poultry pound powdered power ppm prawn prawns pre prebrowned precooked predust predusted prefried pregelatinized premium premix preparation prepared
-present preserve preserved preserves preserving press pressed prevent previously process processed processes processing produce produced producers product products project promote propellant
-proportion proportions proprietary protease proteases protect protectant protected protecting protective provide provides puff puffed punch pure purified purpose purpurea quail quality
-quartered quarters queen quick rabbit rainbow rainforest raised raising range raw rbgh rbst ready real recipe reconstitute reconstituted reduce reduced reducing reduction refined refiners
-refinery refresher refrigerated regenerative regular regulate regulates regulator regulators rehydrated release released removed rendered rennets replacer resinous resistant responsibly
-restored retain retainer retaining retains retard retention reverse rib ribbon ribs rich ring rings ripe ripened ripple rippled roast roasted rock roll rolled rolls romano rosebuds
-rotisserie round rspo rub rubbed runny salted same sauted sauteed say scallop scallops scented seafood seal seared season seasonal seasoned secret sections sediment see seedless segments
-select selected self semi semisweet separated separation sequestrant serve serves serving set seven shade shake shaped shapes shared sharp shaved shavings sheep shelf shell shelled shellfish
-shells shoepeg short shown shred shredded shreds shrimp shrimps siberian sicilian sifted significant significantly silk silky silver simple single skim skimmed skin skinless skins slat slice
-sliced slices slider slightly slivered slow small smiles smoke smoked smokehouse smokey smoky smooth snack snacks snap snaps soaked soft solar solid solids soluble solution some sour source
-sources south southern southwest spain spanish sparkling special specks spicy spirit spirits split spoilage sponge spotted spp spray sprayed spread spreadable spring sprinkle sprouted square
-squeezed squid ssp stabilised stability stabilize stabilized stabilizing stable standard standardized standards star stars starter statement steak steaks steam steamed steeped stem stems
-sterilized stick sticking stomach stone stoneground strained strength strip strips structured stuffed stuffing style sub subsp substitute such sufficient sulfured sulphured summer sun sunset
-super superfine supplement supplements support supreme surface sustainable sustainably sustained sustains sweet sweetened swimming swine swirl swiss synthesized synthetic system table tack
-tahitian tangy tart tartness taste tasting tasty temperature tended tender tenderizer tenderloin tennessee tested texas texture texturized texturizer thai thailand than that the their them
-then these thick thicken thickened thickener thickeners thickening thickness thigh thighs thin this those three through tilde time tiny to toasted top topical topped topper toppers tops
-total trace traces tracks trade traded trading traditional trans treated treatment tree trim trimmed triple trivial tropical true trumpet tube tubes turkish turtle tuscan twist twists two
-type types ultra ultrafiltered unbleached unbromated uncooked uncured under unenriched unfiltered uniform unmodified unpasteurized unpeeled unprocessed unrefined unroasted unsalted
-unsulfured unsulphured unsweetened untreated up usda use used uses using usp vacuum valley value variable variety various vary varying vegan vegetarian venison verified vermont viable
-vietnam vietnamese vine vines virgin virginia visit vit vital volume wall warm wash washed washington way we weed wehani weight well west wet when which while whip whipped whipping white
-whiteness whites whole wholegrain wide wild will wing wings winter wisconsin with within without wonf wood woodear wrap wrapped wrapper www x yard year york you young your zabiha zabihah
-zealand zesty
+alaska alaskan alkali alkalized all allergen allergens allergies allergy alliance allow also alternative aluminum amaretto amazing american amount amounts an and anhydrous animals anti
+antibiotic antibiotics anticaking antimicrobial antioxidant antioxidants any apparent approved approx approximately arctic are aroma aromatic art artesian artificial artificially artisan as
+asadero asiago asian aspergillus assam assorted at atlantic attached australian back backs baconless bacterial bag baileys baked baker's bakers balance ball balls bark barrel barrels
+bartlett base based bass batch bavarian be beads beat beefless beefsteak beefy been before belgian bellies belly beluga best between beverage beverages beyond big billion binder bing
+biodynamic bioengineered bison bite bites bits bitter bitters bittersweet black blackened bleached blend blended blends blood body boiled bold bone boneless bones boston both bottle bottled
+bottom bottoms bouillon bovine braised brand brazilian breakfast breast breasts brew brewed brewer brewers brewing brie bright brilliant brine broad broiled broken bromated brothers brown
+bst bud buds buffered bulk bulking burger burgers burgundy burnt businesses by cabernet caking calf california calories can canada canadian canary cancha canned carbonation card care
+carefully caret carolina carrier case casing casings cask caught cell cells center centers certified ceylon cfu chablis chain char charbroiled cheerwine cheesecake cheesecakes chemical
+chewing chewy chickenless chill chilled china chinese chocolateliquor choice chop chopped chops chulpe chunk chunks chunky clam clams clarified clasico class classic clean cleaned clear
+clouding cloudy club cluster clusters cncm coarse coarsely coated coating coatings cold colombian colorant colorants colored coloured colusari com comb combination comes communities complete
+complex compliance components compound compressed concentrate concentrated concentrates conditioner conditioners conditions cone cones confectionery consist consisting contain contained
+container containing contains content contents control controlled controls cook cooked cooking cool core cottage country covered cow cow's cows crab crabmeat crabs cracked crafted crawfish
+crayfish creamy crete cricket crickets crimson crisp crisped crispy crop crops crumble crumbled crunch crunchy crush crushed crustacean crustaceans crystal crystalline crystallized crystals
+cubed cubes cultivated cup cups curd curds cure cured curing curls current custom cut cutting cuttlefish daily danish darjeeling dark day days deactivated deboned decorated decorating
+decoration decorations decorative deep defatted degermed degerminated deglet dehydrated delicious deluxe deodorized derivative derivatives derived desiccated designer dessert dessicated
+developing dice diced dices diet dietary difference different digest digestion digestive diluted dip dipped dipping discoloration dispense distillate distilled dl does domestic dop double
+down drained dried drink drinks drizzle drizzled drop drops dry due during dust dusted dusting dusty dutch each eat ecuadorian edible effect either electrolytes elements elk emulsified
+emulsifier emulsifiers emulsifying encapsulated encased ends energy engineered engineering english enhance enhanced enhancer enhancers enriched enriching enrichment enrobed ensure epg epic
+equipment equivalent essential ethical european everything except excess excessive expeller extend extra extracted extraction extruded eye eyed eyes facility fair fairer fairtrade family
+fancy farm farmed farmers farms fashioned favor fcc fda fed fermentation fermented feta field file filets filled filler fillet fillets filling filtered fine finely finest finished finishing
+fire firming firmness five flake flaked flame flamebroiled flat flavored flavorful flavoured flesh florida flow flushed foam foaming follow following food foods for forest form formation
+formula formulation fortified found four fraction fractionated fragment fragments france free freeze french fresh freshly freshness freshwater fried friendly fries frisse frog from frozen
+fry frying full fully fungal future garden garnish gel gelling gem gems general genetic genetically giant glace glaze glazing global gmo goat goatfish gold golden good goose gouda gourmet
+grade gram grand granular granulated grass grated grating gravenstein great greater greek green grey grigio grill grilled grind ground grown gummie gummies gummy guo halal half halved halves
+hamburger hamburgers hamless han hand handmade hard hardwood harmless harvest harvested has havarti have hawaiian heal hearts heat heavy heirloom help hen hens high highly himalayan hocks
+holiday holy homemade homestyle homogenized hormone hormones hot house hull hulled hulls human humane humectant hungarian hydrated hydration hydrogenated hydrolysed hydrolyzed ice idaho
+identical identity if igp imitation impart imparts imported improve improved improver improvers improves in inactivated inactive include included includes including india indian indicates
+individually indonesian inert info information infused ingredient ingredients inhibit inhibitor inhibitors injected inner inside insignificant inspired instant instantized interesterified
+intersterified into invert ionized irish irradiated is isolate isolated isolates israeli it italian italy its itself japanese jasmati java jerky jersey jumbo jupiter just kahlua keep
+kentucky kettle key kid king kit kitniyot knot kombucha korean kosher label lac lactoserum lady lambsquarter lambsquarters lamp land large laxative layer layered lean least leavened leaves
+leaving legs less lessof level life light lightly like line lines link links lion lipases liquid liquor list lite little live liver livers living lobster lobsters local loin loins long loss
+louisiana love low lower lowfat luo madagascar made maine maintain maintains make makes mammoth manufacture manufactured manufacturer manufacturing marble marinade marinated marked marks
+marrow marsala mascarpone mashed mass material matpe matter max may means meatless meaty mechanically mediterranean medium meet melt merlot mexican mexico michigan microbial microcrystalline
+microencapsulated microgreens micronutrients mild mill milled million min mini miniatures minimally minimum minnesota minor mississippi mix mixed mixes mixture modified moist moisture
+mollusk mollusks mono months more most mountain msc mtcc multigrain mussel mussels must native natural naturally nature nbsp neat needed negligible net neufchatel neutral never new nine
+nitrogen no noir non nonfat nongenetically nonhydrogenated nonnutritive nonpareil nonpareils north northern northwest norwegian not ntss nuggets number nutrient nutrients nutrition nutritive
+occasional occur occuring occurring occurs ocean octopus of off old on one only opportunities or oregon organic organically oriental origin original orless oryza osmosis other our out outer
+outside oven over overlay own oxidant oxidation oxidized oyster oysters pacific pack package packaged packaging packed packet packets pad pan paper parboiled parfried park part partially
+partly parts passover pastel pasteurised pasteurized pasture patch patent patties patty pearl pearled pearlescent pecorino peeled pen per percent permitted peru peruvian petite pgi pheasant
+phenylketonurics philippines picked pickling piece pieces pig pigment pigments pigs pink pinot pinwheels pitted plain plant plants plasma please plus pocket polish polished polishing popped
+popping porcine porkless port portion pouch poultry pound powdered power ppm prawn prawns pre prebrowned precooked predust predusted prefried pregelatinized premium premix preparation
+prepared present preserve preserved preserves preserving press pressed prevent previously process processed processes processing produce produced producers product products project promote
+propellant proportion proportions proprietary protease proteases protect protectant protected protecting protective provide provides puff puffed punch pure purified purpose purpurea quail
+quality quartered quarters queen quick rabbit rainbow rainforest raised raising range raw rbgh rbst ready real recipe reconstitute reconstituted reduce reduced reducing reduction refined
+refiners refinery refresher refrigerated regenerative regular regulate regulates regulator regulators rehydrated release released removed rendered rennets replacer resinous resins resistant
+responsibly restored retain retainer retaining retains retard retention reverse rib ribbon ribs rich rinds ring rings ripe ripened ripple rippled roast roasted rock roll rolled rolls romano
+rosebuds rotisserie round rspo rub rubbed runny salted same sauted sauteed sauvignon say scallop scallops scented seafood seal seared season seasonal seasoned secret sections sediment see
+seedless segments select selected self semi semisweet separated separation sequestrant serve serves serving set seven shade shake shaped shapes shared sharp shaved shavings sheep shelf shell
+shelled shellfish shells shoepeg short shoulder shoulders shown shoyu shred shredded shreds shrimp shrimps siberian sicilian sifted significant significantly silk silky silver simple single
+skim skimmed skin skinless skins slat slice sliced slices slider slightly slivered slow small smiles smoke smoked smokehouse smokey smoky smooth snack snacks snap snaps soaked soft solar
+solid solids soluble solution some sour source sources south southern southwest spain spanish sparkling special specks spicy spirit spiritless spirits split spoilage sponge spotted spp spray
+sprayed spread spreadable spring sprinkle sprouted square squeezed squid ssp stabilised stability stabilize stabilized stabilizing stable standard standardized standards star stars starter
+statement steak steakhouse steakless steaks steam steamed steeped stem stems sterilized stick sticking stomach stone stoneground strained strength strip strips structured stuffed stuffing
+style sub subsp substitute such sufficient sulfured sulphured summer sun sunset super superfine supplement supplements support supreme surface sustainable sustainably sustained sustains
+sweet sweetened swimming swine swirl swiss synthesized synthetic system table tack tahitian tamari tangy tart tartness taste tasting tasty temperature tended tender tenderizer tenderloin
+tenders tennessee tested texas texture texturized texturizer thai thailand than that the their them then these thick thicken thickened thickener thickeners thickening thickness thigh thighs
+thin this those three through tilde time tiny to toasted top topical topped topper toppers tops total trace traces tracks trade traded trading traditional trans treated treatment tree trim
+trimmed triple trivial tropical true trumpet tube tubes turkeyless turkish turtle tuscan twist twists two type types ultra ultrafiltered unbleached unbromated uncooked uncured under
+unenriched unfiltered uniform unmodified unpasteurized unpeeled unprocessed unrefined unroasted unsalted unsulfured unsulphured unsweetened untreated up usda use used uses using usp vacuum
+valley value variable variety various vary varying vegan vegetarian venison verified vermont viable vietnam vietnamese vine vines virgin virginia visit vit vital volume wall warm wash washed
+washington way we weed wehani weight well west wet when which while whip whipped whipping white whiteness whites whole wholegrain wide wild will winesap winesaps wing wings winter wisconsin
+with within without wonf wood woodear wrap wrapped wrapper www x yard year york you young your zabiha zabihah zealand zesty
 `), ABROAD = set(`
 aceite acido acidos acqua acucar agua ail algodon almidon amido amidon arome aromen aromes artificiel artificiels au aus aux avec azeite azucar backpulver bakpoeder beurre bevat bevatten
 bicarbonato blanco ble bloem boter burro cacahuate cacahuates cacahuetes calcio canela cebola cebolla citrico citrique citronensaure cloruro colorante colorantes colza concentrado
@@ -212,7 +214,7 @@ uova vatten vegetais vegetale vegetales vegetali vehnajauho verdickungsmittel ve
 zumo zwiebel zwiebeln
 `);
 const STRICT = {};
-for (const w of set('gelatin gelatine gelatins collagen pork bacon ham hams lard tallow suet beef chicken turkey meat meats broth stock sausage sausages pepperoni salami prosciutto mutton lamb veal duck animal alcohol ethanol wine wines beer rum bourbon brandy liqueur whiskey vodka tequila sherry cognac')) STRICT[w] = H;
+for (const w of set('gelatin gelatine gelatins collagen pork bacon ham hams lard tallow suet beef chicken turkey meat meats broth stock sausage sausages pepperoni salami prosciutto mutton lamb veal duck animal alcohol ethanol wine wines beer rum bourbon brandy liqueur whiskey whisky vodka tequila sherry cognac')) STRICT[w] = H;
 for (const w of set('rennet pepsin lipase enzyme enzymes cheese cheeses cheddar parmesan mozzarella provolone')) STRICT[w] = M;
 for (const w of set('carmine cochineal shellac')) STRICT[w] = D;
 const HIDDEN = /[\u00ad\u200b-\u200f\u2060\ufeff_]/;
@@ -227,7 +229,7 @@ if (HIDDEN.test(c)) continue;
 if (c === '&' && /^&amp;/i.test(text.slice(i, i + 5))) { put('&', i); i += 4; continue; }
 if (PLAIN[c]) put(PLAIN[c], i);
 else if (c === '\n' || c === '\r') put('\n', i);
-else if (/\s/.test(c)) put(' ', i);
+else if (/\s/.test(c)) { if (t[t.length - 1] !== ' ') put(' ', i); }
 else if (n > 0xff00 && n < 0xff5f) put(String.fromCharCode(n - 0xfee0), i);
 else if (n >= 0xc0 && n < 0x250) put(c.normalize('NFD')[0], i);
 else put(c, i);
@@ -276,6 +278,14 @@ const x = shape(w);
 for (const [k, y] of SHAPES) if (x === y || (k.length > 3 && apart(x, y, k.length > 7 ? 2 : 1) <= (k.length > 7 ? 2 : 1))) return k;
 return '';
 }
+const PIECES = {};
+function pieces(w) {
+if (w.length < 7 || w.length > 34 || known(w)) return '';
+if (PIECES[w] !== undefined) return PIECES[w];
+const best = [[]];
+for (let i = 0; i < w.length - 2; i++) if (best[i]) for (let j = i + 3; j <= w.length; j++) { const p = w.slice(i, j); if (has(p) && (!best[j] || best[j].length > best[i].length + 1)) best[j] = [...best[i], p]; }
+return PIECES[w] = best[w.length] && best[w.length].length < 5 ? best[w.length].join(' ') : '';
+}
 const SLIPS = { reef: 'beef', bee: 'beef', been: 'beef', lamp: 'lamb', park: 'pork', york: 'pork', land: 'lard', yard: 'lard', card: 'lard', meet: 'meat', neat: 'meat', heat: 'meat', melt: 'meat', vine: 'wine', wide: 'wine', fine: 'wine', nine: 'wine', line: 'wine', stick: 'stock', both: 'broth', hem: 'ham', him: 'ham' };
 const SLIP = /\b(?:reef|bee|been) (?:fat|broth|stock|meat|extract|tallow|suet|gelatine?|flavou?r)\b/gi;
 const rx = s => new RegExp(`(^|[^0-9a-z])(?:${s.replace(/ \?/g, '\\s*').replace(/ /g, '\\s+')})(?![0-9a-z])`, 'gi');
@@ -284,10 +294,10 @@ re.lastIndex = 0;
 for (let m; (m = re.exec(t));) { const s = m.index + m[1].length, e = m.index + m[0].length; if (e > s) go(s, e, t.slice(s, e)); else re.lastIndex++; }
 }
 const HEADS = rx('(?:(?:other|active|inactive|medicinal|non-medicinal) )?(?:ingredients?(?: list| statement| declaration)?|ingredientes|ingredienti|ingredienten|ingredienser|zutaten|innehall|skladniki|bestanddelen|sastojci|sestavine|icindekiler)');
-const STOP = rx("(?:distributed|distr|manufactured|mfd|mfg|packed|packaged|produced|made|imported|marketed|sold|prepared|baked|roasted)\\.? (?:exclusively |only |and (?:distributed|packed|packaged|sold|marketed) )?(?:by|for)|dist\\.? by|(?:nutrition|supplement) facts|nutrition(?:al)? information|serving size|servings? per|amount per serving|% daily value|net (?:wt|weight)|keep (?:refrigerated|frozen|in|cool|dry)|refrigerate after|store (?:in|at|below|unopened|frozen|refrigerated)|best (?:by|before|if|when)|use by|sell by|exp(?:iry)? date|www|https?|visit (?:us|our)|call (?:us|toll|1)|toll free|questions|customer service|product of|made in(?! (?:an?|the|our|shared) )|all rights reserved|please recycle|scan here|allerg(?:en|y) advice|for allergens|(?:produced|packed|packaged|manufactured|processed) in (?:the )?(?:eu|e\\.u\\.|european union|usa?|u\\.s\\.(?:a\\.?)?|united states|uk|united kingdom|canada|mexico|germany|france|italy|spain|poland|netherlands|belgium|austria|switzerland|turkey|greece|china|japan|korea|india|thailand|vietnam|malaysia|indonesia|pakistan|brazil|egypt|morocco|a protective)|(?:average |typical )?nutrition(?:al)? (?:values?|declaration)|energy:? \\d[\\d.,]* ?k(?:j|cal)|(?:manufacturer|producer|importer|distributor|brand|ean(?: code)?|barcode|article (?:number|no\\.?)|country of origin|net (?:quantity|contents?)|storage(?: conditions| instructions| advice)?) ?[:(\\n]");
+const STOP = rx("(?:distributed|distr|manufactured|mfd|mfg|packed|packaged|produced|made|imported|marketed|sold|prepared|baked|roasted)\\.? (?:exclusively |only |and (?:distributed|packed|packaged|sold|marketed) )?(?:by(?! (?:[a-z]+ )?ferment)|for)|dist\\.? by|(?:nutrition|supplement) facts|nutrition(?:al)? information|serving size|servings? per|amount per serving|% daily value|net (?:wt|weight)|keep (?:refrigerated|frozen|in|cool|dry)|refrigerate after|store (?:in|at|below|unopened|frozen|refrigerated)|best (?:by|before|if|when)|use by|sell by|exp(?:iry)? date|www|https?|visit (?:us|our)|call (?:us|toll|1)|toll free|questions|customer service|product of|made in(?! (?:an?|the|our|shared) )|all rights reserved|please recycle|scan here|allerg(?:en|y) advice|for allergens|(?:produced|packed|packaged|manufactured|processed) in (?:the )?(?:eu|e\\.u\\.|european union|usa?|u\\.s\\.(?:a\\.?)?|united states|uk|united kingdom|canada|mexico|germany|france|italy|spain|poland|netherlands|belgium|austria|switzerland|turkey|greece|china|japan|korea|india|thailand|vietnam|malaysia|indonesia|pakistan|brazil|egypt|morocco|a protective)|(?:average |typical )?nutrition(?:al)? (?:values?|declaration)|energy:? \\d[\\d.,]* ?k(?:j|cal)|(?:manufacturer|producer|importer|distributor|brand|ean(?: code)?|barcode|article (?:number|no\\.?)|country of origin|net (?:quantity|contents?)|storage(?: conditions| instructions| advice)?) ?[:(\\n]");
 const SHOP = rx('(?:(?:customer|product) )?reviews? ?[:(\\d]|related products|similar products|(?:you may|you might|customers|people|others|shoppers) (?:who (?:bought|viewed) this )?(?:also )?(?:like|bought|viewed|buy)|frequently bought together|sponsored'); // other goods and other people: never a list
 const COOK = rx('(?:cooking |heating |preparation |baking |microwave )?(?:directions|instructions)|preheat|serving suggestions?|not (?:recommended|intended|suitable) for|consult your');
-const TALK = rx('how to|recipes?(?: ideas?)?|warnings?|cautions?|perfect (?:for|with)|great (?:for|with|on)|enjoy|try (?:it|with|our|these)'); // these only where a sentence begins: "BBQ recipe pork jerky" is an ingredient
+const TALK = rx('how to|recipes?(?: ideas?)?|warnings?|cautions?|(?:perfect|great|delicious|excellent|ideal|wonderful|good|best) (?:for|with|on|over)|enjoy|try (?:it|with|our|these)|goes (?:well|great|perfectly|best) (?:with|on)|serve(?:d|s)? (?:it |them )?(?:with|on|over|warm|cold|hot|chilled|alongside)|(?:use|apply|rub|sprinkle|shake|brush|spread|drizzle|pour) (?:it |generously |liberally )?(?:on|for|in|as|over|onto|before)|pairs? (?:well |perfectly |great |nicely )?with|suggested uses?|for best results|(?:an? |our )?favou?rite (?:with|on|for)'); // these only where a sentence begins: "BBQ recipe pork jerky" is an ingredient
 const NOTE = rx('(?:may|might|could) (?:also |still )?contain(?: traces? of)?|facilit(?:y|ies)|equipment|(?:same|shared) (?:production )?(?:lines?|machines?|machinery|kitchens?|plant|fryers?|oil)|in an? (?:plant|factory|bakery|kitchen|building) (?:that|which|where|with)|also (?:process|handle|pack|make|produce)[a-z]*');
 const ALLERGEN = 'bioengineered|wheat|milk|dairy|soy|soya|soybeans?|eggs?|peanuts?|tree|nuts?|almonds?|cashews?|walnuts?|pecans?|hazelnuts?|pistachios?|macadamias?|coconuts?|fish|shellfish|crustaceans?|sesame|gluten|barley|rye|oats?|mustard|celery|lupin|sulph?ites?|sulfites?|phenylalanine|caffeine|lactose';
 const HANDLED = new RegExp(`^(?:${ALLERGEN}|and|or|such|as|including|incl|like|e|g|contains?|products?|ingredients?|other|also|the|brazil|pine|butternuts?|beechnuts?|chestnuts?|filberts?|pilinuts?|shea|lychee|cod|pollock|salmon|tuna|anchov(?:y|ies)|bass|flounder|tilapia|crabs?|shrimps?|lobsters?|crayfish|crawfish|prawns?|casein|whey|kamut|spelt|triticale|seeds?|grains?|cereals?|containing|pieces|traces?|amounts?|residues?)$`, 'i'); // what a note about the factory names
@@ -296,14 +306,17 @@ const HALAL = /\b(?:halal|zabihah?|dhabihah?)\b/i, UNHALAL = /\b(?:non|not|no|is
 const says = s => HALAL.test(s) && !UNHALAL.test(s);
 const only = s => says(s) && !/[a-z]/i.test(s.replace(/\b(?:halal|zabihah?|dhabihah?|certified|certification|approved|slaughtered|hand|cut|sourced?|sources|from|by|the|an?|animals?|is|are|all)\b/gi, ''));
 const PIG = /\b(?:pork|porcine|pigs?|swine|hogs?)\b/i, LAND = /\b(?:beef|bovine|cows?|cattle|cowhide|pork|porcine|pigs?|swine|chicken|poultry|animals?|calf|kid|lamb|sheep|goat)\b/i, FISH = /\b(?:fish|poisson|pescado|pesce|peixe|balik|ikan|tilapia|cod|pollock|salmon|carp|catfish|pangasius|marine|seaweed)\b/i;
-const FINE = '(?:microbial|microbially|vegetable|vegetarian|vegan|plant|fungal|bacterial|yeast|synthetic|non[- ]?animal|fermentation|fermented|fermentation[- ]produced)';
-const BEFORE = new RegExp(`${FINE}[- ]*(?:derived|based|sourced?|produced)?(?:\\s*(?:,|and|or|&|/|and/or)\\s*${FINE}[- ]*(?:derived|based|sourced?|produced)?)*\\s*$`, 'i');
+const FINE = '(?:m[il1]cr[o0]+b[il1]a[il1](?:ly)?|mocrobial|microbic|veg[ei]?t[aei]ble|vegatable|vegetal|vegetarian[- ]friendly|vegetarian|vegan|plant|fungal|bacterial|yeast(?=[- ](?:derived|based|sourced?|produced|origin))|synthetic|non[- ]{0,3}animal|fermentation|fermented|fermentation[- ]produced|aspergillus|bacillus|saccharomyces|kluyveromyces|(?:rhizo)?mucor|papayas?|pineapples?|egg whites?)';
+const FINE_AFTER = FINE.replace('|fermentation|fermented|', '|'); // behind the word: "enzymes fermented wheat" only lacks a comma
+const BEFORE = new RegExp(`${FINE}[- ]*(?:derived|based|sourced?|produced)?(?:\\s*(?:,|and|or|&|/|and/or)\\s*${FINE}[- ]*(?:derived|based|sourced?|produced)?)*(?:[- ]+(?:kosher|cheese|milk[- ]clotting|coagulating|type|grade|liquid|protease|proteolytic|digestive))*\\s*$|[(\\[]\\s*(?:non[- ]{0,3}animal|microbial|vegetarian|vegan)\\s*[)\\]]\\s*(?:kosher |cheese )?$`, 'i');
 const LINK = '(?:is|are|was|were|made|derived|produced|sourced?|sources?|obtained|comes?|coming|used|of|from|with|by|a|an|the|all|100 ?%?|only|natural|pure|purely|this|product|in|non[- ]gmo|organic|contains?|including|kosher)';
 const NOUN = '(?![- ]+(?:colou?r\\w*|juices?|oils?|gums?|powders?|starch\\w*|fats?|shortening|proteins?|fib(?:er|re)s?|cellulose|glycer\\w*|extracts?|broth|stock|solids?|cultures?)\\b)';
-const BEHIND = new RegExp(`^\\s*[*\\u2020\\u2021^+:,-]*\\s*[(\\[]*\\s*(?:${LINK}[\\s:-]+)*${FINE}\\b${NOUN}`, 'i');
-const FOOTNOTE = mark => new RegExp(`${mark.replace(/[*+^]/g, '\\$&')}\\s*(?:(?:${LINK}|enzymes?|rennets?)[\\s:-]+)*${FINE}\\b${NOUN}`, 'i');
-const FINE_ENZYME = /^(?:[a-z]+ ){0,2}(?:amylases?|glucoamylase|invertase|papain|bromelain|lactase|lysozyme|transglutaminase|xylanase|cellulase|hemicellulase|pectinase|asparaginase|phytase|glucose oxidase|catalase|ficin|actinidin|peroxidase|beta[- ]glucanase|glucanase|galactosidase|alpha[- ]galactosidase|protein[- ]glutaminase)(?: enzymes?)?$/i;
-const X = "(?:pork|gelatine?|lard|alcohol|meat|beef|chicken|animal(?: products?| ingredients?| fats?| rennet)?|rennet|enzymes)";
+const BEHIND = new RegExp(`^\\s*[*\\u2020\\u2021^+:,-]*\\s*(?:[(\\[]\\s*(?:yeast|fermentation)\\s*[)\\]]|(?:which (?:is|are) |that (?:is|are) )?suitable for vegetarians?\\b|[(\\[]*\\s*(?:${LINK}[\\s:-]+)*(?:${FINE_AFTER}\\b${NOUN}|(?:from|by|through|via) (?:[a-z]+ )?(?:yeast|fermentation)\\b))`, 'i');
+const FOOTNOTE = mark => new RegExp(`${mark.replace(/[*+^]/g, '\\$&')}\\s*(?:(?:${LINK}|enzymes?|rennets?)[\\s:-]+)*(?:${FINE_AFTER}\\b${NOUN}|(?:from|by|through|via) (?:[a-z]+ )?(?:yeast|fermentation)\\b)`, 'i');
+const NOT_ANIMAL = /^[\s.,:;*()\[\]-]{0,4}(?:(?:made|used|contains?|containing|are|is|this|these|product|cheese|with|the|derived) )*(?:(?:no|not|never|without|free (?:of|from))[- ]+(?:any |an? |from |of |derived from |sourced from |made (?:with|from) )*animals?\b|animal (?:rennets?|enzymes?)[- ]free\b)/i; // "enzymes (no animal rennet)"
+const FINE_ENZYME = /^(?:[a-z]+ ){0,2}(?:amylases?|glucoamylase|invertase|papain|bromelain|lactase|lysozyme|transglutaminase|xylanase|cellulase|hemicellulase|pectinase|asparaginase|phytase|glucose oxidase|catalase|ficin|actinidin|peroxidase|laccase|amylolytic|amylaceous|diastase|maltase|sucrase|lactose(?= enzymes?$)|beta[- ]glucanase|glucanase|galactosidase|alpha[- ]galactosidase|protein[- ]glutaminase)(?: enzymes?)?(?: preparation)?$/i, BLEND = /^\s*(?:enzymes?|blend|mix(?:ture)?|complex|preparation|system|formula)\b/i, FINE_ONLY = name => name.trim().split(/\s*(?:,|\/|&|\b(?:and|or)\b)\s*/i).filter(x => x).every(x => FINE_ENZYME.test(x)) || /^(?:organic )?(?:wheat|barley|malt|malted barley|rice|plant|alpha) enzymes?(?: amylase)?$/i.test(name.trim());
+const X = "(?:pork|gelatine?|lard|alcohol|meat|beef|chicken|animal(?: products?| by-?products?| ingredients?| fats?| rennets?| enzymes?| derivatives?| sources?| origin)?|rennet|enzymes)";
+const FLESH = '(?:beef|chicken|pork|bacon|hams?|turkey|sausages?|meat ?balls?|meats?|meat ?loaf|hot ?dogs?|frankfurters?|franks?|pepperoni|chorizo|salami|bologna|pastrami|burgers?|jerky|steaks?|bratwursts?|brats|kielbasa|wieners?|gyros?|corn ?dogs?)', PARTS = '(?:crumbles?|strips?|patt(?:y|ies)|tenders?|links?|bits|slices|grounds?)';
 const SAFE = [
 '(?:products?|produced?|made|grown|packed|origin|imported|raised|harvested|figs|apricots|raisins|hazelnuts)(?: [a-z]+){0,2} (?:of|in|from) turkey',
 "(?:chicken|duck|turkey|hen|quail|goose|poultry)(?:'s)? eggs?(?: whites?| yolks?)?",
@@ -312,19 +325,31 @@ const SAFE = [
 '(?:fish|marine|vegan|plant) collagen(?: peptides?| protein)?', '(?:fish|pin|small) bones?', '(?:may|might|could|can) (?:still |also |occasionally )*(?:contain|have)(?: an?)?(?: some| small| few| occasional| tiny| pin)* bones?(?: fragments?)?',
 '(?:fish|walnut|pecan|almond|cashew|peanut|pistachio|macadamia|nut|sunflower(?: seed)?|pumpkin(?: seed)?|fruit|mango|avocado|tomato|surimi|white ?fish|tuna|salmon|cod|pollock|sea|melon|watermelon) meats?',
 "steak-cut", "frank'?s'? red ?hot", "(?:wine|beer|brewer'?s?'?|distiller'?s?'?|champagne|sake) yeasts?", 'wine grapes?',
-'(?:poly ?vinyl|fatty|wool) alcohols?', '(?:distilled )?alcohol vinegars?', 'vinegars? (?:made )?(?:from|of) (?:[a-z]+ ){0,5}(?:alcohol|wine|sherry)', '(?:sherry|champagne|port|madeira|marsala|burgundy|chardonnay|cabernet(?: sauvignon)?|pinot (?:noir|grigio|gris)|merlot|zinfandel|riesling|chianti|prosecco|cava|moscato|muscat|banyuls|raspberry|rice|syrah|shiraz|malbec|lambrusco)(?: (?:red|white|rose))?(?: wine)? vinegars?', '(?:cabernet(?: sauvignon)?|pinot (?:noir|grigio|gris)|merlot|zinfandel|riesling|chardonnay|syrah|shiraz|malbec|muscat|moscato|concord)(?: [a-z]+){0,2} (?:grapes?|juices?|must|raisins?|jelly)', '(?:(?:red|white|rice) )?wine (?:and|&|or) (?:balsamic|rice|cider|apple cider) vinegars?',
-`(?:does not|doesn't|do not|don't|never|not) (?:contain|include|use|have)(?: any)? ${X}(?:(?:,|,? or|,? nor|,? and) ${X})*`, `(?:not|no) ${X}`,
+'(?:poly ?vinyl|fatty|wool|polyhydric|iso ?amyl|amyl|phen(?:yl)?ethyl|furfuryl|cinnamyl|anisyl) alcohols?', '(?:distilled )?alcohol vinegars?', 'vinegars? (?:made )?(?:from|of) (?:[a-z]+ ){0,5}(?:alcohol|wine|sherry)', '(?:sherry|champagne|port|madeira|marsala|burgundy|chardonnay|cabernet(?: sauvignon)?|pinot (?:noir|grigio|gris)|merlot|zinfandel|riesling|chianti|prosecco|cava|moscato|muscat|banyuls|raspberry|rice|syrah|shiraz|malbec|lambrusco|brandy|cognac|spirits?|sake|mead|rioja|tempranillo|vermouth)(?: (?:red|white|rose))?(?: wine)? vinegars?', '(?:champagne|sherry|port|marsala|brandy) (?:and|&) (?:[a-z]+ ){1,3}vinegars', 'spirit (?:and|&) (?:[a-z]+ ){1,3}vinegars?', '(?:cabernet(?: sauvignon)?|pinot (?:noir|grigio|gris)|merlot|zinfandel|riesling|chardonnay|syrah|shiraz|malbec|muscat|moscato|concord)(?: [a-z]+){0,2} (?:grapes?|juices?|must|raisins?|jelly)', '(?:(?:red|white|rice) )?wine (?:and|&|or) (?:balsamic|rice|cider|apple cider) vinegars?',
+`(?:does not|doesn't|do not|don't|never|not) (?:contain|include|use|have)(?: any)? ${X}(?:(?:, ${X})*,? (?:or|nor|and) ${X})?`, `(?:not|no) ${X}`,
+`(?:without|(?:not|never|nor) (?:of|from|derived from|sourced from|made from|made with)|free (?:of|from)|no (?:water|sugar|preservatives) or)(?: an?| any)? ${X}(?: (?:or|nor|and) ${X})*`, 'animal (?:rennets?|enzymes?|products?|fats?)[- ]free', `(?:${FLESH}|gelatine?|lard|alcohol|wine|beer|rum|bourbon|brandy|liquor|carmine|cochineal|shellac|enzymes?|rennet)[- ]free(?![- ]?(?:range|run|roam|from|form|of)\\b)`,
+'(?:not|non) (?:from )?(?:an? )?(?:synthetic|artificial)(?: sources?)? (?:or|nor) (?:an? )?animals?(?: sources?| origin| derived)?', '(?:fed|hormones or|antibiotics or) (?:any )?animal by-?products?', "(?:not|isn't|aren't)(?: found| used| present| normally| usually)* in (?:regular|traditional) [a-z]+",
+'malted (?:barley|wheat)(?: (?:wheat|barley|flours?|flower))*(?: added)?(?: (?:as|with)(?: an?)?| an?)(?: natural)? enzymes?(?: additives?| addictives?)?', 'naturally[- ]occurr?ing enzymes?', 'co-enzymes?(?: q[- ]?10)?', '(?:defatted )?enzyme[- ]active (?:defatted )?soy(?:bean)?(?: flour)?', 'enzyme[- ](?:modified|treated) (?:steviol glycosides?|stevia)', 'bacillus coagulants?', 'no rennet (?:or|and) pepsin',
+'indigo[- ]?carmines?', 'blue (?:no\\.? ?|# ?)?2 carmine', 'grape musk',
+"(?:bull|tiger|dragon)'?s'? blood(?: beets?| flavou?r\\w*)?", '(?:beer|ale) nuts', '(?:red|white) kidneys?', 'horn(?:e?y)? goat weed', "(?:cows?|goats?|sheep|ewes?|buffalo)(?:'s?)?(?:(?:,|,? ?(?:and|&|or|and/or)|/) ?(?:cows?|goats?|sheep|ewes?|buffalo)(?:'s?)?)+ (?:milks?|cheeses?|butter|cream|yogh?urt|whey|curds?)",
+'eggs? (?:laid )?(?:from|by|of) (?:[a-z-]+ ){0,4}(?:hens?|chickens?|ducks?|quails?)', 'little (?:bread|red) hen', '(?:(?:bloody|candy|mini|sugar|skulls?|bats?|spooky) (?:(?:and|&) )?)+(?:cross ?)?bones?(?: (?:candy|candies|sprinkles?))?', 'bones?(?: ?/ ?skulls?)? (?:candy|candies|sprinkles?|shaped)', 'crackling (?:candy|candies|crystals?)', 'vanilla(?: beans?)? specks?',
+"frank'?s'? (?:(?:original|hot|wings?|buffalo|cayenne|pepper|chil[ei]|sweet|style) )+sauce", '(?:non|no|without)[- ]bone[- ]char(?: sugar)?', 'bone[- ]char[- ]free', 'madagascar[- ]bourbon', 'bourbon[- ]madagascar', '(?:garam|tikka|chai|curry|chana|chole|tandoori) marsala',
+'(?:(?:solid|chunk|light|white|dark|red|flaked) )+meat (?:tuna|fish|salmon)', '(?:tuna|salmon|fish|cod|pollock|pollack|hake|haddock|mackerel|croaker|shark|eel|catfish|tilapia|sardine)(?: (?:light|white|dark|red|minced))? meats?',
+'artificial bacon (?:bits|chips|pieces)', `(?:beyond|impossible)(?: foods?)? ${FLESH}(?:'s)?(?: (?:[a-z-]+ ){0,4}(?:${FLESH}|${PARTS}))?`, `(?:tofurky|field roast|lightlife|gardein|incogmeato|sweet earth|no evil foods?|upton'?s(?: naturals)?|morningstar(?: farms)?|loma linda)(?:'s)? (?:[a-z-]+ ){0,4}${FLESH}(?: ${PARTS})?`, 'benevolent bacon(?: bits)?', 'harmless ham',
+'(?:vegan|vegetarian|plant[- ]based) (?:shrimps?|prawns?|crab|scallops?|lobster|calamari|clams?|oysters?|seafood)', `(?:vegan|vegetarian|plant[- ]based|meatless|meat[- ]free) (?:(?!(?:fed|diet|feed|raised|grain)\\b)[a-z-]+ ){0,3}${FLESH}(?: ${PARTS})?`, `(?:vegetable|textured vegetable|pea) protein ${FLESH}`, '(?:eggplant|coconut|shiitake|carrot|salmon|tuna) bacon', '(?:carrot|salmon|tuna|fish|cod) (?:hot ?dogs?|sausages?|franks?|jerky|burgers?|bratwursts?|pepperoni|pastrami)', '(?:mushroom|coconut|jackfruit|banana|eggplant) jerky',
+`${FLESH}[- ](?:style|type|like)[- ](?:soy|plant[- ]based|vegan|vegetarian|meatless|seitan|tofu|tempeh|textured vegetable)(?: (?:protein|${PARTS}))*`, `${FLESH} seitan`, '(?:italian )?sausage soy crumbles?', `${FLESH} made (?:entirely )?(?:from|of|with|out of) plants`,
 'imitation (?:crab|lobster|shrimp|scallops?)(?: meat)?', 'enzymatic(?:ally)?',
 ].map(rx);
-const SEAMEAT = rx('(?:shrimps?|prawns?|scallops?|conch|squid|crabs?|lobsters?|clams?|oysters?|mussels?|krill|crawfish|crayfish|langostinos?|abalone|octopus|snails?) meats?'); // the word "meat" says nothing there, the word before it does
+const SEAMEAT = rx('(?:shrimps?|prawns?|scallops?|conch|squid|crabs?|lobsters?|clams?|oysters?|mussels?|krill|crawfish|crayfish|langostinos?|abalone|octopus|snails?|calms?)(?: (?:tails?|claws?|legs?|body|lump|white|dark))* meats?'); // the word "meat" says nothing there, the word before it does
 const SLAUGHTER = 'Halal only when the animal was slaughtered the halal way. The label does not say.', DRINK = 'A drink with alcohol.', SEA = 'From the sea, but not a fish. Muslims differ on it.';
-const NOT_MEAT = /^\s*(?:seasoning|spices?|sauce|style|mix|rub|flavou?r\w*|buns?|rolls?|relish|dill|pickles?|chips|helper|dressing)\b/i;
+const NOT_MEAT = /^\s*(?:breads?|pitas?|flat ?breads?|seasoning|spices?|sauce|style|mix|rub|flavou?r\w*|buns?|rolls?|relish|dill|pickles?|chips|helper|dressing)\b/i;
 const OWN = [
 [H, 'pork', 'Meat from a pig.', 'tonkotsu|chashu|char ?siu|porchetta|fat ?back|lardo|culatello|cotechino|trotters|ham hocks?|carne al pastor'],
-[H, 'blood', 'Blood is haram.', "(?:(?:beef|bovine|pork|porcine|pig'?s?|chicken|dried|cow) )*blood(?: plasma| meal)?|(?:bovine |porcine |blood )plasma|ha?emoglobin|black pudding|morcilla", null, /^\s*oranges?\b/i],
+[H, 'blood', 'Blood is haram.', "(?:(?:beef|bovine|pork|porcine|pig'?s?|chicken|dried|cow) )*blood(?: plasma| meal)?|(?:bovine |porcine |blood )plasma|ha?emoglobin|black pudding|morcilla", null, /^\s*(?:oranges?|sugars?|glucose|pressure|cholesterol|lipids?|flow|circulation)\b/i],
 [H, 'meat', SLAUGHTER, "(?:(?:wild|ground|dried|cooked|smoked|minced) )*(?:rabbit|elk|deer|reindeer|ostrich|emu|kangaroo|alligator|crocodile|capon|poussin|guinea fowl|fowl|hens?)(?: (?:meat|jerky|steaks?|fat))?|(?:camel|horse|buffalo|turtle|bear|moose|frog)[- ](?:meat|jerky|steaks?|legs?|fat|tallow|suet|liver|bones?|roast)|ground buffalo|giblets?|gizzards?|sweetbreads?|offal", null, /^\s*(?:of the|house)\b/i],
-[H, 'meat', SLAUGHTER, 'goat(?: meat)?', null, /^\s*(?:'s|milk|cheese|butter|cream|yogurt|whey|kefir|dairy|gouda|cheddar|feta|brie|horn)/i],
+[H, 'meat', SLAUGHTER, 'goat(?: meat)?', /\b(?:milk|cheese|yogh?urt|whey|cream|butter)(?: from)? ?[(\[]? ?(?:(?:cows?|sheep|ewes?|buffalo|goats?)(?:'?s)?(?:,? (?:and|or|&) |, ?|\/| ))*$/i, /^\s*(?:'s|milk|cheese|butter|cream|yogurt|whey|kefir|dairy|gouda|cheddar|feta|brie|horn)/i],
 [H, 'meat', SLAUGHTER, 'hamburgers?|cheeseburgers?|cheese ?steaks?|beef ?burgers?|gyros?(?: meat)?|shawarma|doner(?: kebab)?|kebabs?|kabobs?|barbacoa|birria|cecina|machaca|biltong|droewors|bresaola|demi[- ]glace|haggis|merguez|lap cheong|pemmican|carne(?: asada| seca)?|pollo|viande|boeuf|poulet|fleisch|rindfleisch|cold cuts|corned beef|spam', null, NOT_MEAT],
+[H, 'meat', SLAUGHTER, '(?:[a-z]+)?wurst(?:chen)?|landja?e?ger|cervela[ts]|thuringer|kabanos[a-z]*|cabanossi|krakauer|csabai|kolbas[a-z]*|kielbas[a-z]*|su[cdj]?[jz]?uks?|sou?[dt]?[jz]ou?ks?|soutzoukia?|loukanik[ao]|cevap[a-z]*|salsiccia|saucisses?|saucissons?|andouillettes?|b[ou]tifarra|chistorra|sobrasada|fuet|salchich(?:as?|on)|boerewors|pastirma|basturma|finocchiona|rillettes|embutido|longgani[sz]a|goetta|livermush|pepperonis|hot ?dogs?|corned ?beef|horse ?meat|pig ?skins?|lap ?cheong|char ?siew', /\b(?:vegan|vegetarian|veggie|vegetable|plant|based|less|free|soy|soya|tofu|seitan|mushroom|carrot|salmon|tuna|fish)[- ](?:[a-z]+ )?$/i, NOT_MEAT],
 [H, 'pork', 'Meat from a pig.', 'schweinefleisch|schinken|saindoux|jambon|maiale|soppressata|sopressat[ao]|al pastor'],
 [H, 'pork', 'Meat from a pig.', '(?:haus)?schwein[a-z]*|(?:ganse|schweine|griebe[a-z]*)?schmalz|[a-z]+speck|speck(?:wurfel|streifen)|[a-z]+schinken|cochon|couenne|puerco|panceta|tocineta|lechon|longaniza|linguica|strutto|suin[aoie]|guanciale|toucinho|banha|porco|varken[a-z]*|spek(?:jes|reepjes|blokjes)?|reuzel|wieprz[a-z]*|smal(?:ec|cu|cem)|boczek|slonina|szynka|flaskkott|sidflask|griskott|svin[a-z]*|skink[ae]|domuz[a-z]*|babi|kh?inzir|hinzir|sertes[a-z]*|szalonna[a-z]*|diszno[a-z]*|veprov[a-z]*|bravcov[a-z]*|slanin[a-z]*|sadlo|baboy|thit heo|thit lon|mo heo'],
 [H, 'meat', SLAUGHTER, '(?!frucht)[a-z]*fleisch(?!mann)[a-z]*|rinder[a-z]*|rindst[a-z]+|huhn|huhner[a-z]*|hahnchen[a-z]*|geflugel[a-z]*|truthahn[a-z]*|puten[a-z]*|kalbs[a-z]+|tierfett|knochen[a-z]*|volaille|dinde|canard|agneau|veau|graisse (?:animale|de [a-z]+)|suif|sebo|ternera|vacuno|buey|cordero|pavo|grasa animal|manzo|bovino|vitello|agnello|tacchino|sego|frango|carneiro|sigir[a-z]*|(?:dana|kuzu|koyun|hindi) eti|tavuk[a-z]*|kuyruk yagi|daging|lembu|sapi|ayam|kambing|lemak (?:haiwan|hewan)|rundvlees|runder[a-z]*|rundvet|kip|kippen[a-z]*|kalkoen[a-z]*|vlees[a-z]*|wolow[a-z]*|kurcz[a-z]*|mies[ao]|miesn[a-z]*|notkott|kyckling[a-z]*|okse(?:kjott|kod)|kylling[a-z]*|storfe[a-z]*|marha[a-z]*|csirke[a-z]*|hovezi|kureci|goved[a-z]*|piletina|thit (?:bo|ga)|karne|manok'],
@@ -332,39 +357,62 @@ const OWN = [
 [H, 'alcohol', 'Usually there to carry a flavor. Labels almost never say how much stays in the food.', '(?:e|ins)[ -]?1510|(?:ethyl)?alkohol|alcools?|alcol|alkol|alcoois|etanol|weingeist', /(?:\b(?:ohne|sans|senza|sin|sem|zonder|uden|utan|uten|without|no|non)|0(?:[.,]0+)? ?%)[\s-]*$/i, /^[\s-]*(?:frei|free|vrij|fri)/i],
 [H, 'drink', DRINK, '(?:weiss?|rot)?wein|branntwein|weinbrand|likor|bier|biere|kirsch(?:wasser)?|obstler|schnaps|vins? (?:blanc|rouge|rose)|rhum|eau de vie|marc de [a-z]+|burgundy marc|aguardiente|jerez|birra|liquore|acquavite|vinho|cerveja|aguardente|conhaque|sarap|bira|raki|arak|tuak|wijn|jenever|brandewijn|likeur|wino|piwo|wodka|spirytus|nalewka|brannvin|akvavit|likier|palinka|rakija|rakia|slivov[a-z]+|tuica|soju|ruou', /magic\s+$/i, /^\s*(?:vinegar|flavou?r)/i],
 [M, 'enzymes', '', 'presure|cuajo|caglio|coalho|labferment|(?:natur|kalbs)lab|labextrakt|stremsel|podpuszczka|osteloype|peynir mayasi|s[iy]ridlo|sirilo'],
-[D, 'carmine', 'A red color made from insects.', 'karmin[a-z]*|carmin|carminio|carmim|cochenille|cochinilla|koschenille'],
-[D, 'shellac', 'A shiny coat made from the resin of an insect.', 'schellack|schelak|gomme[- ]laque|goma laca|gommalacca|s[zh]?elak|gomalaka'],
-[H, 'drink', DRINK, 'liquors?', /(?:(?:chocolate|cocoa|cacao),?|steep|malt|coffee)\s+$/i],
+[D, 'carmine', 'A red color made from insects.', 'kermes|(?:c\\.?i\\.? ?(?:no\\.? ?)?)?75470|karmin[a-z]*|carmin|carminic|carminio|carmim|cochenille|cochinilla|koschenille'],
+[D, 'shellac', 'A shiny coat made from the resin of an insect.', '(?:c?o[a-z]{0,2}f?[a-z]{0,2}ct[a-z]*|conf[a-z]{0,2}c[a-z]{3,10})(?:[^a-z0-9()\\[\\]]{1,2}sd?)?[^a-z0-9()\\[\\]]{1,3}gla(?:ze[sd]?|ce|ss|re)|conf[^a-z0-9()\\[\\]]{0,2}s glaze|schellack|schelak|gomme[- ]laque|goma laca|gommalacca|s[zh]?elak|gomalaka'],
+[H, 'drink', DRINK, 'liquors?', /(?:\b(?:ch[a-z]*c[a-z]*|coc(?:oa|ao|o|a)?s?|cac[a-z]{1,3}),?|steep|malt|coffee)\s+$/i],
 [H, 'drink', DRINK, 'spirits?', /(?:distilled|neutral|grain|grape)\s+$/i, /^\s*vinegars?\b/i],
 [H, 'drink', DRINK, 'malt beverages?', /non[- ]?alcoholic\s+$/i],
-[H, 'drink', DRINK, "whisky|everclear|moonshine|rosolio|michiu|sauternes?|creme de (?:menthe|cacao|cassis|violette|noyaux|banane|mure)|irish cream|baileys|frangelico|chambord|sangria|mead|hard (?:seltzer|lemonade|kombucha)|shao ?xing|shao hsing|huangjiu|baijiu|shochu|makgeolli|arrack|ouzo|sambuca|pastis|pernod|anisette|cachaca|pisco|armagnac|calvados|zinfandel|sauternes|moscato|malbec|tempranillo|syrah|shiraz|brandied|advocaat|drambuie|galliano|jagermeister|guinness|bacardi|hennessy|jack daniel'?s|jim beam|cerveza|vino|kasu|(?:india |double |hazy |session )?ipa|india pale ale|hefeweizen|weissbier|weizenbier|doppelbock|dunkel|saison|gueuze|lambic|kriek|witbier|pilsener|home ?brew|craft (?:beer|brew)|bourbons|rums|tequilas|vodkas", null, /^\s*(?:flavou?r|vinegar|hops?|style|mustard)\w*/i],
+[H, 'drink', DRINK, "whisky|everclear|moonshine|rosolio|michiu|sauternes?|creme de (?:menthe|cacao|cocoa|cocao|cassis|violette|noyaux|banane|mure)|irish cream|baileys|frangelico|chambord|sangria|mead|southern comfort|(?:hard|spiked) (?:(?:apple|pear|peach|sweet|iced?|black|green|cranberry|cherry|berry|orange|ginger|mango|citrus|lime|lemon|strawberry|raspberry|blueberry|pineapple|craft|dry|fruit|sparkling) ){0,2}(?:ciders?|seltzers?|lemonades?|limeades?|teas?|sodas?|kombuchas?)|shao ?xing|shao hsing|huangjiu|baijiu|shochu|makgeolli|arrack|ouzo|sambuca|pastis|pernod|anisette|cachaca|pisco|armagnac|calvados|zinfandel|sauternes|moscato|malbec|tempranillo|syrah|shiraz|brandied|advocaat|drambuie|galliano|jagermeister|guinness|bacardi|hennessy|jack daniel'?s|jim beam|cerveza|vino|kasu|(?:india |double |hazy |session )?ipa|india pale ale|hefeweizen|weissbier|weizenbier|doppelbock|dunkel|saison|gueuze|lambic|kriek|witbier|pilsener|home ?brew|craft (?:beer|brew)|bourbons|rums|tequilas|vodkas", null, /^\s*(?:vinegar|hops?|style|mustard)\w*/i],
+[H, 'meat', SLAUGHTER, '(?:stearates?|stearic acid|glycerine?|glycerol|glycerides) [(](?:from )?(?:bovine|cattle)[)]'],
+[H, 'meat', SLAUGHTER, "(?:(?:cow|ox|cattle|calf|calves|sheep|goat|ewe|bull|bovine|ovine|caprine|animal|yak|moose|caribou|antelope|partridge|pigeon)(?:'?s)? (?:fats?|skins?|hides?|feet|foot|tails?|tongues?|kidneys?|hearts?|stomachs?|intestines?|casings?|heads?|cheeks?|tendons?|ears?|hoofs?|hooves|trotters?|marrow|necks?|legs?|shanks?|wings?|breasts?|ribs?|cartilage|gall(?:bladders?)?|bile|lungs?|brains?|spleens?|udders?|testicles?)|(?:buffalo|horse|camel) (?:fats?|skins?|hides?|feet|tongues?|kidneys?|hearts?|stomachs?|intestines?|casings?|tendons?|marrow|cartilage|bile))(?! (?:mushrooms?|tomato(?:es)?|cabbages?|carrots?|peppers?|fish|lettuce)\\b)|beet ?fat|beefat|beet tallow|crac?klins|cra(?:c|k)lings|cracklens"],
+[H, 'pork', 'Meat from a pig.', "park (?:fat|skins?|rinds?|bell(?:y|ies)|loins?|shoulders?|meat|sausages?|stock|broth|livers?|gelatine?|hocks?|butts?|ribs?|chops?|cracklings?)|sow(?:'?s)? (?:fat|skins?|feet|ears?|tails?|bell(?:y|ies)|casings?|meat)"],
+[H, 'meat', SLAUGHTER, 'fats? (?:(?:is |are )?(?:of|from) )?(?:bovine|cattle)(?: origin| sources?)?|fats? (?:is |are )?(?:of|from) (?:an? |the )?(?:cows?|ox(?:en)?|sheep|goats?|calves)|fats? [(](?:bovine|beef|cattle|cows?|ox|sheep|goats?|lamb)(?: fat| origin)?[)]|bovine (?:origin|sources?)', /\b(?:milk|whey|colostrum|casein\w*|lactoferrin|lactose|cream|butter ?(?:fat)?|dairy|cheese|rennet\w*|enzymes?|immunoglobulins?)\b[^,;]{0,40}$/i],
+[D, 'sea', 'From the sea, but not a fish. Muslims differ on it.', 'calms? (?:meat|juice|broth|extract|powder|base|stock)|(?:shell ?fish|crustaceans?|mollus[ck]s?) (?:extract|powder|broth|stock|base|paste|juice|concentrate|flavou?r(?:s|ings?)?)'], // clams
+[D, 'bitters', 'Mostly made with alcohol. The label does not say.', 'rompope'],
+[D, 'dflavor', 'The label calls this a flavor. It does not say if alcohol is in it.', '(?:porter|scotch|(?:blue )?cura[c\u00e7]ao|margarita|mojito(?: (?:mint|lime))?|daiquiri|mimosa) flavou?r(?:s|ings?|ed)?', /butter[- ]*$/i],
+[D, 'mflavor', 'The label calls this a flavor. It does not say if real meat is in it.', 'beefy|meaty'],
 [M, 'dough', '', 'e ?1101|e ?1104|proteases?|proteinases?|peptidases?|phospholipases?|trypsin|chymotrypsin|pancreatin|pancrelipase', /\b(?:papaya|pineapple|aspergillus|bacillus)\s+$/i],
 [M, 'enzymes', '', 'coagulants?|coagulating enzymes?|curdling agents?', /\b(?:mineral|calcium|nigari|tofu|soy(?:bean)?|protein|glucose|magnesium|chloride|sulfate|as an?|\()\s*$/i],
 [M, 'lipo', 'Made with enzymes. The label does not say where they come from.', 'lipolyzed(?: [a-z]+){0,2} (?:butter(?: ?fat| oil)?|cream|milk ?fat|milk)', /non[- ]\s*$/i],
 [H, 'blood', 'Blood is haram.', '(?:bovine )?serum albumin|bovine serum|animal plasma|plasma proteins?'],
 [D, 'other', 'Usually made with gelatin. The label does not say.', 'jell-?o', null, /^\s*(?:brand|flavou?r)/i],
-[D, 'other', 'From an animal. The label does not say how it was made.', 'keratin|elastin'],
+[D, 'other', 'From an animal. The label does not say how it was made.', 'keratin|elastin|placenta|(?:(?:velvet|deer|elk) )+antlers?(?: velvet)?|antler velvet|heme iron(?: polypeptides?)?'],
+[D, 'other', 'Often a cooking wine with salt. The label does not say.', 'fermented rice seasonings?'],
+[D, 'free', 'The label says it holds no alcohol. A trace can stay.', '(?:non[- ]?alcoholic|alcohol[- ]free|de-?alcoholi[sz]ed|alcohol[- ]removed) (?:(?:red|white|rose|sparkling|craft|dark|light|brut) ){0,2}(?:wines?|beers?|ales?|lagers?|stouts?|champagne|prosecco|fermented (?:grape|apple) (?:juice|must))'],
+[D, 'kombucha', 'A fermented drink. It holds a little alcohol by nature.', 'fermented (?:pineapple|apple|grape|pear|plum|fruit|coconut|sugar ?cane) (?:juice|must|drink|beverage|water|sap)'],
 [D, 'soy', 'Brewing makes a little alcohol by itself. Scholars differ on it.', 'soysauce'],
 [D, 'barrel', 'Aged in a barrel that held alcohol. The label does not say if any of it is left.', '(?:bourbon|whiske?y|scotch|rum|wine|brandy|tequila|cognac|sherry|beer)[- ](?:barrel|cask|oak)(?:s|ed)?(?:[- ]aged)?|aged in (?:[a-z]+ ){0,3}(?:bourbon|whiske?y|rum|wine|brandy|tequila|cognac|sherry) (?:barrels?|casks?)'],
 [D, 'trace', 'The label says there is only a little alcohol in it.', '(?:less than|under|below|up to|maximum|max) \\d[\\d.]* ?%(?: [a-z]+){0,2} alcohol|traces?(?: amounts?)?(?: of)? alcohol|naturally occurring alcohol'],
 [D, 'kombucha', 'A fermented drink. It holds a little alcohol by nature.', 'kombucha|kvass|tepache'],
 [D, 'bitters', 'Mostly made with alcohol. The label does not say.', '(?:(?:aromatic|angostura|cocktail|orange) )*bitters'],
-[D, 'vanilla', 'The taste of vanilla beans, pulled out with alcohol.', '(?:pure |natural )*(?:vanilla(?: beans?)? extractives?|extractives? of vanilla(?: beans?)?)'],
-[D, 'sea', SEA, '(?:(?:dried|cooked|smoked) )*(?:clams?|shrimps?|prawns?|crabs?|crab ?meat|lobsters?|crawfish|crayfish|langoustines?|langostinos?|oysters?|mussels?|scallops?|squid|octopus|calamari|cuttlefish|abalone|conch|whelks?|krill|snails?|escargots?|sea cucumbers?|jelly ?fish|sea urchins?|cockles?|periwinkles?)(?: (?:meat|juice|extract|sauce|paste|powder|oil))?', /imitation\s+$/i, /^\s*(?:apples?|mushrooms?|crackers?|shells?|plants?|boil|seasoning)\b/i],
-[D, 'insect', 'Made from insects. Scholars differ on it.', '(?:crickets?|mealworms?|grasshoppers?|chapulines|silkworms?|insects?)(?: (?:powder|flour|protein|larvae|pupae))?'],
+[D, 'vanilla', 'The taste of vanilla beans, pulled out with alcohol.', '(?:pure |natural |organic )*(?:vanilla(?: beans?)? extractives?|vanilla beans extracts?|extract(?:ive)?s? of:? (?:[a-z]+ ){0,2}vanilla(?: beans?)?)'],
+[D, 'extract', 'Often made with alcohol. The label does not say.', '(?:pure |natural |organic )*extracts? of:? (?:(?!(?:and|with|in|from)\\b)[a-z]+ ){0,2}(?:almonds?|lemons?|oranges?|peppermint|mint|coffee|rum|maple|anise|hazelnuts?|cinnamon)(?! (?:balm|grass|verbena|myrtle|peels?|juice|zest|leaf|leaves|bark|blossoms?|flowers?|beans?|oils?|flavou?rs?)\\b)'],
+[D, 'sea', SEA, '(?:(?:dried|cooked|smoked) )*(?:clams?|shrimps?|prawns?|crabs?|crab ?meat|lobsters?|crawfish|crayfish|langoustines?|langostinos?|oysters?|mussels?|scallops?|squid|octopus|calamari|cuttlefish|abalone|geoduck|conch|whelks?|krill|snails?|escargots?|sea cucumbers?|jelly ?fish|sea urchins?|cockles?|periwinkles?)(?: (?:meat|juice|extract|sauce|paste|powder|oil))?', /imitation\s+$/i, /^\s*(?:apples?|mushrooms?|crackers?|shells?|plants?|boil|seasoning)\b/i],
+[D, 'insect', 'Made from insects. Scholars differ on it.', '(?:crickets?|mealworms?|grasshoppers?|chapulines|silkworms?|insects?)(?: (?:powder|flour|protein|larvae|pupae))?', null, /^\s*(?:filling|pies?|cookies?|mint|cakes?|bars?|brownies?|fudge|ice cream|flavou?r\w*)\b/i], // a grasshopper pie is mint and cocoa
 [D, 'manteca', 'A fat that is often from a pig. The label does not say.', 'manteca', null, /^\s*(?:vegetal|de (?:cacao|cerdo|puerco|cacahuate))\b/i],
 [D, 'other', 'Often from an animal. The label does not say.', 'chondroitin(?: sulfate)?|castoreum|civet|ambergris|musk|mincemeat|glandulars?'],
 [D, 'other', 'Often made from shellfish. The label does not say.', 'glucosamine(?: (?:sulfate|hydrochloride|hcl))?'],
 ].map(([level, kind, why, words, before, behind]) => ({ level, kind, why, re: rx(words), before, behind }));
+const GROWN = /\b(?:(?:carrot|onion|celery|mirepoix|leek|garlic|cabbage|tomato(?:es)?|corn|mushrooms?|chick ?peas?|chikpea|garbanzo|bean|lentil|beet|truffle|apple|fennel|parsnip|pumpkin|squash|kelp|kombu|seaweed|miso|coconut|ginger|shallot|shiitake|porcini|yeast|barley|root|herb|relish|pepper|vegg?[a-z]*|vega?t[a-z]*|plants?|fermentation)(?: flavou?red)?|(?:vegan|vegetarian|plant[- ]based|vegetable)(?: [a-z]+){0,3})[ -]+(?:(?:protein|soup|base) )?$/i;
+const SWUM = /\b(?:tunas?|skipjack|salmon|cod|cod roe|pollo[ck]k|pollack|bonito|anchov(?:y|ies)|fish|halibut|snapper|haddock|sardines?|mackerel|trout|eel)(?: soup)?[ -]+$/i, OF_FISH = /^ (?:of|from) (?:the )?(?:tuna|salmon|cod|fish|bonito)$/i;
+const SHELLS = /\b(?:scallops?|cockles?|abalones?|cuttlefish|clams?|calms?|crabs?|lobsters?|shrimps?|oysters?|mussels?|squid)(?: soup)?[ -]+$/i, OF_SHELL = /^ (?:of|from) (?:the )?(?:clams?|lobsters?|crabs?|shrimps?|oysters?|mussels?|scallops?)$/i;
+const MEATFREE = /\b(?:vegan|vegetarian|plant[- ]based|meat ?less|meat[- ]?free|chik'?n|gardein|tofurky|lightlife|incogmeato|quorn|loma linda|field roast|beyond (?:meat|burger|beef|sausage|chicken|steak)|impossible (?:burger|beef|meat|sausage|pork|chicken|foods?))\b(?![- ](?:fed|diet|feed))/i;
+const PLANT_PART = /\b(?:textured|soya? protein|soy flour|(?:wheat )?gluten|wheat protein|(?:pea|faba|fava|mung bean|rice|potato|chickpea|vegetable) protein|tofu|tempeh|seitan|mycoprotein|jackfruit|konjac)\b/i;
+const TASTES = /^(?:[- ](?:base|fat|extract|broth|stock|cheese|type|style|fat type|ribeye|bone))*[- ]flavou?r(?:ing|ed)?\b(?!s)|^[- ]rub\b|^(?: (?!(?:and|with|in|plus|or)\b)[a-z]+)? seasoning\b/i;
+const POURED = /^(?:[- ](?:wine|whiske?y|bourbon|rum|scotch|brandy|liqueurs?|liquors?|beer|ale|stout|cream|kentucky|tennessee|irish|straight|type|style|brand))*[- ]flavou?r(?:s|ings?|ed)?\b/i;
 const ADJ = '(?:(?:organic|fresh|frozen|natural|all|boneless|bone[- ]in|skinless|skin[- ]on|raw|uncooked|cooked|fully|smoked|hickory|dried|aged|cured|uncured|seasoned|marinated|sliced|diced|chopped|shredded|pulled|ground|lean|whole|premium|usda|choice|prime|halved|braised|roasted|grilled|breaded|crispy|fried|grass[- ]fed|free[- ]range|sweet|dry|ruby|tawny|white|red|imported|domestic|mild|sharp|baby|low[- ]moisture|part[- ]skim|natural|and|&)[ -]+)*';
-const alone = words => new RegExp(`^[^a-z]*${ADJ}(${words})[^a-z]*$`, 'i');
+const POUR = '(?:(?:organic|natural|dry|sweet|semi|white|red|rose|ruby|tawny|sparkling|aged|salted|reduced|cooking|table|dessert|cream|california|californian|napa|spanish|italian|french|german|portuguese|chilean|australian|american|irish|english|belgian|scottish|baltic|imperial|coffee|chocolate|milk|oatmeal|robust|smoked|vintage|blue)[ -]+)*';
+const alone = (words, first = ADJ, last = '') => new RegExp(`^[^a-z]*${first}(${words})${last}[^a-z]*$`, 'i');
 const ALONE = [
-[H, 'meat', SLAUGHTER, 'buffalo|chuck|chops?|loins?|tenderloins?|(?:back |baby back |spare ?|short )?ribs|boudin|tasso|wagyu|kobe|angus|kidneys?|hearts?|tongues?|marrow|feet|wings?|wingettes?|drumm?ettes?|drumsticks?|thighs?|breasts?|drippings?|rendered fat|hocks?|partridge|hare|iberico|pata negra'],
-[D, 'other', 'Mostly made with meat. The label does not say.', 'gravy|patties|tenders|nuggets|cutlets?|skins?|medallions|pate|casings?|menudo'],
-[H, 'pork', 'Meat from a pig.', 'flask|ister'],
-[H, 'drink', DRINK, 'licor|port|porter|bock|burgundy|chablis|claret|scotch|vin|cream sherry|michiu|curacao|blue curacao|cassis|cura\u00e7ao|spirits?'],
+[H, 'meat', SLAUGHTER, 'roosters?|wild game|pan drippings?|squirrel|raccoon|rattlesnake|antelope|caribou|yak|flat irons?|eye of round|(?:top|bottom) rounds?|chateaubriand|porterhouse|(?:ny|new york) strips?|strip ?loins?|rib ?roast|st\\.? louis (?:style )?(?:spare ?)?ribs|osso ?buco|london broil|buffalo|chuck|chops?|loins?|tenderloins?|(?:(?:loin )?back |baby back |spare ?|short )?ribs|boudin|tasso|wagyu|kobe|angus|kidneys?|hearts?|tongues?|marrow|feet|wings?|wingettes?|drumm?ettes?|drumsticks?|thighs?|breasts?|shanks?|flank|necks?|neck ?bones?|brains|spleen|cow ?heels?|tri[- ]?tip|beef ?steaks?|(?:pot|rump|chuck) roast|short loins?|cabrito|lengua|tripas|cabeza|suadero|chuletas?|costillas|tasajo|higado|conejo|drippings?|rendered fat|hocks?|partridge|hare|iberico|pata negra'],
+[D, 'other', 'Mostly made with meat. The label does not say.', 'gravy|patties|tenders|nuggets|cutlets?|skins?|medallions|pate|casings?|menudo|patty|burgers?|schnitzels?|escalopes?|corn ?dogs?|taquitos?|k[oe]ft[ae]s?|kafta|kibbeh|keema|albondigas|[gk]albi|bulgogi|yakitori|gyudon|karaage|sisig|mechado|bulalo|cassoulet|coq au vin|carpaccio|tartare|mince|white pudding|mondongo|picadillo|kishka|kiszka|brats?|galantin[ae]|(?:lil |little )?smokies|bangers?|saveloys?|haslet|polony|kranskys?|chipolatas?|(?:smoked|hot) links|weenies|bolognese(?: sauce)?|ragu|faggots?|scotch eggs?|luncheon loaf|pibil|adobada|(?:olive|pimento) loaf|breakfast links?|bovril|bakkwa|rousong|chicharon'],
+[D, 'shellac', 'A shiny coat or a red color made from the resin of an insect.', '(?:(?:refined|food grade|red|natural|purified|bleached|dewaxed) )?lac(?! ?\\d)(?: (?:colou?r|dye|extract))?'],
+[H, 'pork', 'Meat from a pig.', "(?:(?:back|streaky|smoked|unsmoked) )*rashers?|cochinita(?: pibil)?|streak o[f'\u2019]? ?lean|" + 'flask|ister|tonkatsu|chash?u|hog ?maws?|chitlins|souse|zampone|lonza|piglet|pernil|cueritos'],
+[H, 'blood', 'Blood is haram.', 'plasma|dinuguan|moronga|kaszanka'],
+[H, 'drink', DRINK, 'licor|vin|cassis|spirits?|chartreuse|umeshu|lillet|applejack|tia maria|vin santo|asti spumante|hua ?diao'],
+[H, 'drink', DRINK, 'port|porter|bock|burgundy|chablis|claret|scotch|sherry|michiu|cura[c\u00e7]ao|cava|bordeaux|beaujolais|rioja|barolo|soave|lambrusco|spumante|sangiovese|gewurztraminer|semillon|viognier|muscadet|albarino|chenin blanc|grenache|mourvedre|primitivo|nebbiolo|barbera|valpolicella|amarone|montepulciano|gruner veltliner|torrontes|carmenere|petit verdot|tokaji?|retsina|gluhwein|aquavit|metaxa|benedictine|midori|cynar|fernet|st[. ]*germain|pulque|budweiser|heineken|corona(?: extra)?', POUR, '(?: (?:wine|beer|reduction|reserva|riserva|superiore|doc|docg))*'],
 [M, 'cheese', 'Cheese is made with enzymes. The label does not say where they come from.', 'swiss|jack|comte|cheshire|lancashire|oaxaca|american|leicester|gloucester|quesadilla|piave|tomme|cantal|grana|chihuahua'],
-].map(([level, kind, why, words]) => ({ level, kind, why, re: alone(words) }));
+].map(([level, kind, why, words, first, last]) => ({ level, kind, why, re: alone(words, first, last), pours: !!first }));
 const TREATED = /^[^a-z]*(?:(?:ingredients?|contains?|containing|chicken|turkey|beef|pork|meat|ham|bacon)\b[ :]*)*(?:dry )?(?:cured?|rubbed|coated|marinated|basted|injected|brined|enhanced|glazed|breaded|battered|pre-?dusted|seasoned|based)[ -]*(?:with|in)\b/i;
 const SOLUTION = /\b(?:up to|nte|with|contain(?:s|ing)?|exceed)\b[^.;,]{0,24}\d[\d.]* ?%[^.;,]{0,40}\b(?:solution|marinade|brine)\b|\bsolution ingredients?\b|^[^a-z]*solution\b|\b(?:added|basting|injected|marinade|seasoning|curing) solution\b/i;
 const EXTRA = /\b(?:solution|brine|marinade|cure|curing|rub|seasoning|coating|glaze|breading|breader|batter|pre-?dust|injection)s?(?: mix| packet| blend)?\s*(?:ingredients?\W*)?$/i; // a heading: these are the parts of what was put on it
@@ -376,14 +424,14 @@ const FROM_SEA = new RegExp(`\\b(?:${FISHY})\\b`, 'i'), KEEPS = new RegExp(`\\b(
 const OTHER_FOOD = new RegExp(`\\b(?:${FISHY}|tofu|tempeh|seitan|mushrooms?|vegetables?|olives?|potato(?:es)?|onions?|cauliflower|broccoli|carrots?|peppers|tomato(?:es)?|beans?|chickpeas?|rice|pasta|noodles|nuts?|peanuts?|almonds?|cashews?|pecans?|walnuts?|pistachios?|raisins?|cranberries|dates|figs|seeds?|milk|eggs?|cheese|cucumbers?|cabbage|jackfruit|artichokes?|avocados?|corn|seaweed|pretzels?|plantains?)\\b`, 'i');
 const GRAIN = set('malt malted malts barley wheat rye oats oat corn maize rice millet sorghum buckwheat grain grains spelt adjuncts grist select pale caramel roasted caramelized munich pilsner vienna crystal');
 const BREWED = set('water filtered purified mineral spring carbonated hop hops yeast yeasts ale lager brewers koji aspergillus oryzae sugar sugars cane beet honey salt sea organic and or with contains contain ingredients may from extract extracts natural flavor flavors flavour color colour citric acid lactic ascorbic phosphoric carbon dioxide co2 sulfites sulphites sulfite metabisulfite potassium grapes grape must apple apples pear pears juice concentrate fruit cherries raspberries cranberries strawberries peach apricot orange peel coriander herbs spices syrup fructose glucose dextrose corn high enzymes enzyme glutinous sweet sticky steamed fermented starter puree one more of the an a hallertau citra cascade');
-const NAMED = 'cheddar|chedder|mozzarella|mozarella|mozzarela|parmesan|parmesean|parmigiano(?:[- ]reggiano)?|(?:pecorino )?romano|pecorino|gouda|provolone|asiago|havarti|feta|brie|camembert|gorgonzola|roquefort|stilton|cheez(?: whiz)?|caciocavallo|scamorza|stracchino|taleggio|kefalotyri|kasseri|m[iy]zithra|bocconcini|reblochon|tilsit(?:er)?|(?:red )?leicester|(?:double )?gloucester|wensleydale|caerphilly|morbier|montasio|crescenza|robiola|quesillo|asadero|kashkaval|sulu?guni|a[ck]kawi|akawi|nabulsi|mimolette|grana padano|parmigiana|port salut|chevre|pepperjack|maasdam|bellavitano|manchega|shropshire|leerdammer|queso|muenster|monterey jack|monterrey jack|pepper ?jack|colby(?:[- ]jack)?|gruyere|emmental(?:er)?|manchego|edam|cotija|queso(?: (?:fresco|blanco|quesadilla|anejo|oaxaca|dip))?|halloumi|fontina|burrata|limburger|raclette|jarlsberg|boursin|velveeta|fromage|formaggio|cheesecake';
+const NAMED = 'co-?jack|danish blue|cambozola|kaseri|graviera|butterk[a\u00e4]se|idiazabal|tetilla|cheddar|chedder|mozzarella|mozarella|mozzarela|parmesan|parmesean|parmigiano(?:[- ]reggiano)?|(?:pecorino )?romano|pecorino|gouda|provolone|asiago|havarti|feta|brie|camembert|gorgonzola|roquefort|stilton|cheez(?: whiz)?|caciocavallo|scamorza|stracchino|taleggio|kefalotyri|kasseri|m[iy]zithra|bocconcini|reblochon|tilsit(?:er)?|(?:red )?leicester|(?:double )?gloucester|wensleydale|caerphilly|morbier|montasio|crescenza|robiola|quesillo|asadero|kashkaval|sulu?guni|a[ck]kawi|akawi|nabulsi|mimolette|grana padano|parmigiana|port salut|chevre|pepperjack|maasdam|bellavitano|manchega|shropshire|leerdammer|queso|muenster|monterey jack|monterrey jack|pepper ?jack|colby(?:[- ]jack)?|gruyere|emmental(?:er)?|manchego|edam|cotija|queso(?: (?:fresco|blanco|quesadilla|anejo|oaxaca|dip))?|halloumi|fontina|burrata|limburger|raclette|jarlsberg|boursin|velveeta|fromage|formaggio|cheesecakes?';
 const YOUNG = 'cream cheese|neufchatel(?: cheese)?|cottage cheese|farmers?\'?s? cheese|ricotta(?: cheese)?|mascarpone(?: cheese)?|quark|paneer';
 const CHEESE = rx(`(?:(?:sharp|mild|extra|aged|white|yellow|hard|shredded|grated|low[- ]moisture|part[- ]skim|pasteurized|process(?:ed)?|dried|dehydrated|natural|real|organic|nonfat|low[- ]fat|reduced[- ]fat|enzyme[- ]modified|goat|sheep|blue|bleu|swiss|american|jack|italian|mexican|string|granular|imitation|(?:${NAMED})(?:,? and|,| &)?) )*(?:${YOUNG}|cheeses?(?: powders?| curds?| crumbles| blend| product| food| sauce)?|${NAMED})(?: cheeses?(?: powder| product)?)?`);
-const FRESH = new RegExp(`(?:${YOUNG})`, 'i');
+const FRESH = new RegExp(`(?:${YOUNG}|cheesecakes?)`, 'i'), DAIRY = /\b(?:milks?|creams?|whey|casein\w*|buttermilk|curds?|cheeses?|cultures?|enzymes?|rennets?)\b/i;
 const NOT_CHEESE = /(?:vegan|plant[- ]based|dairy[- ]free|non[- ]?dairy|cashew|almond|soy|tofu|nut|vegetarian|no|without|not|head)[- ]\s*$/i;
-const NO_CHEESE_BEHIND = /^(?:[- ]free\b|\s*(?:cultures?|starter|cloth|beans?|enzymes?)\b)/i, TASTE = /^[- ]?\s*(?:flavou?r\w*|style|type|seasoning flavou?r)\b/i;
+const NO_CHEESE_BEHIND = /^(?:[- ]free\b|\s*(?:cultures?|starter|cloth|beans?|enzymes?)\b|\s*(?:type |style |alternative )?(?:vegan|plant[- ]based|dairy[- ]free|non[- ]?dairy)\b)/i, INSTEAD = /^\s*(?:[- ]?(?:style|type) )?(?:cheese )?(?:alternatives?|substitutes?|analog(?:ue)?s?|replacers?)\b/i, SEASONED = /^(?: (?!(?:and|with|in|plus|or)\b)[a-z&]+){0,3} seasoning\b/i, TASTE = /^[- ]?\s*(?:flavou?r\w*|(?:style|type)(?: flavou?r\w*)?|seasoning flavou?r)\b/i;
 const FINE_INSIDE = new RegExp(`\\b${FINE}(?:[- ]+(?:derived|based|sourced?|produced|origin|type|grade|milk|clotting|coagulating|cheese|non[- ]gmo|organic|and|or|&|${FINE}))*[- ]+(?:rennets?|enzymes?|coagulants?|lipases?|chymosin|rennin|pepsin)`, 'i');
-const MADE_FINE = new RegExp(`\\b(?:enzymes?|rennets?|cheeses?)(?: used| in this product)*(?: is| are|)(?: made| comes?| derived| produced|)(?: only|)(?: with| using| from| of|)(?: only|) ${FINE}(?: (?:sources?|origin|rennets?|enzymes?)|[^a-z]|$)`, 'i');
+const MADE_FINE = new RegExp(`\\b(?:enzymes?|rennets?)(?: used)?(?: in (?:the |our |this |these |all )*(?:cheeses?|products?))?(?: (?:is|are)(?: all)?(?: (?:made|derived|produced|sourced|obtained))?| (?:that )?comes?)(?: only| solely)?(?: with| using| from| of| by)?(?: only| an?| the)? ${FINE_AFTER}(?: (?:sources?|origin|rennets?|enzymes?|derived|based|fermentation)\\b|\\s*(?:[^a-z\\s]|$))|\\bcheeses?(?: used)?(?: in (?:the |our |this |these |all )*products?)? (?:is|are) (?:made|produced)(?: only)?(?: with| using| from)(?: only)? ${FINE_AFTER}(?:[- ](?:derived|based))? (?:rennets?|enzymes?|coagulants?)`, 'i');
 const SHORT = /(?:^|[^a-z])(?:[a-z]|no|nos|st|inc|co|ltd|vit|approx|var|spp?|min|max|oz|lb|dr)$/i;
 const stop = (t, i) => t[i] === '.' && !/\d/.test(t[i + 1] || '') && !SHORT.test(t.slice(Math.max(0, i - 8), i)); // not in 0.5, not in "No. 40"
 function parse(t, s, e) {
@@ -497,11 +545,70 @@ if (tree.left && !/[)\]][^)\]]{40}/.test(t.slice(tree.from, z.e))) return true; 
 }
 if (!z.opened && (/^\s*[,;)\]&\/]/.test(x) || tree.early || (first && finishes(first[1])))) return true;
 const rows = x.split('\n').filter(l => /[a-z]/i.test(l)); // the picture ends in the middle of the words
+if (x.split('\n').some((l, i) => i > 0 && /^\s*(?:[,;]|\.\s*$)/.test(l))) return true; // no printed line begins with a comma
 return rows.length > 1 && rows.some((l, i) => {
 const a = /[a-z]+$/i.exec(l.trimEnd()), b = /^\s*([a-z]+)/i.exec(l);
 return (i < rows.length - 1 && a && starts(a[0])) || (i > 0 && b && finishes(b[1]));
 });
 }
+const STATE = '[ \\t]*,?[ \\t]*\\n?[ \\t]*(?:a[klrz]|c[aot]|d[ce]|fl|ga|hi|i[adln]|k[sy]|la|m[adeinost]|n[cdehjmvy]|o[hkr]|p[ar]|ri|s[cd]|t[nx]|ut|v[at]|w[aivy])\\b\\.?[ \\t,]*\\d{5}(?!\\d)';
+const TURKISH = '(?:istanbul|ankara|izmir|bursa|konya|gaziantep|kayseri|eskisehir|karaman|adana|mersin|manisa|denizli|antalya|kocaeli|sakarya|samsun|trabzon|malatya|aydin|balikesir|corum|diyarbakir|hatay|izmit|tekirdag|canakkale|mugla|afyon(?:karahisar)?|isparta|giresun|rize|nevsehir|duzce|edirne|kirklareli|yalova|kutahya|sivas|tokat|elazig|mardin|osmaniye|kahramanmaras|sanliurfa|tuzla|esenyurt|beylikduzu|hadimkoy|gebze|umraniye|kemalpasa|inegol|akhisar|torbali|menemen|nizip|silivri|corlu|cerkezkoy|a\\. ?s\\.|sti\\.|tic\\.)';
+const ADDRESS = [
+`\\b(?:buffalo|antelope|caribou|madeira(?: beach)?|malaga|bourbon|colby|muenster|munster|burgundy|sherry|weiner|pigeon|turkey|duck|chicken|wing)${STATE}`,
+'\\bbuffalo[ \\t]*,?[ \\t]*n\\.?y\\b|\\bduck,[ \\t]*nc\\b|\\bangus,?[ \\t]+(?:ontario|on[ \\t]+[a-z]\\d)',
+'\\b(?:elk|deer|goose|ducks?|turkey|buffalo|rabbit|quail|pheasant|moose|bear|horse|pigeon|antelope|caribou|bison)[ \\t]+(?:grove|park|creek|lodge|lake|river|mound|ridge|springs?|valley|village|station|island|falls|gap|mountain|forge|meadows?|heights|crossing|hollow|canyon|county|hill|beach)\\b',
+"\\bham lake\\b|\\brib (?:lake|mountain)\\b|\\brum river\\b|\\bbrandy station\\b|\\blamb'?s grove\\b|\\bmadeira beach\\b|\\bbeer[- ]?shev?a\\b|\\bbeer[- ]sheba\\b",
+`\\belk[ \\t]+(?:city|horn|point|garden|rapids|run)${STATE}`,
+`\\b\\d{2,6}[ \\t]+(?:(?:[nsew]\\.?|north|south|east|west|old|new|upper|lower)[ \\t]+)?(?:[a-z][a-z.']*[ \\t]+)?(?:elk|deer|goose|duck|turkey|buffalo|rabbit|quail|pheasant|moose|lamb|ham|sherry|brandy|rum|bison|wine|beer|lager|bourbon|port|butchers?|parmesan|romano|colby)(?:'s)?(?:[ \\t]+[a-z]+)?[ \\t]+(?:street|st|road|rd|avenue|ave|drive|lane|ln|blvd|boulevard|parkway|pkwy|highway|hwy|turnpike)\\b(?=\\.?[ \\t]*(?:$|[\\n,;.#]|suite|ste\\b|unit|(?:[a-z.']+[ \\t]+){0,2}[a-z.']+${STATE}))`,
+'\\b(?:bourbon|sherry|buffalo|elk|deer|turkey) (?:street|road|lane|avenue|ave|blvd)\\b',
+'\\bbologna[ \\t]*(?:\\(bo\\))?[ \\t,/-]+ital(?:y|ia)\\b|\\bin chianti\\b|\\bla rioja\\b|\\btequila,?[ \\t]+jalisco\\b|\\bjerez de (?:la frontera|garcia|los caballeros)\\b|\\bkobe,?[ \\t]+(?:hyogo|japan)\\b|\\b(?:gouda|edam),?[ \\t]+(?:holland|(?:the )?netherlands)\\b',
+'\\b(?:\\d{5}|\\d{4} ?[a-z]{2}|\\d{4}-\\d{3}|\\d{3}-\\d{4})[ \\t]+(?:bologna|cognac|marsala|bordeaux|chablis|cassis|barolo|jerez|porto|madeira|malaga|gorgonzola|asiago|camembert|roquefort|gouda|edam|munster|muenster|kobe)(?=[ \\t]*(?:$|[\\n,.(/-]))',
+`\\b${TURKISH}[\\s,./()-]*turkey(?=\\s*(?:$|[\\n.;,)(/+]|tel|phone|www|made))|\\brepublic of turkey\\b|\\bturkey[ \\t]*[/(-][ \\t]*turk(?:iye|ei)\\b|\\bturkiye[ \\t]*[/(-][ \\t]*turkey\\b|\\bturkey[\\s,.;:()-]*(?:(?:tel|phone|fax)[.: ]*)?\\+ ?90\\b`,
+"\\b(?:boar'?s head|lamb weston|pigs fly|wine country|honey ?baked ham(?=,? (?:company|co\\b|llc|inc\\b))|omaha steaks|cheesecake factory|chuck e\\.? cheese'?s?|romano'?s macaroni|meat church|bone suckin'?|bones coffee|gin[ -]gins?|ale[- ]8[- ]one|three little pigs|flying goose|mother goose|duck commander|chicken soup for the soul|steak '?n'? shake|beer nuts)\\b",
+].map(x => new RegExp(x, 'gi'));
+const AT_HOME = /\b(?:sanayi|gida|turkiye|san\. ?ve ?tic|ltd\. ?sti)\b|\+ ?90[ (]?\d|\.com\.tr\b/i;
+function address(t) { // [from, to] of every such place; the letters are only folded one for one, so the places stay the same
+const x = t.replace(/[\u2018\u2019]/g, "'").replace(/[\u0130\u0131]/g, 'i').replace(/[\u015e\u015f]/g, 's').replace(/[\u011e\u011f]/g, 'g').replace(/[\u00dc\u00fc]/g, 'u').replace(/[\u00d6\u00f6]/g, 'o').replace(/[\u00c7\u00e7]/g, 'c').replace(/[\u2013\u2014]/g, '-'), out = [];
+for (const re of ADDRESS) for (const m of x.matchAll(re)) if (!/(?:\bc\.? ?i\.?|\be|\bins|\bno\.?|#|\b(?:red|yellow|blue|green|orange|lake|starch|color|colour))\s*$/i.test(x.slice(Math.max(0, m.index - 9), m.index))) out.push([m.index, m.index + m[0].length]); // "E 1422" is no postal code
+if (AT_HOME.test(x)) for (const m of x.matchAll(/\b([a-z]{3,24})[\s,./()-]{0,6}turkey(?=\s*(?:$|[\n.)(/+]|tel|phone|www))/gi)) if (!known(m[1]) && /\b(?:sanayi|gida|cad|mah|sok|osb|bolgesi|tic|san|ltd|sti|no)\b|\b\d{5}\b|\+ ?90/i.test(x.slice(Math.max(x.lastIndexOf('\n', m.index) + 1, m.index - 90), m.index))) out.push([m.index, m.index + m[0].length]); // a town nobody listed, behind the words of a Turkish address
+return out;
+}
+const TAIL = '(?:\\b(?:lbs?|oz|tbsp|tsp|pkgs?|mins?)\\.|\\([^()\\n]{0,60}\\)|(?!\\b(?:ingredients?|contains?)\\b)[^.!?\\n()\\[\\]])';
+const LINE = '(^|[\\n.!?)\\]\u2022|])([ \\t*\u2022-]*(?:\\d[.)][ \\t]*)?)', SENTENCE = '(^|[.!?][)"\'*]?\\s|\\n[ \\t]*\\n)(\\s*[*\u2022-]*(?:\\d[.)][ \\t]*)?)';
+const ASIDE = [
+[LINE, `(?:just|simply) add\\b${TAIL}{0,70}`],
+[LINE, `add (?:it |them |some |a little |a dash )?to (?:your |any |taste|soups?|stews?|sauces?|salads?|meats?|chicken|beef|rice|pasta|eggs)${TAIL}{0,90}`],
+[LINE, `(?:what )?you(?:'ll| will)? need\\b${TAIL}{0,120}`],
+[LINE, `(?:quick|easy|simple|sample) recipes?(?: ideas?)?\\b[!:?]?${TAIL}{0,120}`],
+[LINE, `(?:use|mix|toss|combine|cook) (?:it |this )?with\\b${TAIL}{0,90}`],
+[LINE, `(?:(?:recommended|not) for|recommended (?:on|with))\\b${TAIL}{0,90}`],
+[LINE, `(?:keep|wash|separate|handle|avoid|safe handling|do not)\\b${TAIL}{0,50}\\braw (?:meats?|poultry|chicken|beef)\\b${TAIL}{0,70}`],
+[LINE, `(?:shown|pictured|(?:picture|photo|image)(?: is| shows?)?)\\b${TAIL}{0,80}`],
+[LINE, `(?:also (?:available|try)|look for (?:our|these|other|more|all)|try (?:all|any) (?:of )?(?:our|these|the)|(?:try|see|check out) our other|collect (?:them )?all)\\b[!:?]?${TAIL}{0,60}[!:?]?${TAIL}{0,90}`],
+[LINE, `(?:diet(?:ary)? )?exchanges?(?: per serving)?[ \\t]*:${TAIL}{0,90}`],
+[SENTENCE, `to (?:make|prepare|cook|serve) ${TAIL}{0,120}`],
+[SENTENCE, `(?:free (?:from|of)|not made with|made without|(?:does|do) not contain|contains no(?! more| less|t))\\b${TAIL}{0,110}`],
+[SENTENCE, `(?:brown|cook|grill|heat|season|stir|marinate|place|drain) (?:\\d|the|your|until|together|both sides)\\b${TAIL}{0,110}`],
+].map(([begin, x]) => new RegExp(`${begin}(${x})`, 'gi'));
+function asides(t) {
+const x = t.replace(/[\u2018\u2019]/g, "'"), out = [], headed = /\bingredients?\b[ \t]*[:;.\n]/i.test(x);
+for (const re of ASIDE) for (const m of x.matchAll(re)) {
+const s = m.index + m[1].length + m[2].length, e = s + m[3].length;
+const before = x.slice(0, s).trimEnd(), list = before.search(/\bingredients?\b[ \t]*[:;.\n]/i);
+if (/,/.test(m[3]) ? !headed || (list >= 0 && !/[.!?]["')*]*$/.test(before)) : list >= 0 && /[,;:(\[&]$/.test(before)) continue; // with commas in it only before the list, or behind its full stop: a phone may read the next column into the list
+if (/^\s*(?:[.!?\n)]|$|ingredients?\b|contains?\b)/i.test(x.slice(e, e + 40))) out.push([s, e]); // the whole sentence or nothing
+}
+for (const m of x.matchAll(/(?:^|[\n.!?,;:])(\s*(?:[a-z'-]+ ){1,2}not included\b)/gi)) out.push([m.index + m[0].length - m[1].length, m.index + m[0].length]);
+for (const m of x.matchAll(/\b1[- .]\(?8(?:00|33|44|55|66|77|88)\)?[- .][a-z][a-z0-9-]{3,13}\b/gi)) out.push([m.index, m.index + m[0].length]); // 1-800-TURKEY
+return out;
+}
+const BREAK = first => { const any = `(?:(?!\\b(?:${first})\\b)[^\\n])`; return `([ \\t]*\\n${any}{2,70}(?:\\n[ \\t]*)?|[ \\t]+(?=[a-z0-9])${any}{2,70}\\n[ \\t]*)`; }; // a line break and other words, but not the first half once more
+const HALVES = [['vanilla(?: beans?)?|almonds?|lemons?|oranges?|(?:pepper|spear)?mint|anise|rum', '(?:beans? )?extracts?'], ['soya?', 'sauce'], ["confectioner'?s?'?|resinous", 'glaze']].map(([a, b]) => new RegExp(`\\b(?:${a})(?:([^,;()\\[\\]\\n]{2,90}?)|${BREAK(a)})\\b(?:${b})\\b`, 'gi'));
+const JOINED = set('and with other pure natural organic artificial imitation bourbon madagascar mexican tahitian extra cold pressed fold double single strength alcohol free non gmo certified fair trade whole ground dried raw premium real flavor flavors flavored flavoring flavour flavours flavouring');
+const strays = x => tokens(x, 0, x.length).filter(y => y.w.length > 2 && !FOOD.has(y.w) && !JOINED.has(y.w)).length, between = x => /\d/.test(x) || (strays(x) > 0 && !/[,;]/.test(x));
+const torn = t => HALVES.some(re => [...t.matchAll(re)].some(m => (m[1] ? strays(m[1]) > 1 && !/[.:]/.test(m[1]) : between(m[2]))));
+const PARTED = [`\\b(?:chocolate|cocoa|cacao)()${BREAK('chocolate|cocoa|cacao')}(liquors?)\\b`, `\\b((?:(?:red|white|rice|rose|cooking) )?(?:wine|sherry|champagne))${BREAK('wine|sherry|champagne')}()vinegars?\\b`, `\\b(bourbon)${BREAK('bourbon')}()vanilla\\b`].map(x => new RegExp(x, 'gi'));
+const parted = t => PARTED.flatMap(re => [...t.matchAll(re)].filter(m => between(m[2])).map(m => (m[1] ? [m.index, m.index + m[1].length] : [m.index + m[0].length - m[3].length, m.index + m[0].length])));
 function remarks(t) { // "may contain", "made in a facility": what comes behind, to the end of the sentence
 const out = [];
 each(NOTE, t, (s, e, w) => {
@@ -531,9 +638,13 @@ const WHY = { cheese: 'Cheese is made with enzymes. The label does not say where
 marsh: 'Most marshmallows are made with gelatin. The label does not list what is in these.', gummy: 'Most gummies are made with gelatin. The label does not list what is in these.', soy: 'These are the parts of a brewed soy sauce. Brewing makes a little alcohol by itself.',
 brew: 'These are the parts of a brewed drink. The label does not say if alcohol is in it.',
 front: { pork: 'Meat from a pig. The name says it, the list does not.', meat: 'Halal only when the animal was slaughtered the halal way. The name does not say so.', drink: 'A drink with alcohol. The name says it, the list does not.', taste: 'The name says it. The list only says flavor or seasoning, not what gives that taste.' },
+kosher: 'Kosher gelatin can come from an animal that was not slaughtered the kosher way, and the label does not say which animal it is.', // a kosher mark answers another question than ours
+koshers: 'Kosher and halal are not the same thing. The label does not say how the animal was slaughtered.',
+dflavor: 'The label calls this a flavor. It does not say if alcohol is in it.', mflavor: 'The label calls this a flavor. It does not say if real meat is in it.',
+cow: 'From a cow. Kosher gelatin can come from cows that were not slaughtered the kosher way.',
 claim: 'The pack says halal, but the list names no halal source for this.' };
 const TELL = {
-carmine: w => `the ${w}, a red color made from insects`, shellac: w => `the ${w}, a shiny coat made from the resin of an insect`, vanilla: w => `the ${w}, which is made with alcohol`,
+carmine: w => `the ${w}, a red color made from insects`, shellac: w => (/^(?!.*(?:shel|resin|glaze)).*\blac\b/i.test(w) ? `the ${w}, which is made from the resin of an insect` : `the ${w}, a shiny coat made from the resin of an insect`), vanilla: w => `the ${w}, which is made with alcohol`,
 extract: w => `the ${w}. Extracts like this are often made with alcohol`, dflavor: w => `the ${w}. The label does not say if alcohol is in it`, mflavor: w => `the ${w}. The label does not say if real meat is in it`,
 cflavor: w => `the ${w}. The label does not say if real cheese is in it`, soy: w => `the ${w}. Brewing makes a little alcohol by itself`, soylist: () => 'the brewing. A brewed soy sauce makes a little alcohol by itself', brew: () => 'the brewing. These are the parts of a beer or a wine, and the label does not say if alcohol is in it', sea: w => `the ${w}. Muslims differ on shellfish`,
 insect: w => `the ${w}. Scholars differ on insects`, free: w => `the ${w}. A trace of alcohol can stay in it`, alcohol: () => 'the alcohol that carries the flavor', trace: () => 'the alcohol. The label says there is only a little', barrel: w => `the ${w}. The barrel held alcohol before`,
@@ -542,19 +653,28 @@ claim: w => `the halal mark. The list itself names no halal source for the ${w}`
 };
 const NUMBERED = { 120: 'carmine', 441: 'gelatin', 542: 'bone phosphate', 904: 'shellac', 1101: 'enzymes', 1104: 'enzymes', 1510: 'alcohol' };
 function label(h) { // the word as it can stand in a sentence
+if (/^(?:(?:of|from|derived from) )?(?:an )?animals?(?:[- ](?:origin|sources?|derived|based))?$/i.test(h.text.trim())) return 'something from an animal';
+if (/^(?:beefy|meaty)$/i.test(h.text.trim())) return `${h.text.trim().toLowerCase()} taste`;
+if (/^bovine (?:origin|sources?)$/i.test(h.text.trim())) return 'something from a cow';
+if (/^(?:beet ?(?:fat|tallow)|beefat|park )/i.test(h.text)) return `${h.text.toLowerCase().replace(/^beet ?/, 'beef ').replace(/^beefat/, 'beef fat').replace(/^park/, 'pork')} (printed as \u201c${h.text.toLowerCase()}\u201d)`;
+if (h.kind === 'carmine' && /75470/.test(h.text)) return 'carmine (CI 75470)';
+if (h.kind === 'shellac' && /^(?:c?o.*ct|conf).*gla(?:ze[sd]?|ce|ss|re)$/i.test(h.text)) return "confectioner's glaze"; // it is often misspelled
+const of = (h.kind === 'vanilla' || h.kind === 'extract') && /\bextract(?:ive)?s? of\b.*?(vanilla|almond|lemon|orange|peppermint|mint|coffee|rum|maple|anise|hazelnut|cinnamon)/i.exec(h.text);
+if (of) return `${of[1].toLowerCase()} extract`;
 const no = /^(?:e|ins)[ -]?(\d{3,4})[a-i]?$/i.exec(h.text.trim());
 if (no) return `E${no[1]}${NUMBERED[no[1]] ? ` (${NUMBERED[no[1]]})` : ''}`;
-const x = h.text.replace(/\s+/g, ' ').trim(), own = x.replace(/\s*[(\[].*$/, '').toLowerCase(), from = [PIG, /\b(?:beef|bovine|cows?|cattle)\b/i, /\bchicken\b/i, /\bfish\b/i].findIndex(r => r.test(x.slice(own.length)));
+const x = h.text.replace(/\s+/g, ' ').trim(), own = x.replace(/\s*[(\[].*$/, '').toLowerCase().replace(/(?:^|[- ])(flavou?r)ed$/, ' $1').replace(/^((?!.*cheese).*[ -](?:style|type))$/, h.kind === 'cflavor' ? '$1 cheese' : '$1'), from = [PIG, /\b(?:beef|bovine|cows?|cattle)\b/i, /\bchicken\b/i, /\bfish\b/i].findIndex(r => r.test(x.slice(own.length)));
 return from > -1 && !LAND.test(own) ? `${['pork', 'beef', 'chicken', 'fish'][from]} ${own}` : own;
 }
 const two = hs => { const w = [...new Set(hs.map(label))]; return w.filter(a => !w.some(b => b !== a && b.includes(a) && w.indexOf(b) < w.indexOf(a))).slice(0, 2).join(' and '); };
+const FIRST = { pork: 0, drink: 1, alcohol: 1, blood: 1, rennet: 1, gelatin: 2, meat: 2, enzymes: 3, cheese: 4, lipo: 4, dough: 5 };
+const place = h => (PIG.test(h.text) ? 0 : h.kind in FIRST ? FIRST[h.kind] : 2), strongest = hits => [...hits].sort((a, b) => place(a) - place(b) || a.s - b.s);
 function sentence(top, hits) {
 const kinds = [...new Set(hits.map(h => h.kind))], of = k => hits.filter(h => h.kind === k);
 if (top === H) {
-const pig = of('pork'), drink = [...of('drink'), ...of('alcohol')], rest = hits.filter(h => h.kind !== 'pork' && h.kind !== 'drink' && h.kind !== 'alcohol' && h.kind !== 'blood');
-if (pig.length) return `It lists ${two([...pig, ...drink, ...rest])}.`;
-if (of('blood').length) return `It lists ${two([...of('blood'), ...rest])}.`;
-if (drink.length) return rest.length ? `It lists ${two([rest[0], drink[0]])}.` : `It lists ${two(drink)} as an ingredient.`;
+const drink = hits.filter(h => h.kind === 'drink' || h.kind === 'alcohol'), rest = hits.filter(h => !drink.includes(h));
+if (!place(hits[0]) || hits[0].kind === 'blood') return `It lists ${two(hits)}.`;
+if (drink.length) return rest.length ? `It lists ${two(hits)}.` : `It lists ${two(drink)} as an ingredient.`;
 return `It lists ${two(rest)} and names no halal source.`;
 }
 if (top === M) {
@@ -569,7 +689,7 @@ return `It depends on the ${firsts.map(h => (h.kind === 'claim' ? 'halal mark' :
 }
 const PIGGY = 'pork|bacon|hams?|prosciutto|salamis?|pepperoni|chorizo|bratwursts?|brats|kielbasa|carnitas|spare ?ribs|pancetta|mortadella|capicola|capocollo|andouille|soppressata|jamon|tocino';
 const BEASTS = 'beef|chicken|turkey|sausages?|hot ?dogs?|franks|frankfurters?|wieners?|weiners?|lamb|veal|duck|jerky|brisket|bologna|pastrami|sirloin|rib ?eye|tenderloins?|meat ?balls?|meat ?loaf|venison|bison|steaks?|meats?|mutton|drumsticks|gyros?|goat meat|short ribs|baby back ribs|wingettes|chuck roast|pot roast|roast beef|cold cuts|liverwurst|pollo|carne asada|salchichas?';
-const FRONT = new RegExp(`\\b(${PIGGY})\\b|\\b(${BEASTS})\\b|\\b(gelatin)\\b|\\b(mirin|cooking wines?|rice wines?|sake|beers?|lagers?|wines?)(?=\\s*(?:$|\\d))`, 'gi');
+const FRONT = new RegExp(`\\b(${PIGGY})\\b|\\b(${BEASTS})\\b|\\b(gelatin)\\b|\\b(mirin|cooking wines?|rice wines?|sake|beers?|lagers?|wines?)(?=\\s*(?:$|\\d))|\\b((?:hard|spiked) (?:(?:apple|pear|peach|sweet|iced?|black|green|cranberry|cherry|berry|orange|ginger|mango|citrus|lime|lemon|craft|dry) ){0,2}(?:ciders?|seltzers?|lemonades?|limeades?|teas?|sodas?|kombuchas?))\\b(?!\\s+(?:[a-z]+ )?(?:battered|glazed|braised|infused|soaked|cured|caramel|donuts?|doughnuts?|cheese|mustard|vinegar|sauce|glaze|breads?|cakes?|cand(?:y|ies)|gumm(?:y|ies)|jelly|jam|chips|flavou?r\\w*|mix|marinade|dressing|caramels?|brats?|sausages?)\\b)`, 'gi');
 const OTHER_BEAST = new RegExp(`\\b(?:beef|turkey|chicken|duck|lamb|veal|bison|venison|buffalo|elk|goat|ostrich)(?: (?:un)?(?:cured|smoked|cooked))? (?:${PIGGY})\\b`, 'i'); // turkey bacon is no pork
 const PLANTS = /\b(?:vegan|vegetarians?|veggies?|veg[ei]?|chik'?n|(?:from|made of|made with|of) (?:plants|vegetables)|vegetable (?:protein|based)|meat ?less|meat[- ]?free|(?:chicken|beef|turkey|fish|pork|bacon|ham|sausage|gelatine?)[- ]?(?:less|free)|plants?|plant[- ]based|soy|soya|tofu|tempeh|seitan|imitation|artificial|analogs?|analogues?|substitutes?|alternatives?|replacements?|mushrooms?|portobello|cauliflower|eggplant|beans?|lentils?|chickpeas?|falafel|jackfruit|no[- ](?:chicken|beef|meat|pork)|not[- ](?:chicken|beef|a)|without|fake|mock|faux|beyond|impossible|gardein|tofurky|morningstar|lightlife|field roast|quorn|loma linda|worthington|yves|incogmeato|upton'?s|no evil)\b/i;
 const NOT_THAT = /\b(?:tuna|(?:white)?fish|salmon|mackerel|sardines?|herring|anchov(?:y|ies)|swordfish|halibut|mahi|cod|pollock|tilapia|trout|whiting|shark|ahi|seafood|shrimps?|prawns?|craw ?fish|crayfish|mussels?|oysters?|whelks?|clams?|scallops?|squid|calamari|octopus|conch|abalone|langostinos?|escargots?|crab ?meat|(?:sunflower|coconut|nut|walnut|pecan|almond|melon|pumpkin|crab|lobster)(?: seed)? meats?|goat (?:cheese|milk|yogurt|butter|kefir)|non[- ]?alcoholic|alcohol[- ]?(?:free|removed)|de-?alcoholi[sz]ed|root|ginger|birch|butter ?beer|vinegar|vin[ae]i?grette|vinegarette|yeast|nutritional)\b|(?:fruit|coconut|mango|banana|pineapple|apple|beet|carrot|kale|papaya|date|pear|peach)[a-z &-]* jerky|\b(?:fig|date|chocolate|cocoa|cookie|biscuit) salami|\b(?:apricots?|figs?|hazelnuts?|raisins?|sultanas?|pistachios?|chestnuts?|bulgu?r|tahini|bay leaves|oregano)\b.*\bturkey\s*$/i; // the last one is the country
@@ -581,7 +701,7 @@ const FLAVORED = /^[ -]*(?:[a-z]+ )?(?:(?:artificially |naturally )?flavou?r\w*|
 const ITSELF = /\b(?:hams?|bacon|salamis?|pepperoni|prosciutto|chorizo|sausages?|hot ?dogs?|franks|frankfurters?|wieners?|weiners?|jerky|bratwursts?|brats|kielbasa|bologna|pastrami|meat ?balls?|meat ?loaf|carnitas|pancetta|mortadella|capicola|capocollo|andouille|soppressata|cold cuts|liverwurst|loins?|tenderloins?|sirloin|filets?|fillets?|chops?|breasts?|roast|ribs|back ?ribs|wings?|wingettes|thighs?|legs?|drumsticks?|patt(?:y|ies)|nuggets?|tenders?|strips?|slices?|sliced|diced|ground|cooked|smoked|boneless|skinless|bone[- ]in|fresh|raw|uncooked|seasoned|marinated|breaded|cured|uncured|deli|links?|pieces?|portions?|chunks?|cutlets?|medallions|shoulder|butt|belly|brisket|fritters?|dippers?|bites|shaved|shredded|pulled|carved|rotisserie|grilled|stuffed|wrapped|kabobs?)\b/i;
 function front(title) { // what the front says the food is: { word, kind, halal, itself, taste }, or null when it is a sauce for it or made of plants
 const x = String(title || '').normalize('NFD').replace(/[\u0300-\u036f\u00ae\u2122]/g, '').replace(/[\u2018\u2019]/g, "'").replace(/["\u201c\u201d]/g, '').replace(BRANDS, ' ').replace(/\s+/g, ' ').trim();
-if (!x || PLANTS.test(x) || NOT_THAT.test(x) || /\b(?:hot ?dog|burger|hamburger|bratwurst|brat|sausage|slider)s?\b.*\b(?:buns?|rolls?)\b/i.test(x)) return null;
+if (!x || PLANTS.test(x) || NOT_THAT.test(x) || /\b(?:hot ?dog|burger|hamburger|bratwurst|brat|sausage|slider)s?\b.*\b(?:buns?|rolls?)\b|\bgyros? (?:breads?|pitas?|flat ?breads?)\b/i.test(x)) return null;
 let helped = false, found = null, doubt = false, before = '';
 const taste = TASTY.test(x);
 for (const p of x.replace(/ - n - /gi, ' n ').split(/[,;|()\u2022/]| - | \u2013 /).map(y => y.trim()).filter(Boolean)) {
@@ -594,9 +714,9 @@ if (!flavored && (helped || HELPED.test(behind) || HELPFIRST.test(p.slice(0, m.i
 if (!found && /bacon/i.test(k[0]) && !CURED.test(behind)) found = { word: 'bacon', kind: 'pork', halal: says(x), itself: false, taste: true }; // bacon ranch dressing tastes of bacon, chicken seasoning is for chicken
 helped = doubt = true; continue;
 }
-if (m[4] && /\b(?:for|with|add|and|or|&)\s*$|\b(?:for|with|add)\b/i.test(p.slice(0, m.index))) continue;
+if ((m[4] || m[5]) && /\b(?:for|with|add|and|or|&)\s*$|\b(?:for|with|add)\b/i.test(p.slice(0, m.index))) continue;
 if (/\b(?:seasonings?|seasoning (?:mix|blend)|spice (?:mix|blend)|recipe mix|marinade|rub)$/i.test(p)) doubt = true; // "roast chicken with herbs seasoning" can be either
-if (!found) found = { word: (k[1] && !pig ? OTHER_BEAST.exec(p)[0] : k[0]).toLowerCase(), kind: k[1] ? (pig ? 'pork' : 'meat') : k[2] ? 'meat' : k[3] ? 'gelatin' : 'drink', halal: says(x), itself: !!k[4] || (!flavored && ITSELF.test(p)), taste: taste || flavored };
+if (!found) found = { word: (k[1] && !pig ? OTHER_BEAST.exec(p)[0] : k[0]).toLowerCase(), kind: k[1] ? (pig ? 'pork' : 'meat') : k[2] ? 'meat' : k[3] ? 'gelatin' : 'drink', halal: says(x), hard: !!k[5], itself: !!(k[4] || k[5]) || (!flavored && ITSELF.test(p)), taste: taste || flavored };
 }
 if (found) found.itself = found.itself && !doubt && !found.taste;
 return found;
@@ -641,8 +761,11 @@ if (zones.some(z => z.far || strange(t, z.s, z.e)) || (far > 7 && far * 2 > lati
 return parse(t, 0, t.length).all.filter(n => /[a-z]{2}/i.test(n.name)).length > 3 ? none('cut', 'blur') : none('empty', latin > 3 ? 'lost' : '');
 }
 const notes = remarks(t), skip = [], nodes = [];
-SAFE.forEach(re => each(re, t, (s, e) => skip.push([s, e])));
+const loose = t.replace(/([a-z])-(?=[a-z])/gi, '$1 '), split = (s, e) => /[a-z]-[a-z]/i.test(t.slice(s, e)); // "soy-sauce" is soy sauce
+SAFE.forEach(re => { each(re, t, (s, e) => skip.push([s, e])); if (loose !== t) each(re, loose, (s, e) => { if (split(s, e)) skip.push([s, e]); }); });
 each(SEAMEAT, t, (s, e, w) => skip.push([s + w.toLowerCase().lastIndexOf('meat'), e]));
+const halves = parted(t);
+skip.push(...address(t), ...asides(t), ...halves);
 const talk = []; // "Contains: milk, soy."
 each(ALLERGY, t, (s, e) => talk.push([s, e]));
 for (const z of zones) { z.tree = parse(t, z.s, z.e); for (const n of z.tree.all) { n.zone = z; nodes.push(n); } }
@@ -652,7 +775,7 @@ const leaf = i => { let n = null; for (const x of nodes) if (x.s <= i && i < x.e
 const said = s => (notes.filter(x => s >= x.s && s < x.e).pop() || { say: '' }).say;
 const lone = w => { const f = findWords(w)[0]; return f && !f.factory && f.line ? f.line : 'The label does not say more about this.'; }; // words.js takes everything behind "sesame oil" for a note about the factory
 let hits = [];
-const add = (s, e, kind, why, more) => { if (!skip.some(x => s >= x[0] && e <= x[1])) hits.push({ s, e, kind, why, text: t.slice(s, e), n: leaf(s), ...more }); };
+const add = (s, e, kind, why, more) => { const m = /^(?:&|and|or)\s+/i.exec(t.slice(s, e)); if (m) s += m[0].length; if (!skip.some(x => s >= x[0] && e <= x[1])) hits.push({ s, e, kind, why, text: t.slice(s, e), n: leaf(s), ...more }); };
 for (const f of findWords(t)) if (KIND[f.id]) add(f.s, f.e, KIND[f.id], f.factory ? lone(t.slice(f.s, f.e)) : f.line, { id: f.id, note: said(f.s) });
 for (const o of OWN) {
 each(o.re, t, (s, e, w) => {
@@ -662,20 +785,26 @@ add(s, e, o.kind, o.why, { note: said(s) });
 if (o.kind === 'barrel') skip.push([s, e]);
 });
 }
+if (loose !== t) {
+const more = findWords(loose).filter(f => KIND[f.id] && split(f.s, f.e)).map(f => [f.s, f.e, KIND[f.id], f.line]);
+for (const o of OWN) each(o.re, loose, (s, e) => { if (split(s, e) && !(o.before && o.before.test(loose.slice(Math.max(0, s - 30), s))) && !(o.behind && o.behind.test(loose.slice(e, e + 24)))) more.push([s, e, o.kind, o.why]); });
+for (const [s, e, kind, why] of more) if (!hits.some(h => h.s < e && h.e > s)) add(s, e, kind, why, { note: said(s) });
+}
 for (const n of nodes) { // an ingredient that is nothing but this word
-if (n.kids.length || nodes.some(x => x.head === n)) continue;
-for (const o of ALONE) { const m = o.re.exec(t.slice(n.s, n.open ?? n.e)); if (m) { const s = n.s + m[0].toLowerCase().lastIndexOf(m[1].toLowerCase()); add(s, s + m[1].length, o.kind, o.why, { note: said(s) }); } }
+const parted = n.kids.length || nodes.some(x => x.head === n), garden = n.up && /\b(?:artichokes?|palm|romaine|lettuce|celery|cabbage|broccoli|hemp)\b/i.test(n.up.name); // the hearts of an artichoke
+for (const o of ALONE) if (parted ? o.pours : !garden) { const m = o.re.exec(t.slice(n.s, n.open ?? n.e)); if (m) { const s = n.s + m[0].toLowerCase().lastIndexOf(m[1].toLowerCase()); add(s, s + m[1].length, o.kind, o.why, { note: said(s) }); } }
 }
 hits = hits.filter(h => h.kind === 'barrel' || !skip.some(x => h.s >= x[0] && h.e <= x[1]));
-each(CHEESE, t, (s, e) => {
-const before = t.slice(Math.max(0, s - 24), s), behind = t.slice(e, e + 24);
+for (const x of loose === t ? [t] : [t, loose]) each(CHEESE, x, (s, e) => {
+if (x !== t && (!split(s, e) || hits.some(h => h.s < e && h.e > s))) return;
+const before = x.slice(Math.max(0, s - 24), s), behind = x.slice(e, e + 24);
 if (NO_CHEESE_BEHIND.test(behind) || NOT_CHEESE.test(before) || said(s)) return;
-const taste = TASTE.test(behind);
-if (!taste || !/imitation/i.test(t.slice(s, e))) add(s, e, taste ? 'cflavor' : 'cheese', taste ? WHY.cflavor : WHY.cheese, { note: '' });
+const taste = TASTE.exec(behind);
+if (!taste || !/imitation/i.test(t.slice(s, e))) add(s, taste ? e + taste[0].length : e, taste ? 'cflavor' : 'cheese', taste ? WHY.cflavor : WHY.cheese, { note: '' });
 });
 each(rx('(?:(?:mini|miniature|dried|dehydrated|freeze[- ]dried|toasted|colored) )*(?:marsh ?mallows?|marshmellows?)(?: bits| pieces)?'), t, (s, e) => {
 const n = leaf(s);
-if (!/^\s*(?:root|creme|cream|fluff|flavou?r\w*|extract|leaf)\b/i.test(t.slice(e, e + 16)) && !NOT_CHEESE.test(t.slice(Math.max(0, s - 24), s)) && !said(s) && !(n && (n.kids.length || n.head))) add(s, e, 'marsh', WHY.marsh);
+if (!/^\s*(?:root|creme|cream|fluff|flavou?r\w*|extract|leaf)\b/i.test(t.slice(e, e + 16)) && !NOT_CHEESE.test(t.slice(Math.max(0, s - 24), s)) && !/gelatine?[- ]free\s*$/i.test(t.slice(Math.max(0, s - 24), s)) && !said(s) && !(n && (n.kids.length || n.head))) add(s, e, 'marsh', WHY.marsh);
 });
 each(rx('gumm(?:y|ies|i)(?: (?:bears?|worms?|candy|candies|rings?|bits|pieces))?'), t, (s, e) => {
 const n = leaf(s);
@@ -702,42 +831,71 @@ const n = leaf(s);
 if (UNHALAL.test(t.slice(Math.max(0, s - 30), e))) return;
 if (!n || !n.zone.list || !(hits.some(h => h.n === n || (n.up && h.n === n.up)) || n.kids.length || n.head)) claim = true;
 });
-const fine = MADE_FINE.test(t), blessed = [], warned = [];
+const fine = MADE_FINE.test(t), blessed = [], warned = [], beyond = [];
 const turn = (h, kind, why) => { h.kind = kind; h.why = why; return D; };
 function judge(h) {
 const n = h.n, z = n && n.zone, k = h.kind, before = t.slice(Math.max(0, h.s - 60), h.s), inner = n ? n.kids.map(x => x.name).join(', ') : '';
 if (!z) return '';
 if (z.far) { if (BASE[k] !== H || /\b(?:sans|sin|ohne|senza|sem|zonder|uten|utan|aucune?|no contiene)\s+(?:[a-z]+\s+){0,2}$/i.test(before)) return ''; }
-else if (!z.list && (z.kind === 'cook' || z.kind === 'shop' || /^turkey$/i.test(h.text) || /[a-z]/i.test(n.name.toLowerCase().replace(h.text.toLowerCase().replace(/\s+/g, ' '), '')))) return ''; // beside the list a word counts only when it stands alone
-if (h.note === 'factory' || h.note === 'may') { if (k === 'pork' || (h.note === 'may' && BASE[k] === H)) warned.push(h); return ''; } // a warning about traces is no ingredient: it is told, it decides nothing
+else if (!z.list && (z.kind === 'cook' || z.kind === 'shop' || /^turkey$/i.test(h.text) || /[a-z]/i.test(n.name.toLowerCase().replace(h.text.toLowerCase().replace(/\s+/g, ' '), '')))) { beyond.push(h.s); return ''; } // beside the list a word counts only when it stands alone
+if ((h.note === 'factory' || h.note === 'may') && k !== 'shellac' && k !== 'carmine') { if (k === 'pork' || (h.note === 'may' && BASE[k] === H)) warned.push(h); return ''; } // a warning about traces is no ingredient: it is told, it decides nothing
 h.note = '';
 if (k === 'halal') {
 if (UNHALAL.test(before.slice(-12) + h.text)) { h.kind = 'meat'; h.why = SLAUGHTER; return H; }
 blessed.push(h); return '';
 }
+if ((k === 'meat' || k === 'pork' || k === 'mflavor') && MEATFREE.test(name) && !/\bnon[- ]?veg/i.test(name)) { // the pack says vegan, and the parts of its "chicken" are named
+const parts = `${inner}, ${nodes.filter(x => x.head === n).map(x => `${x.name} ${x.kids.map(y => y.name).join(' ')}`).join(', ')}`;
+if ((PLANT_PART.test(parts) && !LAND.test(parts) && !/phosphate|nitrite/i.test(parts)) || /\b(?:type|style)$/i.test(n.name.trim())) return '';
+}
+const only = () => { const x = TASTES.exec(t.slice(h.e, h.e + 50)); if (x) { h.e += x[0].length; h.text = t.slice(h.s, h.e); turn(h, 'mflavor', WHY.mflavor); } return x; };
+if (k === 'pork' && only()) return D;
+if ((k === 'cflavor' || k === 'mflavor') && /^[^,;()[\]]{0,30}[([]\s*(?:from )?(?:100% )?(?:vegan|vegetarian|plant[- ]based|dairy[- ]free|meat[- ]free)(?: sources?)?\s*[)\]]/i.test(t.slice(h.e, h.e + 70))) return ''; // "cheddar flavor (vegan sources)"
+if (k === 'cflavor' && n.kids.length > 1 && !DAIRY.test(inner) && (INSTEAD.test(t.slice(h.e, h.e + 34)) || /(?:style|type)$/i.test(h.text))) return ''; // the parts are named, and none is from milk
 if (k === 'gelatin') {
+const from = /(?:beef|bovine|pork|porcine|pig|swine|cow|cattle|chicken|poultry)\s+$/i.exec(before); // "beef gelatin (kosher)": the animal in front belongs to it
+if (from) { h.s -= from[0].length; h.text = t.slice(h.s, h.e); }
 const all = `${h.text} ${n.name} ${inner}`;
 if (FISH.test(all) && !LAND.test(all)) return '';
-if (PIG.test(h.text) || PIG.test(inner)) { h.kind = 'pork'; return H; }
+if (PIG.test(h.text) || PIG.test(inner)) { h.kind = 'pork'; if (PIG.test(h.text)) h.why = 'From a pig.'; return H; }
+if (/\bkosher\b/i.test(all) || /^\W{1,3}(?:certified )?kosher\b/i.test(t.slice(h.e, h.e + 24))) h.why = !/gelatin/i.test(h.text) ? WHY.koshers : /\b(?:beef|bovine|cows?|cattle)\b/i.test(all) ? WHY.cow : WHY.kosher;
 }
 if (k === 'gelatin' || k === 'meat') {
 if (/^turkey$/i.test(h.text) && n.up && /\b(?:figs?|apricots?|hazelnuts?|raisins?|sultanas?|pistachios?|olives?|imported|origin)\b/i.test(n.up.name)) return ''; // the country
-if (/broth|stock|bouillon/i.test(h.text) && !LAND.test(h.text) && /\b(?:vegetables?|mushrooms?)\b/i.test(inner) && !LAND.test(inner)) return '';
+if (/broth|stock|bouillon/i.test(h.text) && !LAND.test(h.text)) {
+if (/\b(?:vegetables?|mushrooms?)\b/i.test(inner) && !LAND.test(inner)) return '';
+const of = (/^ (?:of|from) (?:the )?[a-z]+/i.exec(t.slice(h.e, h.e + 24)) || [''])[0], shell = SHELLS.exec(before);
+if (GROWN.test(before) || SWUM.test(before) || OF_FISH.test(of)) return '';
+if (shell) { h.s -= shell[0].length; h.text = t.slice(h.s, h.e); }
+if (shell || OF_SHELL.test(of)) return turn(h, 'sea', SEA);
+}
+if (k === 'meat' && only()) return D;
 if (halal(n)) { blessed.push(h); return ''; }
 return claim ? turn(h, 'claim', WHY.claim) : H;
 }
 if (k === 'enzymes' || k === 'dough') {
-const right = n.open !== undefined && n.open >= h.e, close = right && !/[a-z]/i.test(t.slice(h.e, n.open)); // the bracket belongs to this word only when it stands right behind it
-const own = t.slice(h.e, right && !close ? n.open : n.e), lead = /(?:^|[,;:(\[.])([^,;:(\[.]*)$/.exec(before)[1], bare = `${lead} ${h.text}, ${own}`.replace(/non[- ]?animals?|animal[- ]free/gi, '');
+const right = n.open !== undefined && n.open >= h.e, close = right && !/[a-z]/i.test(t.slice(h.e, n.open).replace(BLEND, '')); // the bracket belongs to this word only when it stands right behind it
+const own = t.slice(h.e, right && !close ? n.open : n.e), after = own.replace(BLEND, ''), near60 = t.slice(h.e, h.e + 60), lead = /(?:^|[,;:(\[.])([^,;:(\[.]*)$/.exec(before)[1], bare = `${lead} ${h.text}, ${own}`.replace(/non[- ]{0,3}animals?|animal[- ](?:(?:rennets?|enzymes?)[- ])?free|\b(?:no|not|never|without|free (?:of|from))[- ]+(?:any |an? |from |of |derived from |sourced from |made (?:with|from) )*animals?(?: [a-z]+)?/gi, '');
 const mark = /^\s*([*\u2020\u2021^+]{1,3})/.exec(t.slice(h.e, h.e + 5));
 if (!h.why) h.why = 'Enzymes can come from animals. The label does not say where these come from.';
-if (halal(n) || fine) return '';
-if (LAND.test(bare) && !/\bnot? /i.test(own)) { h.why = 'The label says this comes from an animal. It names no halal source.'; h.kind = 'meat'; return claim ? turn(h, 'claim', WHY.claim) : H; }
-if (BEFORE.test(before) || BEHIND.test(own) || (mark && FOOTNOTE(mark[1]).test(t.slice(h.e + mark[0].length))) || (close && n.kids.length && n.kids.every(x => FINE_ENZYME.test(x.name)))) return '';
+if (k === 'enzymes' && ((!(/rennet|enzyme/i.test(h.text) ? /\b(?:milks?|cheeses?|curds?|cultures?)\b/i : /\b(?:cheeses?|curds?|rennets?)\b/i).test(t) && !hits.some(x => x.kind === 'cheese')) || /\b(?:digest\w*|probiotics?|enzyme (?:blend|complex|mix))\b/i.test(n.name) || within(n, /\b(?:enzymes?|probiotics?|digest\w*)\b/i))) h.kind = 'dough'; // no cheese far and wide
+if (FINE_ONLY(n.name) || (n.up && closed(n.up) && FINE_ENZYME.test(n.up.name.trim()))) return ''; // "amylase enzymes", "invertase (an enzyme)"
+if (halal(n) || fine || (/^animal/i.test(h.text) && /\bnon[- ]{0,3}$/i.test(before))) return '';
+if (LAND.test(bare) && !/\bnot? /i.test(own)) { h.why = 'The label says this comes from an animal. It names no halal source.'; h.kind = 'rennet'; return claim ? turn(h, 'claim', WHY.claim) : H; }
+if (BEFORE.test(before) || BEHIND.test(after) || NOT_ANIMAL.test(near60) || (mark && FOOTNOTE(mark[1]).test(t.slice(h.e + mark[0].length))) || (close && n.kids.length && n.kids.every(x => FINE_ENZYME.test(x.name)))) return '';
 return claim ? turn(h, 'claim', WHY.claim) : BASE[k];
 }
 if (k === 'alcohol' || k === 'drink') {
-if (n.up && closed(n.up) && /vinegar/i.test(n.up.name)) return '';
+if (n.up && closed(n.up) && /vinegar/i.test(n.up.name) && !(/alcohol|ethanol|mirin|sake$/i.test(h.text) && !/^\s*(?:cake|lees)/i.test(t.slice(h.e, h.e + 8)) && n.up.kids.some(x => x !== n && /vinegar/i.test(x.name)))) return ''; // what the vinegar was made of. Beside a vinegar it was put in
+if (k === 'drink') {
+const soft = /\b(?:non[- ]?alcoholic|alcohol[- ]free|de-?alcoholi[sz]ed|alcohol[- ]removed) (?:(?:red|white|rose|sparkling|craft|dark|light|brut) ){0,2}$/i.exec(before);
+if (soft) { h.s -= soft[0].length; h.text = t.slice(h.s, h.e); return turn(h, 'free', 'The label says it holds no alcohol. A trace can stay.'); }
+const taste = POURED.exec(t.slice(h.e, h.e + 60)), fake = /\bimitation\s+$/i.exec(before);
+if (taste) h.e += taste[0].length;
+if (fake) h.s -= fake[0].length;
+h.text = t.slice(h.s, h.e);
+if (taste || fake) return turn(h, 'dflavor', WHY.dflavor);
+}
 return k === 'alcohol' && within(n, /\b(?:extracts?|extractives?|flavou?r\w*|vanilla)\b/i) ? turn(h, k, WHY.alcohol) : H;
 }
 if (k === 'extract' && /coffee/i.test(h.text)) return '';
@@ -746,6 +904,7 @@ if (k === 'vanilla' && /alcohol[- ]?free\s+$/i.test(before)) return '';
 if (BASE[k]) return BASE[k];
 return halal(n) ? '' : D;
 }
+for (const h of hits) if (h.kind === 'cheese' && h.n && !h.n.zone.list && !h.n.zone.far) beyond.push(h.s);
 const cheeses = hits.filter(h => h.kind === 'cheese' && h.n && h.n.zone.list), others = hits.filter(h => h.kind !== 'cheese');
 for (const h of others) h.level = judge(h);
 for (const h of cheeses) {
@@ -754,7 +913,8 @@ const inside = `${t.slice(h.e, n.e)} ${nodes.filter(x => x.head === n).map(x => 
 if (cheeses.some(x => x !== h && x.n !== n && mine(x.n)) || fine || halal(n)) h.level = '';
 else if (others.some(x => (x.kind === 'enzymes' || x.kind === 'dough' || /animal/.test(x.why)) && x.s > h.s && mine(x.n) && x.level)) h.level = '';
 else if (FINE_INSIDE.test(inside) || [...inside.matchAll(/(?:rennets?|enzymes?|coagulants?)/gi)].some(m => BEHIND.test(inside.slice(m.index + m[0].length))) || others.some(x => (x.kind === 'enzymes' || x.kind === 'dough') && x.s > h.s && mine(x.n) && x.n.zone.list)) h.level = ''; // its enzymes are named and fine
-else if (own && (FRESH.test(h.text) || /imitation/i.test(h.text))) h.level = '';
+else if (own && (FRESH.test(h.text) || /imitation/i.test(h.text) || INSTEAD.test(t.slice(h.e, h.e + 34)) || (n.kids.length > 2 && MEATFREE.test(name) && !DAIRY.test(inside)))) h.level = '';
+else if (own && SEASONED.test(t.slice(h.e, h.e + 50))) h.level = turn(h, 'cflavor', WHY.cflavor); // a seasoning with its own list, and no cheese in it
 else h.level = claim ? turn(h, 'claim', WHY.claim) : M;
 }
 hits = [...others, ...cheeses].filter(h => h.level).sort((a, b) => a.s - b.s || b.e - a.e);
@@ -774,15 +934,35 @@ for (const n of z.tree.all) if (free(n.s) && Object.hasOwn(SLIPS, n.name.toLower
 for (const m of t.slice(z.s, z.e).matchAll(SLIP)) if (free(z.s + m.index)) unsure.push({ word: m[0], level: H });
 w.forEach((x, j) => {
 const next = w[j + 1], pair = next && /^\s+$/.test(t.slice(x.e, next.s)) && x.w.length < 8 && next.w.length < 8 && (!known(x.w) || !known(next.w)) && STRICT[x.w + next.w] ? x.w + next.w : '', like = pair || near(x.w);
+if (!like && pieces(x.w)) { // the space is missing: which words are they?
+let all = pieces(x.w); SAFE.forEach(re => each(re, all, (s, y) => { all = all.slice(0, s) + ' '.repeat(y - s) + all.slice(y); })); // "chocolateliquor"
+const hit = findWords(all).map(f => KIND[f.id]).filter(y => y);
+for (const o of OWN) each(o.re, all, () => hit.push(o.kind));
+const kind = all.split(' ').map(y => STRICT[y]).find(y => y) || (hit.length ? BASE[hit[0]] || D : '');
+if (kind) unsure.push({ word: t.slice(x.s, x.e), level: kind });
+}
 if (like) unsure.push({ word: pair ? t.slice(x.s, next.e) : t.slice(x.s, x.e), level: STRICT[like] });
 if (x.w.length < 3 || /^\d/.test(x.w) || species(x.s)) return;
 all++;
 if (ABROAD.has(x.w)) { odd++; foreign++; } else if (!known(x.w) && !(x.w.length > 6 && CHEMICAL.test(x.w))) odd++;
 });
 if (done) z.shut = true;
+else if (z.shut && !(z.kind === 'free' && zones.some(x => x.kind === 'list'))) { // the name of the food before the heading is no list
+const next = zones.slice(zones.indexOf(z) + 1), own = next.findIndex(x => x.kind === 'list'), more = own < 0 ? next : next.slice(0, own);
+const item = n => foods(t, n) && !/\d/.test(n.name) && /^\s*[,;]/.test(t.slice(n.e, n.e + 3));
+if (z.tree.left || !/[.!][\s*"')\]]*$/.test(t.slice(z.s, z.e))) {
+if (more.some(x => (x.list && !full) || beyond.some(s => s >= x.s && s < x.e)) || more.reduce((sum, x) => sum + (x.list ? 0 : x.tree.all.filter(item).length), 0) > (full ? 1 : 0)) z.cut = cut = true;
+else if (!full) z.shut = false;
+} else for (const x of more) for (let a = t.indexOf('\n', x.s), b; a >= 0 && a < x.e; a = b) { // even behind a full stop: a line of its own that is a piece of a list, with a word that decides
+b = t.indexOf('\n', a + 1); if (b < 0 || b > x.e) b = x.e;
+if (beyond.some(s => s > a && s < b) && x.tree.all.filter(n => n.e > a + 1 && n.s < b && item(n)).length > 1) z.cut = cut = true;
+}
+}
+if (beyond.length && (z.kind === 'cook' || z.kind === 'other')) z.cut = cut = true; // a list with no heading of its own, and a word that decides stands somewhere beside it
 if (broken(t, { ...z, e: end }, done ? parse(t, z.s, end) : z.tree, !full)) z.cut = cut = true;
 if (i && !z.list) z.opened = true;
 });
+if (halves.length || torn(t)) cut = true;
 const title = z => /[^\n.;)\]]*$/.exec(t.slice(Math.max(0, z.s - 90), z.s))[0];
 const bare = z => {
 const x = t.slice(z.s, z.e).replace(/\n/g, ' '), m = TREATED.exec(x) || SOLUTION.exec(x);
@@ -795,7 +975,7 @@ const tops = lists.flatMap(z => z.tree.top.kids.map(n => n.name.replace(/[^a-z' 
 const soyish = tops.slice(0, 3).some(x => PLANT_BODY.test(x)), plant = !!face && (/\b(?:plant[- ]based|vegan|vegetarian|meatless|chik'?n|veggie)\b/i.test(main) || (soyish && !/phosphate|nitrite/i.test(main)));
 const own = !!face && (soyish || tops.some((x, i) => (!i && /\bonions$/i.test(x)) || (BODY.test(x) && !/\b(?:dehydrated|granulated|powdered)\b/i.test(x))));
 const beside = !face || plant || (face.kind === 'gelatin' && GELS.test(main)) || (face.kind === 'drink' && /\b(?:ginger|root|birch|sassafras)\b/i.test(main)) || (face.kind !== 'pork' && SWIMS.test(tops[0] || '')); // the name tells nothing against the list
-const sure = !beside && face.kind !== 'gelatin' && !own && !face.taste && !(face.halal && face.kind === 'meat') && (face.itself || brine || count < 2);
+const sure = !beside && face.kind !== 'gelatin' && (!own || face.hard) && !face.taste && !(face.halal && face.kind === 'meat') && (face.itself || brine || count < 2);
 const byName = () => ({ answer: H, line: face.kind === 'pork' ? `The name says ${face.word}. The list only names what was added to it.` : face.kind === 'drink' ? `The name says ${face.word}, a drink with alcohol.` : `The name says ${face.word}, and no halal source is named.`,
 deciders: [{ word: face.word, start: -1, end: -1, why: WHY.front[face.kind] }], none: null, count });
 const kind = main.replace(/\b(corn|oat|almond|flax ?seed|nut|matzo) meal\b/gi, '$1').replace(/\([^()]*\)|\bnatural flavou?rs?\b/gi, ' '), body = tokens(kind, 0, kind.length).filter(x => x.w.length > 2 && !/^\d/.test(x.w));
@@ -808,8 +988,8 @@ return !z.cut || (h.e < end && !(h.n.open !== undefined && h.n.shut === undefine
 };
 const note = !warned.length ? '' : `${warned.some(h => h.note === 'may') ? `The pack warns about traces of ${two(warned.filter(h => h.note === 'may'))}` : `The pack says the same factory handles ${two(warned)}`}. That is not listed as an ingredient.`;
 const give = level => {
-const mine = hits.filter(h => h.level === level && (!cut || whole(h)));
-return { answer: level, line: sentence(level, mine), deciders: mine.map(h => { const s = at[h.s], e = at[h.e - 1] + 1, own = text.slice(s, e); return { word: (/[\n\r]/.test(own) || HIDDEN.test(own) ? h.text : own).replace(/\s+/g, ' ').trim(), start: s, end: e, why: h.why }; }), none: null, count, note: level === H ? '' : note };
+const those = hits.filter(h => h.level === level && (!cut || whole(h))), mine = level === D ? those : strongest(those);
+return { answer: level, line: sentence(level, mine), deciders: mine.map(h => { const s = at[h.s], e = at[h.e - 1] + 1, own = text.slice(s, e); return { word: (/[\n\r]/.test(own) || HIDDEN.test(own) ? h.text : own).replace(/\s+/g, ' ').trim(), start: s, end: e, why: level === H && h.kind !== 'pork' && PIG.test(h.text) ? 'From a pig.' : h.why }; }), none: null, count, note: level === H ? '' : note };
 };
 if (hits.some(h => h.level === H && (!cut || whole(h)))) return give(H);
 if (sure) return byName();
@@ -853,7 +1033,7 @@ const KNOWN = [
 ['oreo', /(?:(?:chocolate|creme) )?sandwich cookies|cookies/i], ['nutter butter', /(?:peanut butter )?(?:sandwich )?cookies/i], ['chips ahoy', /cookies/i], ['cheez it ritz goldfish triscuit wheat thins', /(?:baked )?(?:snack )?crackers|baked snacks?|snacks/i], ['pop tarts kelloggs pop tarts', /toaster pastries/i],
 ['sour patch swedish fish trolli haribo airheads starburst skittles nerds sweetarts laffy taffy mike and ike hot tamales jolly rancher black forest albanese warheads sour punch hi chew mamba now and later twizzlers red vines life savers jelly belly m and ms kit kat kitkat twix snickers milky way reeses hersheys butterfinger 3 musketeers almond joy', /(?:(?:soft (?:&|and) )?chewy |gumm[iy] |bite size )?cand(?:y|ies)(?: bars?)?/i],
 ['coca cola coke diet coke pepsi diet pepsi dr pepper mountain dew mtn dew fanta a and w crush sunkist barqs mug squirt canada dry jarritos cheerwine big red faygo', /soft drink|soda|cola/i], ['sprite 7up 7 up starry sierra mist', /(?:lemon[- ]lime )?(?:soft drink|soda)/i],
-['red bull monster rockstar celsius bang reign alani nu ghost nos c4', /energy (?:drinks?|supplement)/i], ['gatorade powerade bodyarmor', /thirst quencher|sports drink/i], ['cheerios froot loops frosted flakes lucky charms cinnamon toast crunch trix cocoa puffs', /(?:sweetened )?(?:whole grain )?(?:oat |corn )?cereal/i], ['gushers fruit roll ups fruit by the foot', /fruit snacks/i],
+['red bull monster rockstar celsius bang reign alani nu ghost nos c4', /energy (?:drinks?|supplement)/i], ['gatorade powerade bodyarmor', /thirst quencher|sports drink/i], ['cheerios froot loops frosted flakes lucky charms cinnamon toast crunch trix cocoa puffs', /(?:(?:(?:lightly|slightly) )?sweetened )?(?:whole grain )?(?:oat |corn )?cereal/i], ['gushers fruit roll ups fruit by the foot', /fruit snacks/i],
 ];
 const KINDS = /(?:^| )(?:tortilla chips|potato chips|corn chips|chips|crisps|candy|candies|gummies|gum|mints|cookies|crackers|cereal|granola|bars?|soda|cola|soft drink|energy drink|sparkling water|seltzer|juice|juice drink|iced tea|tea|coffee|ice cream|frozen yogurt|sorbet|sherbet|popcorn|pretzels|yogurt|pizza|noodles|ramen|waffles|pancakes|rice cakes|rice|bread|bagels|tortillas|muffins|cakes?|cupcakes|donuts|doughnuts|brownies|pies?|soup|salsa|hummus|dressing|sauce|jelly|preserves|pudding|milk|creamer|marshmallows|kombucha|almonds|cashews|peanuts|pistachios|mixed nuts|trail mix|jerky|pasta|oatmeal|shake)$/i;
 const BRANDS = pairs("kellogg company us=Kellogg's;general mills sales=General Mills;dpritos=Doritos;red bull north america=Red Bull;kashi us=Kashi;kettle foods=Kettle Brand;the hershey company=Hershey's;the coca cola company=Coca-Cola;the minute maid company=Minute Maid;jelly belly candy company=Jelly Belly;cheez it=Cheez-It;coca cola=Coca-Cola;mtn dew=Mtn Dew;reeses=Reese's;pop tarts=Pop-Tarts;jack links=Jack Link's;totinos=Totino's;welchs=Welch's;motts=Mott's;arizona=AriZona;capand crunch=Cap'n Crunch;sunnyd=SunnyD;yoo hoo=Yoo-hoo;annies=Annie's;pop secret=Pop Secret;snyders of hanover=Snyder's of Hanover;dum dums=Dum Dums;brachs=Brach's;kitkat=KitKat;frosted mini wheats=Frosted Mini-Wheats;kind=KIND;nutri grain=Nutri-Grain;slimfast=SlimFast;reddi wip=Reddi-wip;ore ida=Ore-Ida;jose ole=Jos\u00e9 Ol\u00e9;franks redhot=Frank's RedHot;rice a roni=Rice-A-Roni;coffee mate=Coffee mate;ibc=IBC;la costena=La Coste\u00f1a;schar=Sch\u00e4r;lesserevil=LesserEvil;yumearth=YumEarth;harry and david=Harry & David;malt o meal=Malt-O-Meal;powerbar=PowerBar;one=ONE;think=think!;zoneperfect=ZonePerfect;gomacro=GoMacro;owyn=OWYN;sazon goya=Saz\u00f3n Goya;a1=A.1.;innovasian=InnovAsian;hunts=Hunt's;seapak=SeaPak;bar s=Bar-S;superpretzel=SuperPretzel;baskin robbins=Baskin-Robbins;fatboy=FatBoy;trumoo=TruMoo;liberte=Libert\u00e9;lala=LALA;just=JUST;stok=SToK;davinci=DaVinci;chick fil a=Chick-fil-A;tapatio=Tapat\u00edo;baken ets=Baken-ets;shoprite=ShopRite;se grocers=SE Grocers;winco=WinCo;winn dixie=Winn-Dixie;7 up=7UP", ';');
@@ -927,6 +1107,8 @@ const open = lost.filter(x => !guard(bits.join(' ')).includes(x)), more = [...ne
 out = [out, ...bits].join(', ') + (more.length ? `${/ with /i.test(out) ? ',' : ' with'} ${more.join(' and ')}` : '');
 }
 if ((out.match(/\(/g) || []).length > (out.match(/\)/g) || []).length) out = out.replace(/\s*\([^)]*$/, x => (guard(x).length ? x.replace('(', '') : ''));
+const last = (/\w+\W*$/.exec(String(name || '')) || [''])[0].toLowerCase(); // no name ends in the middle: Crunchy and (Chewy Candy)
+for (let q = ''; q !== out;) { q = out; out = out.replace(/[\s,&-]+(with|and|or|of|in|for|from|by|the|an?|lightly|slightly|artificially|partially|freshly|(?:in|with|and|&) extra)?$/i, (x, w = '') => (/^(?:with|and|or|of|)$/i.test(w) || !last.startsWith(w.toLowerCase()) ? '' : x)); }
 out = cased(out.replace(/\s+/g, ' ').trim()).replace(/\bflamin'? hot\b/gi, "Flamin' Hot");
 const inside = bw.length && ` ${words(out).join(' ')} `.includes(` ${bw.join(' ')} `);
 let k = 0; // Eggo Waffles, Waffles Buttermilk
