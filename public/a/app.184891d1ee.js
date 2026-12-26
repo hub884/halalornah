@@ -185,7 +185,7 @@ gelatin ginger ginseng glazed grape green guacamole gum gummi gummy ham hard haz
 mac macaroni malt malted mango marinade marshmallow marshmellow mayo meat milk mini mint mix mixed mocha mustard nacho noodle nugget nut oat oatmeal onion orange original pancake pasta patties pbj peach peanut peelable
 pepperoni peppermint pickle pie piece pineapple pistachio pizza plain plant popcorn popsicle pork potato pouch powder pretzel protein pudding pumpkin punch pure ramen raspberry raw red refrigerated regular rice ring
 roasted roll salad salt salted salty sandwich sauce sausage seasoning shake shell slice slush smoked smoothie snack snake soda soup sour soy sparkling speculoos spicy spread steak stick straw strawberry sugar sweet
-syrup tea teriyaki toast tomato tortilla treat truffle tube turkey twist vanilla vegan veggie waffle water watermelon white wing worm wrapped yellow yogurt and with no`.split(/\s+/).flatMap(forms));
+syrup tangy tea teriyaki toast tomato tortilla treat truffle tube turkey twist vanilla vegan veggie waffle water watermelon white wing worm wrapped yellow yogurt and with no`.split(/\s+/).flatMap(forms));
 const OTHER = new Set(['whopper']); // the whole name of something else: that burger is not our candy, Whoppers
 const kind = w => w.every(x => /^\d+$/.test(x) || forms(x).some(y => KIND.has(y)));
 function makeSearch(index) {
