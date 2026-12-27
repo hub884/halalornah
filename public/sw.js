@@ -1,8 +1,8 @@
-const V = '8e49e60399', CORE = ["shell.html", "a/app.3e7919f6af.js", "a/pantry.01abc5f958.js", "a/auto.f125e41dca.js", "a/names.84cfefd3c7.js", "a/archivo.5c0e9a7fad.woff2", "a/index.873b2ce78c.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.5d5ae680e1.json", "a/says.4dd017a680.json", "a/cheetos-crunchy.dde38528.291a18d610.webp", "a/takis-fuego.a0e5d52d.a2d8ce978a.webp", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.5d5ae680e1.json";
+const V = '9d261993ce', CORE = ["shell.html", "a/app.b4c71c7100.js", "a/pantry.01abc5f958.js", "a/receipt.97c6d755c2.js", "a/pro.c679b7adbb.js", "a/auto.5ca6c58b35.js", "a/names.c9f786cd2b.js", "a/archivo.5c0e9a7fad.woff2", "a/index.aa007cae59.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.0853f5b08a.json", "a/says.4dd017a680.json", "a/cheetos-crunchy.dde38528.291a18d610.webp", "a/takis-fuego.a0e5d52d.a2d8ce978a.webp", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.0853f5b08a.json";
 const MINE = 'halal-or-nah ', HERE = MINE + V, PICS = 'halal-or-nah pictures', BASE = new URL('./', self.location).href;
 const at = p => new URL(p, BASE).href;
 let shell = null, pages = null;
-const born = Date.now(), ours = new Set(); // ours: the windows this version has drawn itself
+const born = Date.now(), ours = new Set();
 self.addEventListener('install', e => {
 e.waitUntil((async () => {
 const c = await caches.open(HERE);
@@ -16,7 +16,7 @@ await self.skipWaiting();
 });
 self.addEventListener('activate', e => {
 e.waitUntil((async () => {
-let early = false; // an app from before Dec 24, 2026: it waits for a tap before it takes a new version
+let early = false;
 for (const k of await caches.keys()) if (k.startsWith(MINE) && k !== HERE && k !== PICS) {
 const has = (await (await caches.open(k)).keys()).map(r => r.url);
 if (has.length && !has.some(u => /\/a\/names\./.test(u))) early = true;
@@ -24,7 +24,7 @@ await caches.delete(k);
 }
 await self.clients.claim();
 for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ v: V });
-if (early) renewOld(); // never wait for it here: its page waits for us
+if (early) renewOld();
 })());
 });
 async function renewOld() {
@@ -59,7 +59,7 @@ self.addEventListener('fetch', e => {
 const r = e.request, url = new URL(r.url);
 if (r.method !== 'GET' || !r.url.startsWith(BASE)) return;
 const path = r.url.slice(BASE.length).split('?')[0];
-if (path === 'version.json' || path === 'sw.js' || path === 'codes.json' || path === 'ended.json' || path.startsWith('share/') || path.startsWith('api/')) return; // api/: our server, never from the phone
+if (path === 'version.json' || path === 'sw.js' || path === 'codes.json' || path === 'ended.json' || path.startsWith('share/') || path.startsWith('api/')) return;
 if (r.mode === 'navigate') {
 if (e.resultingClientId) ours.add(e.resultingClientId);
 e.respondWith((async () => {
@@ -77,10 +77,18 @@ e.respondWith((async () => {
 const c = await caches.open(PICS), hit = await c.match(r.url);
 if (hit) return hit;
 try {
-const n = await fetch(r);
+const ask = fetch(r), wait = ms => new Promise(y => setTimeout(y, ms));
+ask.catch(() => 0);
+let n = await Promise.race([ask, wait(3000)]);
+if (!n) {
+const small = await c.match(r.url.replace(/\.m\.(jpg|webp)$/, '.s.$1'));
+if (small) return small;
+n = await Promise.race([ask, wait(5000)]);
+}
+if (!n) return Response.error();
 if (n.ok) e.waitUntil(c.put(r.url, n.clone()));
 return n;
-} catch (err) { // no signal: the small picture is better than none
+} catch (err) {
 return (await c.match(r.url.replace(/\.m\.(jpg|webp)$/, '.s.$1'))) || Response.error();
 }
 })());
