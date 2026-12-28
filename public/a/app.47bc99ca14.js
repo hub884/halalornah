@@ -345,7 +345,7 @@ return checks(d) ? d.padStart(13, '0') : '';
 }
 return (d.length === 12 || d.length === 13) && checks(d) ? d.padStart(13, '0') : '';
 }
-const SITE = {"FINAL_ADDRESS": true, "email": "thehalalornah@vaultra.us", "PRO_YEAR_PRICE": "$29.99", "PRO_MONTH_PRICE": "$4.99", "PRO_YEAR_URL": "https://vaultra.us/cart/clear?return_to=/cart/add?items[][id]=68555359944781%26items[][quantity]=1%26items[][selling_plan]=23003365453%26return_to=/checkout", "PRO_MONTH_URL": "https://vaultra.us/cart/clear?return_to=/cart/add?items[][id]=68555359977549%26items[][quantity]=1%26items[][selling_plan]=23003398221%26return_to=/checkout", "PRO_CODES": [], "PRO_RENEWS": true, "FREE_START": 3, "FREE_A_DAY": 1, "SUPPORT_EMAIL": "thehalalornah@vaultra.us", "RING": {"caps": {" ": 200, "!": 300, "\"": 454, "#": 598, "$": 555, "%": 973, "&": 760, "'": 252, "(": 363, ")": 363, "*": 407, "+": 641, ",": 306, "-": 333, ".": 306, "/": 300, "0": 593, "1": 594, "2": 594, "3": 594, "4": 595, "5": 593, "6": 594, "7": 594, "8": 594, "9": 593, ":": 335, ";": 335, "<": 641, "=": 641, ">": 641, "?": 613, "@": 1000, "A": 723, "B": 720, "C": 732, "D": 738, "E": 682, "F": 620, "G": 802, "H": 752, "I": 299, "J": 601, "K": 722, "L": 589, "M": 869, "N": 752, "O": 792, "P": 680, "Q": 792, "R": 729, "S": 678, "T": 639, "U": 745, "V": 692, "W": 963, "X": 704, "Y": 697, "Z": 651, "[": 349, "\\": 300, "]": 349, "^": 641, "_": 517, "`": 226, "a": 578, "b": 607, "c": 570, "d": 607, "e": 582, "f": 323, "g": 606, "h": 600, "i": 265, "j": 263, "k": 567, "l": 265, "m": 888, "n": 600, "o": 612, "p": 607, "q": 607, "r": 378, "s": 555, "t": 339, "u": 599, "v": 545, "w": 794, "x": 570, "y": 545, "z": 518, "{": 393, "|": 252, "}": 393, "~": 641}, "halal": [2000, 486, 5], "haram": [2000, 474, 5], "depends": [2000, 331, 9], "likely": [2000, 593, 15]}, "GROUND": "#041612", "MEANS": {"halal": "We read the whole label and nothing haram is on it. A halal certificate also checks the kitchen and the machines. We don’t.", "haram": "The label names something haram, like pork. Or it has meat, animal fat or gelatin and names no halal source.", "likely": "One of the ingredients often comes from a haram source, and the label does not say where this one is from. So we are careful.", "depends": "Halal groups do not agree on one of the ingredients. Or it is a restaurant, and one place can differ from the next."}, "ICONS": {"bars": "<path d=\"M3 5v14M6.5 5v14M9.5 5v14M13 5v14M15.5 5v14M18.5 5v14M21 5v14\"/>", "check": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.75\"/><path d=\"m15.5 15.5 5.75 5.75\"/>", "share": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"5.6\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"18.4\" r=\"2.6\"/><path d=\"M8.4 10.7l6.8-3.8M8.4 13.3l6.8 3.8\"/>", "type": "<path d=\"M3 6h18v12H3Z\"/><path d=\"M6.5 10v4M10 10v4M13 10v4M16.5 10v4\"/>", "photo": "<path d=\"M3 7h4l2-3h6l2 3h4v13H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.75\"/>", "on": "<path d=\"M4 12h15M13 5.5l6.5 6.5-6.5 6.5\"/>"}};
+const SITE = {"FINAL_ADDRESS": true, "email": "thehalalornah@vaultra.us", "PRO_YEAR_PRICE": "$29.99", "PRO_MONTH_PRICE": "$4.99", "PRO_YEAR_URL": "https://vaultra.us/cart/clear?return_to=/cart/add?items[][id]=68555359944781%26items[][quantity]=1%26items[][selling_plan]=23003365453%26return_to=/checkout", "PRO_MONTH_URL": "https://vaultra.us/cart/clear?return_to=/cart/add?items[][id]=68555359977549%26items[][quantity]=1%26items[][selling_plan]=23003398221%26return_to=/checkout", "PRO_CODES": [], "PRO_RENEWS": true, "FREE_START": 3, "FREE_A_DAY": 1, "SUPPORT_EMAIL": "thehalalornah@vaultra.us", "GROUND": "#ffffff", "MEANS": {"halal": "We read the whole label and nothing haram is on it. A halal certificate also checks the kitchen and the machines. We don’t.", "haram": "The label names something haram, like pork. Or it has meat, animal fat or gelatin and names no halal source.", "likely": "One of the ingredients often comes from a haram source, and the label does not say where this one is from. So we are careful.", "depends": "Halal groups do not agree on one of the ingredients. Or it is a restaurant, and one place can differ from the next."}, "SYMBOLS": {"halal": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m7.5 12 3 3 6-6\"/>", "haram": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m8 8 8 8M16 8l-8 8\"/>", "likely": "<path d=\"M10.3 4a2 2 0 0 1 3.4 0L22 18.5a2 2 0 0 1-1.7 3H3.7a2 2 0 0 1-1.7-3Z M12 9v5m0 3v.2\"/>", "depends": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9a3 3 0 1 1 4.7 2.5Q12 12.5 12 14m0 3v.1\"/>"}, "ICONS": {"bars": "<path d=\"M3 5v14M6.5 5v14M9.5 5v14M13 5v14M15.5 5v14M18.5 5v14M21 5v14\"/>", "check": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.75\"/><path d=\"m15.5 15.5 5.75 5.75\"/>", "share": "<circle cx=\"6\" cy=\"12\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"5.6\" r=\"2.6\"/><circle cx=\"17.5\" cy=\"18.4\" r=\"2.6\"/><path d=\"M8.4 10.7l6.8-3.8M8.4 13.3l6.8 3.8\"/>", "type": "<path d=\"M3 6h18v12H3Z\"/><path d=\"M6.5 10v4M10 10v4M13 10v4M16.5 10v4\"/>", "photo": "<path d=\"M3 7h4l2-3h6l2 3h4v13H3Z\"/><circle cx=\"12\" cy=\"13\" r=\"3.75\"/>", "on": "<path d=\"M4 12h15M13 5.5l6.5 6.5-6.5 6.5\"/>"}};
 const SAY = { halal: 'HALAL', haram: 'HARAM', likely: 'MOST LIKELY HARAM', depends: 'IT DEPENDS' };
 const set = document.querySelector('script[data-root]').dataset;
 const ROOT = new URL(set.root, location.href).href;
@@ -438,7 +438,7 @@ return true;
 let held = null;
 const sharp = new Set();
 function draw(p, o = {}) {
-const key = keyOf(location), way = o.keep || o.find || o.native || key === here ? '' : o.back ? 'back' : o.landed ? 'land' : held && held.isConnected && p.k === 'answer' ? 'grow' : 'on';
+const key = keyOf(location), way = o.keep || o.find || o.back || key === here ? '' : o.landed ? 'land' : held && held.isConnected && p.k === 'answer' ? 'grow' : 'on';
 here = key;
 const address = location.href;
 const from = way === 'grow' && held;
@@ -458,7 +458,6 @@ document.title = p.t;
 $('meta[name=theme-color]').content = p.h || SITE.GROUND;
 $$('.dock a').forEach(a => (a.dataset.tab === p.b ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 if (window.lateFont) { document.fonts.add(window.lateFont); window.lateFont = null; }
-if (p.k === 'answer') window.seat(main());
 enter(o);
 if (o.keep) return;
 if (o.find && $('#q')) { }
@@ -505,9 +504,8 @@ if (link) return sheet(link.dataset.says, link);
 }
 const p = pages && pages[keyOf(location)];
 if (!p || stale) return location.reload();
-const to = (e.state && e.state.i) || 0, back = to <= depth;
-depth = to;
-draw(p, { y: e.state && e.state.y, back: true, native: e.hasUAVisualTransition || !back });
+depth = (e.state && e.state.i) || 0;
+draw(p, { y: e.state && e.state.y, back: true });
 });
 addEventListener('scroll', () => note({ y: scrollY }), { passive: true });
 document.addEventListener('click', e => {
@@ -539,7 +537,7 @@ return;
 }
 const m = e.target.closest('.print mark, .marked dt mark');
 if (m && m.closest('.label')) {
-const same = $$('.marked dt mark', m.closest('.label')).find(x => x.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === m.textContent.replace(/\s+/g, ' ').trim().toLowerCase());
+const same = $$('.marked dt mark', m.closest('.label')).find(x => x.textContent.replace(/\s+/g, ' ').trim().toLowerCase() === (m.dataset.entry || m.textContent).replace(/\s+/g, ' ').trim().toLowerCase());
 const link = same && $('a[data-says]', same.closest('dt').parentNode);
 if (link) return sheet(link.dataset.says, link);
 if (same) return same.scrollIntoView({ block: 'center' });
@@ -549,12 +547,6 @@ if (!b) return;
 if (b.dataset.roll !== undefined) pull(b);
 else if (b.dataset.save !== undefined) toggleSave(b);
 else if (b.dataset.share !== undefined) shareAnswer(b);
-else if (b.dataset.wholeList !== undefined) {
-const p = $('.print', b.parentNode), k = $('mark', p) || p, was = k.getBoundingClientRect().top;
-p.classList.remove('cut'); b.remove();
-scrollBy(0, k.getBoundingClientRect().top - was);
-p.tabIndex = -1; p.focus({ preventScroll: true });
-}
 });
 addEventListener('touchstart', () => {}, { passive: true });
 const short = slug => {
@@ -762,8 +754,7 @@ dots[i].classList.add('active');
 if (focused) now.focus({ preventScroll: true });
 if (remember) note({ pick: i });
 if (remember && !calm() && eye.animate) {
-$('.dial', eye).animate([{ transform: 'rotate(' + dir * -52 + 'deg)' }, { transform: 'none' }], { duration: 560, easing: 'ease-out' });
-now.animate([{ opacity: 0, transform: 'translateX(' + dir * 55 + 'px) scale(.78)' }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'cubic-bezier(.2,.92,.24,1.13)' });
+now.animate([{ opacity: 0, transform: 'translateX(' + dir * 10 + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 190, easing: 'ease-out' });
 }
 }
 const selected = history.state && history.state.pick;
@@ -799,13 +790,14 @@ eye.onclick = e => { if (swiped && e.detail) e.preventDefault(); };
 function home(o) {
 picker();
 const q = $('#q'), hits = $('#hits'), say = $('#qsay'), clear = $('.clear'), form = $('.find');
+$('.submit', form).onclick = e => { if (!q.value.trim()) { e.preventDefault(); q.focus(); } };
 const cam = seeing = lens(o);
 onLeave(() => { seeing = null; });
 const asks = new URLSearchParams(location.search);
 function numbers(on) {
 main().classList.toggle('bynumber', on);
 q.inputMode = on ? 'numeric' : 'search';
-q.placeholder = on ? 'Numbers under the bars' : 'Snack name or barcode';
+q.placeholder = on ? 'Numbers under the bars' : 'Product name or barcode';
 }
 $('[data-letters]').onclick = () => { q.value = ''; numbers(false); run(); q.blur(); q.focus(); };
 function search(on) {
@@ -823,21 +815,6 @@ try { history.pushState({ y: 0, in: 1, i: ++depth }, '', at('?find')); } catch (
 search(true);
 });
 let timer, later, others = [], now = null;
-const count = $('.numbers .count');
-if (count && !calm() && window.IntersectionObserver) {
-const end = +count.dataset.count, io = new IntersectionObserver(([x]) => {
-if (!x.isIntersecting) return;
-io.disconnect();
-const from = performance.now(), step = t => {
-const part = Math.min(1, Math.max(0, (t - from) / 1300));
-count.textContent = Math.round(end * (1 - (1 - part) ** 4)).toLocaleString('en-US');
-if (part < 1 && count.isConnected) requestAnimationFrame(step);
-};
-requestAnimationFrame(step);
-});
-io.observe(count);
-onLeave(() => io.disconnect());
-}
 const links = () => $$('li:not([hidden]) > .tile, a.row, a.btn, .also a', hits);
 const starts = (x, w) => { const its = plain(`${x.brand} ${x.name}`).split(' '); return w.every(t => its.some(i => i.startsWith(t))); };
 const didYou = l => `Did you mean ${l.length > 1 ? 'one of these' : 'this one'}?`;
@@ -1037,13 +1014,13 @@ m.classList.remove('fresh');
 void m.offsetWidth;
 m.classList.add('fresh');
 };
-if (m.dataset.kind === 'answer') { $('.stage', m).onclick = again; return; }
+if (m.dataset.kind === 'answer' && !$('.stage', m).children.length) return;
 const b = document.createElement('button');
 b.className = 'replay';
 b.type = 'button';
-b.innerHTML = '<span class="vh">Replay the reveal</span>';
+b.setAttribute('aria-label', 'Replay the reveal');
 $('.stage', m).append(b);
-b.onclick = again;
+$('.stage', m).onclick = again;
 }
 function answer(o) {
 watchPictures();
@@ -1052,7 +1029,6 @@ const m = main(), scanned = inHand(m.dataset.slug), touch = () => $$('.grabs .pk
 addEventListener('pointerdown', touch, { once: true, passive: true });
 onLeave(() => removeEventListener('pointerdown', touch));
 if (!m.classList.contains('uncompared')) replay(m);
-if (o.first && document.fonts) document.fonts.ready.then(() => { if (m.isConnected && scrollY < 9) window.seat(m); });
 if (o.back) return;
 const c = packCode(), slug = m.dataset.slug, word = m.dataset.answer !== 'halal' && $('.marked dt mark', m), num = c || scanned;
 jot({ slug, name: m.dataset.name, a: c ? 'pack' : m.dataset.answer, w: word ? word.textContent : '', to: `is/${slug}/${c ? `?n=${c}` : ''}`, ...(num && { code: num }) });
@@ -1064,9 +1040,9 @@ let scanModule = null;
 const loadScan = () => scanModule || (scanModule = import(at(set.scan)).catch(e => { scanModule = null; throw e; }));
 const BROWSER = IOS ? 'Safari' : 'Chrome', HERE = location.host + new URL(ROOT).pathname.replace(/\/$/, '');
 let camera = false;
-const allowed = async () => {
-if (camera) return true;
-try { return (await navigator.permissions.query({ name: 'camera' })).state === 'granted'; } catch (e) { return false; }
+const cameraPermission = async () => {
+try { return (await navigator.permissions.query({ name: 'camera' })).state; }
+catch (e) { return camera ? 'granted' : 'prompt'; }
 };
 const AGAIN = ['The camera stayed off', 'Tap Try again, then Allow. No picture leaves your phone.', [], 1];
 function whyNot(x, quick) {
@@ -1173,11 +1149,12 @@ if (scrollY) scrollTo(0, 0);
 pane.width = 0;
 tell('Opening the camera'); state('asking');
 let m;
-const [mod, yes] = await Promise.all([loadScan().catch(() => null), allowed()]);
+const [mod, permission] = await Promise.all([loadScan().catch(() => null), cameraPermission()]);
 if (gone || !on) return;
 if (!mod) return stuck('load');
+if (permission === 'denied') { asking = performance.now(); return stuck('denied'); }
 m = mod;
-if (!yes) { ask(); await new Promise(r => setTimeout(r, 900)); }
+if (permission !== 'granted') { ask(); await new Promise(r => setTimeout(r, 900)); }
 if (gone || !on) return;
 const h = await m.startScanner({
 video,
@@ -1216,7 +1193,7 @@ if (gone || box.dataset.state !== 'asking') return;
 if (r) found(r); else stuck('photo');
 };
 addEventListener('resize', seat); onLeave(() => removeEventListener('resize', seat));
-return { begin, end, again: () => allowed().then(yes => { if (yes && !gone && !on && !main().classList.contains('searching')) begin(); }) };
+return { begin, end, again: () => cameraPermission().then(permission => { if (permission === 'granted' && !gone && !on && !main().classList.contains('searching')) begin(); }) };
 }
 const AT_START = SITE.FREE_START ?? 3, PER_DAY = SITE.FREE_A_DAY ?? 1;
 const phoneDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1257,7 +1234,7 @@ const w = store.get('waiting', null);
 if (w && w.to && w.day) { jot({ code: w.code || (w.text ? keyOfText(w.text) : `name ${plain(w.name)}`), name: w.name || YOURS, a: '', to: w.to, ...(w.text && { text: w.text, sure: w.sure }) }); store.set('waiting', null); }
 }
 let roll = null, seeing = null, rests = false;
-const loadRoll = onDemand('a/receipt.97c6d755c2.js', m => (roll = m.makeRoll({ $, $$, esc, nm, icon, at, calm, barsOf, SAY, SIGN, YOURS, idOf, cart, raise, pro, getPro, price: priceLine, plainCode, home: 'halalornah.com', day: phoneDay, get finder() { return finder; }, dismiss: dismissSheet,
+const loadRoll = onDemand('a/receipt.da623edda5.js', m => (roll = m.makeRoll({ $, $$, esc, nm, icon, at, calm, barsOf, SAY, SIGN, YOURS, idOf, cart, raise, pro, getPro, price: priceLine, plainCode, home: 'halalornah.com', day: phoneDay, get finder() { return finder; }, dismiss: dismissSheet,
 share: (d, b) => share(d, t => { t.setAttribute('role', 'status'); $$('.said', b.parentNode).forEach(x => x.remove()); b.after(t); }),
 free: () => !!pro() || window.free().left > 0, open: openLine, take: takeAlong,
 camera: () => { const b = main().matches('.start') && $('[data-start]'); if (!b) return false; const on = rests || main().matches('.filming'); dismissSheet(); if (!on) b.click(); return true; } })));
@@ -1374,7 +1351,6 @@ const p = { until: phoneDay(d), used: [...used, key], code: showCode(code) };
 keepPro(p);
 return { until: p.until };
 }
-const SHAPE = SITE.RING, TAU = Math.PI * 2;
 const NOT_FOOD = /^\s*(?:contains?\s*:|(?:may|might) (?:also )?contain|contains (?:milk|soy|wheat|eggs?|peanuts?|tree nuts?|almonds?|coconut)\b(?! ?fat| ?powder| ?solids| ?oil)|allergen|manufactured|made (?:in|on)|produced|processed (?:in|on)|packaged|packed|distributed)/i;
 const STAR = /^\s*\*+ ?(?:(?:(?:certified )?organic(?:ally)?(?: ingredients?| produced| grown)?|dried|dehydrated|non[- ]?gmo)\s*$|ingredients? (?:not|in)|one of|rainforest|fair ?trade|certified|adds?|trivial|dietary|refers|denotes|indicates|means|not |less than|contains|contributes|percent|daily|the |this |these |made |phenyl|sodium caseinate is)/i;
 const OPEN = /(?:\bless(?: of)?|% of|\bfollowing(?: ingredients)?|\beach of)\s*:?\s*$/i;
@@ -1399,36 +1375,14 @@ return out;
 const got = split(false);
 return got.length > 3 || text.split(',').length < 4 ? got : split(true);
 }
-const spot = (a, r) => `${(195 + Math.sin(a) * r).toFixed(1)} ${(221 - Math.cos(a) * r).toFixed(1)}`;
-const arc = (a, b, r) => `M${spot(a, r)}A${r} ${r} 0 ${Math.abs(b - a) > Math.PI ? 1 : 0} ${b > a ? 1 : 0} ${spot(b, r)}`;
-const tickAt = (a, l) => `M${spot(a, 156)}L${spot(a, 156 + l)}`;
-const capsule = (a, l) => `<rect x="192.3" y="${(221 - 156 - l).toFixed(1)}" width="5.4" height="${l}" rx="2.7" transform="rotate(${(a * 360 / TAU).toFixed(1)} 195 221)"/>`;
-function lead(a, word) {
-word = word.toUpperCase();
-const wide = z => [...word].reduce((n, c) => n + (SHAPE.caps[c] || 700), 0) / 1000 * z, BIG = Math.min(21, 21 * 344 / Math.max(1, wide(21)));
-let size = BIG, w = wide(size) + 1;
-const x = 195 + Math.sin(a) * 192, y = 221 - Math.cos(a) * 192, up = Math.cos(a) >= 0, right = Math.sin(a) >= -.001, level = up ? Math.min(33, y) : 433;
-let turn = up && Math.abs(Math.cos(a)) > .02 ? x + Math.abs(y - level) * Math.abs(Math.tan(a)) * (right ? 1 : -1) : x, s, end;
-turn = right ? Math.min(turn, 370) : Math.max(turn, 20);
-const room = Math.max(374 - turn - 4, turn - 4 - 6);
-if (!up && w > room) { size *= (room - 1) / (w - 1); w = room; }
-if (turn + 4 + w <= 374.01) { s = turn + 4; end = s + w; } else if (up) { s = 374 - w; end = 374; } else s = end = turn - 4 - w;
-const f = v => v.toFixed(1), d = up && s < turn - 4 ? `M${f(x)} ${f(y)}L${f(turn)} ${f(level)}M${f(s)} ${f(level)}H${f(Math.max(end, turn))}` : `M${f(x)} ${f(y)}L${f(turn)} ${f(level)}H${f(end)}`;
-return `<path class="lead" pathLength="1" d="${d}"/><text data-a="${a.toFixed(3)}" x="${f(s)}" y="${f(level - 8)}" font-size="${f(size)}">${esc(word)}</text>`;
+const spot = (text, d) => {
+const a = d.start, b = d.end, left = text.slice(0, a).match(/(?:^|[ ,(])([^,()]{1,20},\s*)$/), right = text.slice(b).match(/^[,;)]*(?: [^,()]{1,18}(?=[,.(]|$))?/);
+const x = left ? a - left[1].length : a, y = b + right[0].length;
+return `${x ? '… ' : ''}${esc(text.slice(x, a))}<mark>${esc(text.slice(a, b))}</mark>${esc(text.slice(b, y))}${y < text.length ? ' …' : ''}`;
+};
+function verdict(a) {
+return `<span class="word"><svg class="board" viewBox="0 0 24 24" aria-hidden="true">${SITE.SYMBOLS[a]}</svg><span class="letters">${SAY[a]}</span><span class="vh">: </span></span>`;
 }
-function outline(a, n, hits, word) {
-const at0 = n && hits.length ? TAU * hits[0] / n : 0, both = (x, y) => arc(x, y, 154) + arc(x, y, 147);
-let quiet = '', lit = '';
-const groups = Array(Math.min(8, n)).fill('');
-for (let i = 0; i < n; i++) if (!hits.includes(i)) groups[Math.floor(i * groups.length / n)] += tickAt(TAU * i / n, 25 - 17.5 * (i / n) ** .62);
-const ticks = `<g class="ticks">${groups.map((d, k) => (d ? `<path style="--n:${k}" d="${d}"/>` : '')).join('')}</g>`;
-if (a === 'halal') lit = `<circle class="thin" cx="195" cy="221" r="154"/><circle class="thin" cx="195" cy="221" r="147"/>${ticks}`;
-else if (a === 'depends') { quiet = `<path class="dash" d="${arc(at0 - TAU / 4, at0 + TAU / 4, 150.5)}"/>${ticks}`; lit = `<path class="thin" d="${both(at0 + TAU / 4, at0 + TAU * .75)}"/>`; }
-else quiet = `<path class="thin" d="${both(at0 + .15, at0 + TAU - .15)}"/>${ticks}`;
-if (a !== 'halal') lit += hits.slice(0, 5).map((i, k) => capsule(TAU * i / n, k ? 25 : 31)).join('') + (word && hits.length ? lead(at0, word) : '');
-return `<svg class="ring" viewBox="0 0 390 440" aria-hidden="true">${quiet}</svg><svg class="ring lit" viewBox="0 0 390 440" aria-hidden="true">${lit}</svg>`;
-}
-const letters = a => `<svg class="letters" viewBox="0 0 ${SHAPE[a][0]} ${SHAPE[a][1]}" aria-hidden="true">${Array.from({ length: SHAPE[a][2] }, (_, i) => `<use href="#w-${a}-${i}" style="--n:${i}"/>`).join('')}</svg>`;
 function barsOf(code) {
 const L = '0001101 0011001 0010011 0111101 0100011 0110001 0101111 0111011 0110111 0001011'.split(' '), P = 'LLLLLL LLGLGG LLGGLG LLGGGL LGLLGG LGGLLG LGGGLL LGLGLG LGLGGL LGGLGL'.split(' ');
 const R = x => x.replace(/./g, b => 1 - b), G = x => [...R(x)].reverse().join(''), d = [...code].map(Number);
@@ -1470,17 +1424,18 @@ const title = o.name || (o.code ? `Barcode ${plainCode(o.code)}` : 'Your list');
 document.title = `${title}: automatic answer | Halal or Nah`;
 const day = o.date ? new Date(`${o.date}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
 const from = o.from ? `Ingredients from <a href="${esc(o.from.url)}" target="_blank" rel="noopener">${esc(o.from.label)}</a>, read ${day}.` : o.source === 'off' ? `Typed in by people at Open Food Facts.${day ? ` Last changed there on ${day}.` : ''}` : o.source === 'usda' ? `From the public food list of the US government${day ? `, ${day}` : ''}.` : o.sure ? 'The list you gave us and compared with your pack, read on this phone.' : 'The list you gave us, read on this phone.';
-const seen = new Set(), why = r.deciders.filter(d => { const k = d.word.toLowerCase(); return !seen.has(k) && seen.add(k); }), long = o.text.length > 330;
+const seen = new Set(), why = r.deciders.filter(d => { const k = d.word.toLowerCase(); return !seen.has(k) && seen.add(k); });
 const next = { halal: 'Good to go by its list. What else is in the cart?', haram: 'Leave it on the shelf and try the one next to it.', likely: 'Leave it on the shelf and try the one next to it.', depends: 'Take one with a clear answer, or ask us to check this one.' }[a];
-m.innerHTML = `<header class="field"><div class="wrap">${BRAND()}<p class="origin">Automatic answer</p><div class="stage">${outline(a, n, hits, word)}<div class="mid">${o.code ? `${barsOf(o.code)}<b>${plainCode(o.code)}</b>` : `<strong>${n}</strong><b>${n === 1 ? 'ingredient' : 'ingredients'} read</b>`}</div></div>
-<h1 class="title" tabindex="-1"><span class="word">${letters(a)}<span class="vh">${SAY[a]}: </span></span><span class="name" translate="no">${litName(title, r.deciders)}${o.size ? `<span class="size">${esc(o.size)}</span>` : ''}</span></h1></div></header>
+m.innerHTML = `<div class="wrap masthead">${BRAND()}</div><div class="reading"><div class="first"><header class="field"><div class="wrap"><p class="origin">Automatic answer</p><div class="stage"><div class="mid">${o.code ? `${barsOf(o.code)}<b>${plainCode(o.code)}</b>` : `<strong>${n}</strong><b>${n === 1 ? 'ingredient' : 'ingredients'} read</b>`}</div></div>
+<h1 class="title" tabindex="-1">${verdict(a)}<span class="name" translate="no">${litName(title, r.deciders)}${o.size ? `<span class="size">${esc(o.size)}</span>` : ''}</span></h1></div></header>
 <div class="wrap body"><p class="why">${esc(r.line)}</p>${word && a !== 'halal' && hits.length ? `<p class="place">${esc(placeOf(o.text, word, hits[0], n))}</p>` : ''}${r.note ? `<p class="truth">${esc(r.note)}</p>` : ''}${o.differs ? '<p class="truth"><strong>Packs with this name differ.</strong> Scan the barcode of yours to be sure.</p>' : ''}
 <details class="means"><summary>${NOT_OURS} <u>What does this mean?</u></summary><p>${SITE.MEANS[a]}</p><p>Automatic: worked out by our rules from ${o.source ? 'a public ingredient list' : 'the list you gave us'}. We have not read this pack ourselves.</p></details>
+${word && a !== 'halal' ? `<div class="excerpt"><p class="strip">${spot(o.text, r.deciders[0])}</p><p class="read">${from}</p></div>` : `<p class="read">${from}</p>`}
 <div class="shortcuts keepit"><a href="#label-h" class="btn">${icon('type')}<span>Read label</span></a><button class="btn" type="button" data-share>${icon('share')}<span>Share</span></button></div>
-<section class="label" aria-labelledby="label-h">${why.length ? `<h2>What decides it</h2><dl class="marked">${why.map(d => `<div><dt><mark>${esc(d.word)}</mark>${at0.has(d.word.toLowerCase()) ? `<span> Ingredient ${at0.get(d.word.toLowerCase()) + 1} of ${n}</span>` : ''}</dt><dd>${esc(d.why)}</dd></div>`).join('')}</dl>` : ''}<header><h${why.length ? 3 : 2} id="label-h">Ingredients</h${why.length ? 3 : 2}><p>Not read by us</p></header><p class="print${o.text.length > 560 ? ' long' : ''}${long ? ' cut' : ''}" id="print">${lightUp(o.text, r.deciders)}</p>${long ? `<button class="btn whole" type="button" data-whole-list aria-controls="print">Show all ${n} ingredients</button>` : ''}<div class="source"><p>${from} Your pack may differ. Trust your pack.</p>${o.source === 'off' ? `<a href="https://world.openfoodfacts.org/product/${o.code}" target="_blank" rel="noopener">See this entry</a>` : ''}</div></section>
+${edge()}</div></div><div class="wrap body detail"><section class="label" aria-labelledby="label-h"><div class="sheetpaper"><header><h2 id="label-h">Ingredients</h2><p>Not read by us</p></header><p class="print${o.text.length > 560 ? ' long' : ''}" id="print">${lightUp(o.text, r.deciders)}</p>${o.text.length > 330 ? `<p class="list-count">${n} ingredients</p>` : ''}<div class="source"><p>${from} Your pack may differ. Trust your pack.</p>${o.source === 'off' ? `<a href="https://world.openfoodfacts.org/product/${o.code}" target="_blank" rel="noopener">See this entry</a>` : ''}</div></div>${why.length ? `<h2>What decides it</h2><dl class="marked">${why.map(d => `<div><dt><mark>${esc(d.word)}</mark>${at0.has(d.word.toLowerCase()) ? `<span> Ingredient ${at0.get(d.word.toLowerCase()) + 1} of ${n}</span>` : ''}</dt><dd>${esc(d.why)}</dd></div>`).join('')}</dl>` : ''}</section>
 <section class="part whatnow"><h2>What now?</h2><p class="soft">${next}</p><a class="btn main wide" href="${ROOT}scan/">${icon('bars')}<span>Scan the next one</span></a>${o.again ? '<button class="btn wide" type="button" data-again>Change the list</button>' : ''}<a class="btn wide" href="${askUrl(o)}">Ask us to check it</a>${a === 'halal' ? '' : `<a class="btn wide" href="${ROOT}swaps/">See certified halal swaps</a>`}<div class="keepit"><button class="btn" type="button" data-share>${icon('share')}<span>Share</span></button></div></section>
 <p class="truth">This is a label check, not a halal certificate.</p>
-${o.source ? `<p class="after"><a class="btn wide" href="${ROOT}label/${o.code ? `?n=${o.code}` : ''}"${o.name ? ` data-carry="${esc(o.name)}"` : ''}>My pack lists something else</a></p>` : ''}${o.source === 'off' || (o.from && /openfoodfacts\.org/.test(o.from.url)) ? CREDIT : ''}</div>${edge()}`;
+${o.source ? `<p class="after"><a class="btn wide" href="${ROOT}label/${o.code ? `?n=${o.code}` : ''}"${o.name ? ` data-carry="${esc(o.name)}"` : ''}>My pack lists something else</a></p>` : ''}${o.source === 'off' || (o.from && /openfoodfacts\.org/.test(o.from.url)) ? CREDIT : ''}</div></div>`;
 if (o.source && a === 'halal') {
 m.classList.add('reference');
 $('.why', m).insertAdjacentHTML('afterend', '<p class="yourpack">Recipes change. Compare this list with your pack.</p>');
@@ -1490,7 +1445,6 @@ Object.assign(m.dataset, { name: title, tell: `Is ${title} halal? Check the ingr
 window.chips(m);
 replay(m);
 if (!o.back && o.key) jot({ code: o.key, name: o.name || (o.code ? title : YOURS), a, w: a === 'halal' ? '' : (r.deciders[0] || {}).word || '', to: o.to, ...(o.size && { size: o.size }), ...(!o.source && { text: o.text, sure: o.sure, ...(o.front && o.front !== o.name && { front: o.front }) }) });
-window.seat(m);
 useful(o.code || o.text);
 if (!o.back) tip();
 $('h1', m).focus({ preventScroll: true });
@@ -1732,7 +1686,7 @@ const codeInAddress = () => { const m = location.hash.match(/^#pro=(.{1,90})$/);
 const getPro = n => (n === 1 ? 'Get Pro and see the answer' : n === 2 ? 'Get Pro and see both' : `Get Pro and see all ${n}`);
 const priceLine = v => `${esc(v === 'year' ? SITE.PRO_YEAR_PRICE : SITE.PRO_MONTH_PRICE)}${SITE.PRO_RENEWS ? ` a ${v}` : ` for 1 ${v}`}, at Vaultra, our store`;
 let drawPro = null;
-const loadPro = onDemand('a/pro.dc92612efe.js', m => (drawPro = m.makePro({ $, $$, SITE, YOURS, askAgain, at, calm, cart, codeInAddress, copy, esc, getPro, index, loadAuto, loadRoll, longDay, main, nm, onLeave, page, phoneDay, priceLine, pro, pull, store, useCode, usedUp, waiting, workOut, get roll() { return roll; }, get finder() { return finder; } })));
+const loadPro = onDemand('a/pro.c357feba07.js', m => (drawPro = m.makePro({ $, $$, SITE, YOURS, askAgain, at, calm, cart, codeInAddress, copy, esc, getPro, index, loadAuto, loadRoll, longDay, main, nm, onLeave, page, phoneDay, priceLine, pro, pull, store, useCode, usedUp, waiting, workOut, get roll() { return roll; }, get finder() { return finder; } })));
 function proPage(o) {
 if (drawPro) return drawPro(o);
 const m = main(), still = f => () => { if (main() === m) f(o); };
