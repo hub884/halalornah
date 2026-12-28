@@ -1,4 +1,4 @@
-const V = '9d261993ce', CORE = ["shell.html", "a/app.b4c71c7100.js", "a/pantry.01abc5f958.js", "a/receipt.97c6d755c2.js", "a/pro.c679b7adbb.js", "a/auto.5ca6c58b35.js", "a/names.c9f786cd2b.js", "a/archivo.5c0e9a7fad.woff2", "a/index.aa007cae59.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.0853f5b08a.json", "a/says.4dd017a680.json", "a/cheetos-crunchy.dde38528.291a18d610.webp", "a/takis-fuego.a0e5d52d.a2d8ce978a.webp", "a/glow-infinity.c385ddc774.webp", "a/glow-ring-depends.8f13f1be10.webp", "a/glow-ring-halal.94e35a05ec.webp", "a/glow-ring-haram.cd8ce7d463.webp", "a/glow-ring-likely.364a8f3355.webp", "a/glow-word-depends.4159fbbcd6.webp", "a/glow-word-halal.9dc7561802.webp", "a/glow-word-haram.233adf6083.webp", "a/glow-word-likely.a22f14b3b4.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.0853f5b08a.json";
+const V = '3212bcfc56', CORE = ["shell.html", "a/app.406019e693.js", "a/pantry.01abc5f958.js", "a/receipt.97c6d755c2.js", "a/pro.dc92612efe.js", "a/auto.5ca6c58b35.js", "a/names.8ec2609599.js", "a/archivo.5c0e9a7fad.woff2", "a/index.eeb07e4925.json", "a/scan-1fc5d1c50a/scan.js", "a/scan-1fc5d1c50a/scan-core.js", "a/scan-1fc5d1c50a/scan-worker.js", "a/all.90f4c772f9.json", "a/says.4dd017a680.json", "a/cheetos-crunchy.dde38528.291a18d610.webp", "a/takis-fuego.a0e5d52d.a2d8ce978a.webp", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"], BUNDLE = "a/all.90f4c772f9.json";
 const MINE = 'halal-or-nah ', HERE = MINE + V, PICS = 'halal-or-nah pictures', BASE = new URL('./', self.location).href;
 const at = p => new URL(p, BASE).href;
 let shell = null, pages = null;
@@ -32,18 +32,19 @@ for (; Date.now() - born < 6000; await new Promise(r => setTimeout(r, 400))) {
 try {
 await self.clients.claim();
 for (const c of await self.clients.matchAll({ type: 'window' })) if (c.url === BASE && !ours.has(c.id) && c.navigate) { await c.navigate(BASE); return; }
-} catch (err) { /* its page is still opening: once more */ }
+} catch (err) { }
 }
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 async function page(url, away) {
 const c = await caches.open(HERE);
+const key = decodeURI(url.origin + url.pathname).slice(BASE.length).replace(/index\.html$/, '');
+if (key === 'halal-marks/') return c.match(at(key));
 if (!shell || !pages) {
 const [a, b] = await Promise.all([c.match(at('shell.html')), c.match(at(BUNDLE))]);
 if (!a || !b) return null;
 shell = await a.text(); pages = (await b.json()).pages;
 }
-const key = decodeURI(url.origin + url.pathname).slice(BASE.length).replace(/index\.html$/, '');
 const p = pages[key] || (key && !key.endsWith('/') ? pages[key + '/'] : null);
 if (!p) return null;
 if (key && key !== '404' && !key.endsWith('/')) return Response.redirect(at(key + '/') + url.search, 302);
