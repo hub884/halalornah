@@ -4,7 +4,7 @@ const wentToPay = () => { const ago = Date.now() - (Number(store.get('buy', 0)) 
 return function proPage(o = {}) {
 const box = $('#pro'), came = codeInAddress(), waits = waiting(), full = !!waits.length && !pro() && !window.free().left;
 const form = $('.codeform', box), field = $('#pro-code'), say = $('#pro-say'), buy = $('[data-buy]', box), bar = $('.bar', box), off = $('[data-off]', box), on = $('[data-on]', box), mine = $('.mine', box), printer = $('.printed', box), till = $('[data-till]', box);
-let gone = false, fit = null, stand = 0, linked = false, printing = false, hurry = false, done = false, skip = null;
+let gone = false, fit = null, linked = false, printing = false, hurry = false, done = false, skip = null;
 page.classList.remove('full');
 onLeave(() => { gone = true; page.classList.remove('code'); });
 const mayDraw = (f, no = () => {}) => { if (ctx.roll) f(); else loadRoll().then(() => { if (!gone) f(); }, () => { if (!gone) no(); }); };
@@ -13,7 +13,11 @@ const asks = !p && wentToPay();
 main().classList.toggle('on', !!p); main().classList.toggle('offer', full && !p); main().classList.toggle('paying', asks);
 off.hidden = !!p || asks; on.hidden = !p; $('.tell', box).hidden = !!p || asks;
 $('.paid', box).hidden = $('.notyet', box).hidden = !asks;
-if (asks) form.hidden = false;
+if (asks) {
+main().classList.remove('entering');
+$('[data-notyet]', box).textContent = 'Not yet';
+form.hidden = false;
+}
 $('label', form).classList.toggle('vh', asks);
 if (!p) return settle();
 $('#pro-until').textContent = longDay(p.until);
@@ -59,40 +63,22 @@ if (n) wait(true);
 mayDraw(() => { ctx.roll.hang(printer, all); if (n) run(); }, () => { if (n) failed(); });
 if (!n) index().then(() => { if (!gone && ctx.roll && !done) ctx.roll.hang(printer, all); }).catch(() => {});
 }
-const settle = (y = stand) => {
-const c = main().classList, phone = innerWidth < 900, end = s => $(s, box).getBoundingClientRect().bottom + scrollY;
-let floor = 0;
+const settle = () => {
 if (gone || !box.isConnected || !bar.getClientRects().length) return;
-stand = y;
-$$('[data-low]', box).forEach(u => { u.style.marginTop = ''; delete u.dataset.low; });
-const lay = () => {
-c.remove('flat');
-const tall = bar.offsetHeight;
-c.toggle('flat', phone && (innerHeight < 480 || tall > innerHeight * .37));
-main().style.setProperty('--bar', `${tall}px`);
-floor = phone && !c.contains('flat') ? innerHeight - tall : 0;
-if (fit) fit(p => ({ few: phone && innerHeight < 665, best: !phone ? Math.max(300, innerHeight - 230) : floor ? p.getBoundingClientRect().height + floor - 2 - end('.ways') : innerHeight < 480 ? 0 : 1e5 }));
-return !floor || end(full ? '.plans' : '.ways') < floor - 3;
-};
-const decide = !y && !$('.till.ran', box);
-if (decide) { c.toggle('tight', phone && innerHeight < 721); c.toggle('slim', phone && innerHeight < 600); }
-let fits = lay();
-const shown = $$('.mine .waits', box).filter(x => x.offsetHeight).length;
-if (decide && !c.contains('tight') && (!fits || (full && floor && shown && shown < Math.min(3, waits.length)))) { c.add('tight'); fits = lay(); }
-if (decide && !c.contains('slim') && !fits) { c.add('slim'); lay(); }
-if (floor) for (const at of y ? [0, y] : [0]) for (const u of $$('.gets, .versus, .plans, .ways, .terms p, .codeform label, .pair, #pro-say, .where, .belt, .till .btn, .fine, .tell h2, .tell li, .never, .foot > *', box)) {
-const r = u.getBoundingClientRect(), to = u.matches('.pair') ? u.previousElementSibling : u, top = () => to.getBoundingClientRect().top + scrollY - at - (u.matches('.plans') ? 13 : 0);
-if (!r.height || top() >= floor || r.bottom + scrollY - at <= floor - 1) continue;
-to.dataset.low = '';
-for (let i = 0, m = parseFloat(getComputedStyle(to).marginTop); i < 9 && top() < floor + 5; i++) to.style.marginTop = `${m += Math.max(8, floor + 6 - top())}px`;
-break;
-}
+const c = main().classList;
+c.toggle('tight', innerWidth < 900 && innerHeight < 761);
+c.toggle('slim', innerWidth < 900 && innerHeight < 600);
+if (fit) fit(p => ({
+few: innerWidth < 900 && innerHeight < 665,
+best: innerWidth >= 900 ? Math.max(300, innerHeight - 230) :
+Math.max(90, p.offsetHeight + innerHeight - 6 - ($('.sure', box).getBoundingClientRect().bottom + scrollY))
+}));
 };
 const showForm = () => {
 const free = () => innerHeight - (bar.getClientRects().length && getComputedStyle(bar).position === 'fixed' ? bar.offsetHeight : 0);
 const mid = () => Math.max(0, Math.min(form.getBoundingClientRect().top + scrollY - Math.max(10, (free() - form.offsetHeight) / 2), document.documentElement.scrollHeight - innerHeight));
 form.hidden = false;
-settle(mid()); settle(mid());
+settle();
 scrollTo({ top: mid(), behavior: calm() ? 'auto' : 'smooth' });
 };
 if (full) {
@@ -141,8 +127,23 @@ if (watch) { watch.observe($('.ask', box)); watch.observe(bar); }
 const back = e => { if (!gone && !document.hidden && (e.type !== 'pageshow' || e.persisted) && !main().matches('.on, .paying') && wentToPay()) { paint(null); scrollTo(0, 0); $('.paid', box).focus({ preventScroll: true }); } };
 addEventListener('pageshow', back); document.addEventListener('visibilitychange', back);
 onLeave(() => { removeEventListener('resize', sized); if (watch) watch.disconnect(); removeEventListener('pageshow', back); document.removeEventListener('visibilitychange', back); });
-$('[data-notyet]', box).onclick = () => { store.set('buy', null); say.textContent = ''; form.hidden = true; paint(null); scrollTo(0, 0); const h = $('#ready:not([hidden]) h1', box) || $('.hero h1', box); h.tabIndex = -1; h.focus({ preventScroll: true }); };
-const enterCode = () => { form.hidden = false; field.focus({ preventScroll: true }); showForm(); };
+$('[data-notyet]', box).onclick = () => {
+if (main().classList.contains('entering')) {
+main().classList.remove('entering');
+form.hidden = $('.notyet', box).hidden = true;
+say.textContent = '';
+$('[data-code]', pro() ? on : off).focus();
+return;
+}
+store.set('buy', null); say.textContent = ''; form.hidden = true; paint(null); scrollTo(0, 0); const h = $('#ready:not([hidden]) h1', box) || $('.hero h1', box); h.tabIndex = -1; h.focus({ preventScroll: true }); };
+const enterCode = () => {
+form.hidden = false;
+$('.notyet', box).hidden = false;
+main().classList.add('entering');
+$('[data-notyet]', box).textContent = 'Back';
+field.focus({ preventScroll: true });
+scrollTo(0, 0);
+};
 $$('[data-code]', box).forEach(b => { b.onclick = enterCode; });
 async function check(typed, mailed) {
 const go = $('button', form), rest = new Promise(r => setTimeout(r, 900));
@@ -164,7 +165,7 @@ if (!mailed) field.focus({ preventScroll: true });
 showForm();
 return;
 }
-say.textContent = ''; field.value = ''; form.hidden = true; linked = !!mailed;
+main().classList.remove('entering'); say.textContent = ''; field.value = ''; form.hidden = true; linked = !!mailed;
 store.set('buy', null);
 window.chips();
 main().classList.add('won');

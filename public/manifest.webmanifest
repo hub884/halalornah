@@ -7,8 +7,8 @@
  "id": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#041612",
- "theme_color": "#041612",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "lang": "en",
  "categories": [
   "food",
