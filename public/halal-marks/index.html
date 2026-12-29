@@ -193,7 +193,7 @@ question.onclick = () => copy(one('.ask-maker p').textContent.slice(1, -1), 'Que
 async function offline() {
 await navigator.serviceWorker.register('../sw.js', { scope: '../', updateViaCache: 'none' });
 await navigator.serviceWorker.ready;
-const cache = await caches.open('halal-or-nah 8622046cc1');
+const cache = await caches.open('halal-or-nah 82f8daec4b');
 const pics = await caches.open('halal-or-nah pictures');
 async function keep(c, url) {
 if (await c.match(url)) return;
