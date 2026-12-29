@@ -187,7 +187,7 @@ mac macaroni malt malted mango marinade marshmallow marshmellow mayo meat milk m
 pepperoni peppermint pickle pie piece pineapple pistachio pizza plain plant popcorn popsicle pork potato pouch powder pretzel protein pudding puff pumpkin punch pure queso ramen raspberry raw red refrigerated regular rice ring
 roasted roll salad salt salted salty sandwich sauce sausage sea seasoning shake shell simply slice slush smoked smokehouse smoothie snack snake soda soup sour soy sparkling speculoos spicy spread steak stick straw strawberry sugar sweet
 syrup tangy tea teriyaki toast tomato tortilla treat truffle tube turkey twist vanilla vegan veggie waffle water watermelon white wing worm wrapped yellow yogurt zero and with no maple spearmint wintergreen`.split(/\s+/).flatMap(ours));
-const OTHER = new Set(['whopper', 'simply', 'breyers', 'gatorade zero', 'haagen dazs', 'motts', 'heinz', 'dove', 'dove chocolate', 'magnum', 'magnum ice cream', 'clif kid', 'sour skittles', 'skittles sour']);
+const OTHER = new Set(['whopper', 'simply', 'breyers', 'gatorade zero', 'haagen dazs', 'motts', 'heinz', 'dove', 'dove chocolate', 'magnum', 'magnum ice cream', 'clif kid', 'sour skittles', 'skittles sour', 'welchs grape juice', 'welchs sparkling', 'welchs sparkling juice', 'surely', 'surely wine', 'unfrosted pop tarts', 'pop tarts unfrosted']);
 const LEAD = new Set(['altoids-classic-peppermint', 'cheetos-crunchy', 'chips-ahoy-original', 'doritos-nacho-cheese', 'fritos-original', 'hersheys-milk-chocolate-bar', 'hostess-twinkies', 'jolly-rancher-hard-candy-original', 'mms-milk-chocolate', 'nerds-gummy-clusters', 'pop-tarts-frosted-strawberry', 'ruffles-original', 'skittles-original', 'starburst-original-fruit-chews']);
 const kind = w => w.every(x => /^\d+$/.test(x) || forms(x).some(y => KIND.has(y)));
 function makeSearch(index) {
@@ -268,9 +268,9 @@ const max = typos(tight.length);
 for (const t of it.tight) { const d = distance(tight, t.slice(0, tight.length + (t.length > tight.length ? 0 : 1)), max); if (d <= max) s = Math.max(s, 58 - 8 * d); }
 }
 }
-if (s) out.push([s, it, fit, s >= 150 || q.length < 3 || (words.length < 2 ? whole(it, query) : words.every(x => it.tokens.some(y => same(x, y)))) ? 1 : 0]);
+if (s) out.push([s, it, fit, s >= 150 || q.length < 3 || (words.length < 2 ? whole(it, query) : words.every(x => it.tokens.some(y => same(x, y)))) ? 1 : 0, words.every(x => it.tokens.includes(x)) ? 1 : 0]);
 }
-out.sort((a, b) => b[3] - a[3] || b[0] - a[0] || LEAD.has(b[1].slug) - LEAD.has(a[1].slug) || a[1].n.length - b[1].n.length || (a[1].n < b[1].n ? -1 : 1));
+out.sort((a, b) => b[3] - a[3] || b[0] - a[0] || LEAD.has(b[1].slug) - LEAD.has(a[1].slug) || b[4] - a[4] || a[1].n.length - b[1].n.length || (a[1].n < b[1].n ? -1 : 1));
 const top = Math.max(0, ...out.map(x => x[0])), best = Math.max(...out.map(x => x[2]));
 const first = it => words.length < 2 && [it.n, it.b].some(s => s[0] === q[0] && distance(q, s.split(' ')[0], 1) < 2);
 const on = out.filter(x => (x[0] >= top - 95 || x[0] >= 80) && (x[2] === best || (best === 1 && first(x[1])))).slice(0, limit);
